@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <!-- CSP:début (générée par scripts/csp.js, ne pas modifier à la main) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9tTIFFB33SSDd+p2dgxEwAw2T4qnzr60ek72C5NkAxk=' 'sha256-R9eS9VbLmFEpkAzBteb6rs4rNtbYHNv+mm1XaEuhANI=' 'sha256-3SfVJ6DkHN/VhivGmNoOxtB95HdUyqxdLBz4VLMp7DI=' 'sha256-Ghy4QCHBJ4gWOF7Fy2nRcAf3h5iSSNn6h1bEGNR4Rm4=' https://comicvine.gamespot.com/api/ 'wasm-unsafe-eval'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https://www.openstreetmap.org; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9tTIFFB33SSDd+p2dgxEwAw2T4qnzr60ek72C5NkAxk=' 'sha256-R9eS9VbLmFEpkAzBteb6rs4rNtbYHNv+mm1XaEuhANI=' 'sha256-3SfVJ6DkHN/VhivGmNoOxtB95HdUyqxdLBz4VLMp7DI=' 'sha256-cswP7G+tTl5O5icm+B7KNEjQAIJ914Qla0tLORlK0js=' https://comicvine.gamespot.com/api/ 'wasm-unsafe-eval'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https://www.openstreetmap.org; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- CSP:fin -->
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
@@ -5525,6 +5525,92 @@
     @media (max-width: 600px) { .wnt-poster { grid-template-columns: 1fr; } .wnt-facts span { flex: 1; min-width: 0; } .wnt-head h3 { font-size: 26px; } }
     .rel-day.is-ncbd em { top: -9px !important; right: auto !important; left: 50% !important; transform: translateX(-50%) rotate(-4deg); padding: 2px 6px 1px; border: 1.5px solid #0b0b0c; border-radius: 3px; background: var(--acc); color: #0b0b0c !important; box-shadow: 1.5px 1.5px 0 #0b0b0c; white-space: nowrap; font: 800 10px/1 'Barlow Condensed', var(--font-title) !important; text-transform: uppercase; letter-spacing: .06em !important; z-index: 1; }
     .rel-week { overflow: visible !important; }
+
+    /* D-150 : calendrier des mercredis */
+    .rel-weds { grid-column: 1 / -1; display: grid !important; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+    .rel-weds .rel-upw { align-items: center; text-align: center; padding: 8px 4px; border-radius: 10px; }
+    .rel-weds .rel-upw small { font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .rel-weds .rel-upw b { font-size: 28px; line-height: 1; }
+    .rel-weds .rel-upw span { font-size: 11px; text-transform: uppercase; font-weight: 700; }
+    .rel-weds .rel-upw i { color: var(--ink-dim); font-size: 10.5px; }
+    .rel-weds .rel-upw.is-cur i { color: #0b0b0c; }
+    .rel-weds .rel-upw.is-past:not(.is-cur) { opacity: .78; }
+    .rel-wed-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 10px 0 0; }
+    .rel-wed-head em { font: 800 13px/1 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .08em; font-style: normal; padding: 5px 9px 4px; background: var(--acc); color: #0b0b0c; border: 2px solid #0b0b0c; box-shadow: 2px 2px 0 #0b0b0c; transform: rotate(-3deg); }
+    .rel-wed-head h2 { margin: 0; font: 800 30px/1 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .01em; }
+    .rel-wed-sync { font-size: 12.5px; color: var(--ink-dim); font-weight: 700; }
+    .rel-houses { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; }
+    .rel-house { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border: 2px solid #0b0b0c; border-radius: 999px; background: var(--bg-card); color: var(--ink); font: 800 14px/1 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; box-shadow: 2px 2px 0 #0b0b0c; }
+    .rel-house b { font-variant-numeric: tabular-nums; opacity: .7; }
+    .rel-house.is-on { background: var(--acc); color: #0b0b0c; }
+    .rel-house.is-on b { opacity: 1; }
+    .rel-house:disabled { opacity: .35; cursor: default; box-shadow: none; }
+    .rel-house-h { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; padding-bottom: 6px; border-bottom: 3px solid #0b0b0c; font: 800 24px/1 'Barlow Condensed', var(--font-title); text-transform: uppercase; }
+    .rel-house-h small { font-size: 15px; padding: 2px 8px; border-radius: 99px; background: var(--acc); color: #0b0b0c; border: 1.5px solid #0b0b0c; }
+    .rel-house-h span { flex-basis: 100%; font: 500 12.5px/1.4 var(--font-ui); text-transform: none; color: var(--ink-dim); }
+    .rel-month-weds { display: grid; gap: 14px; }
+    .rel-mw { border: 2px solid #0b0b0c; border-radius: 12px; padding: 10px 12px; background: var(--bg-card); box-shadow: 3px 3px 0 #0b0b0c; }
+    .rel-mw.is-cur { box-shadow: 3px 3px 0 #0b0b0c, inset 0 0 0 3px var(--acc); }
+    .rel-mw header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .rel-mw header em { font: 800 13px/1 'Barlow Condensed', var(--font-title); font-style: normal; text-transform: uppercase; }
+    .rel-mw header b { font: 800 30px/1 'Barlow Condensed', var(--font-title); }
+    .rel-mw header span { flex: 1; font-size: 13px; color: var(--ink-dim); font-weight: 650; }
+    .rel-mw-covers { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; align-items: center; }
+    .rel-mw-c { display: block; width: 64px; padding: 0; border: 2px solid #0b0b0c; border-radius: 3px; background: none; cursor: pointer; box-shadow: 2px 2px 0 #0b0b0c; }
+    .rel-mw-c img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+    .rel-mw-more, .rel-mw-none { font-size: 12.5px; color: var(--ink-dim); font-weight: 650; padding: 0 6px; }
+    @media (max-width: 760px) { .rel-weds { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84px; overflow-x: auto; padding-bottom: 4px; } .rel-wed-head h2 { font-size: 24px; } .rel-houses { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; } .rel-house { flex: none; } }
+
+    /* D-150 : frise des grands événements */
+    .ev-filters { display: grid; gap: 10px; margin-bottom: 14px; }
+    .ev-follow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ev-follow > span { font-size: 12.5px; font-weight: 700; color: var(--ink-dim); margin-right: 4px; }
+    .ev-char { min-height: 30px; padding: 0 10px; border: 1.5px solid #0b0b0c; border-radius: 99px; background: var(--bg-card); color: var(--ink); font: 700 12.5px/1 var(--font-ui); cursor: pointer; }
+    .ev-char.is-on { background: var(--acc); color: #0b0b0c; box-shadow: 2px 2px 0 #0b0b0c; }
+    .ev-char.is-clear { border-style: dashed; }
+    .ev-path { margin: 0 0 10px; font-size: 14px; }
+    .ev-line { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .ev-line::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #0b0b0c; border-radius: 2px; }
+    :root:not([data-theme="light"]) .ev-line::before { background: color-mix(in srgb, var(--ink) 35%, transparent); }
+    .ev-line > li { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+    .ev-decade { justify-items: center; grid-template-columns: 1fr !important; z-index: 1; }
+    .ev-decade span { padding: 4px 14px 3px; background: var(--acc); color: #0b0b0c; border: 2px solid #0b0b0c; box-shadow: 3px 3px 0 #0b0b0c; font: 800 18px/1 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .04em; transform: rotate(-2deg); }
+    .ev-card { position: relative; display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 12px; border: 2px solid #0b0b0c; border-radius: 10px; background: var(--bg-card); box-shadow: 4px 4px 0 #0b0b0c; }
+    .ev-card.is-left { grid-column: 1; margin-right: 26px; }
+    .ev-card.is-right { grid-column: 2; margin-left: 26px; }
+    .ev-dot { position: absolute; top: 22px; width: 16px; height: 16px; border-radius: 50%; background: var(--acc); border: 3px solid #0b0b0c; }
+    .ev-card.is-left .ev-dot { right: -36px; } .ev-card.is-right .ev-dot { left: -36px; }
+    .ev-cover { padding: 0; border: 2px solid #0b0b0c; border-radius: 3px; background: color-mix(in srgb, var(--ink) 8%, transparent); cursor: pointer; align-self: start; box-shadow: 2px 2px 0 #0b0b0c; overflow: hidden; aspect-ratio: 2 / 3; }
+    .ev-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+    @media (hover: hover) { .ev-cover:hover img { transform: scale(1.05); } }
+    .ev-body { min-width: 0; }
+    .ev-year { font: 800 30px/1 'Barlow Condensed', var(--font-title); margin-right: 8px; }
+    .ev-pub { display: inline-block; vertical-align: 6px; padding: 2px 7px 1px; border: 1.5px solid #0b0b0c; border-radius: 3px; font: 800 11px/1.2 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .06em; }
+    .ev-pub-marvel { background: #e62429; color: #fff; } .ev-pub-dc { background: #0476f2; color: #fff; } .ev-pub-image { background: #fff; color: #0b0b0c; }
+    .ev-body h4 { margin: 6px 0 0; font: 800 21px/1.05 'Barlow Condensed', var(--font-title); text-transform: uppercase; }
+    .ev-vo { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .ev-body p { margin: 6px 0 8px; font-size: 13.5px; line-height: 1.45; color: var(--ink-dim); }
+    .ev-chars { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .ev-chars .ev-char { min-height: 26px; font-size: 11.5px; padding: 0 8px; }
+    .ev-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ev-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+    .ev-mini { flex: none; width: 110px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+    .ev-mini img { display: block; width: 110px; aspect-ratio: 2 / 3; object-fit: cover; border: 2px solid #0b0b0c; border-radius: 3px; box-shadow: 2px 2px 0 #0b0b0c; margin-bottom: 6px; }
+    .ev-mini b { display: block; font: 800 14px/1.1 'Barlow Condensed', var(--font-title); text-transform: uppercase; }
+    .ev-mini small { font-size: 11.5px; color: var(--muted); }
+    @media (max-width: 760px) {
+      .ev-line::before { left: 8px; }
+      .ev-line > li { grid-template-columns: 1fr; }
+      .ev-decade { justify-items: start; padding-left: 22px; }
+      .ev-card.is-left, .ev-card.is-right { grid-column: 1; margin: 0 0 0 26px; }
+      .ev-card.is-left .ev-dot, .ev-card.is-right .ev-dot { left: -27px; right: auto; }
+      .ev-card { grid-template-columns: 84px 1fr; }
+      .ev-year { font-size: 24px; }
+    }
+
+    /* D-150 : biographie en français dans la fiche */
+    .ex-cvd-fr p { margin: 0 0 10px; line-height: 1.55; }
+    .ex-cvd-more summary { cursor: pointer; font-weight: 800; margin: 4px 0 10px; }
 </style>
 </head>
 <body>
@@ -5806,24 +5892,14 @@
               <button class="btn ghost" id="releasesThisWeekBtn" style="font-size: 12px">Aujourd'hui</button>
               <button class="btn ghost rel-upcoming" id="releasesUpcomingBtn" style="font-size: 12px" title="Les trois prochains mois">À venir</button>
             </div>
-            <select class="field-input rel-sel" id="relPeriod" aria-label="Période"><option value="week">Semaine</option><option value="month">Mois</option><option value="quarter">3 mois</option><option value="all">Toutes les dates</option></select>
-            <select class="field-input rel-sel" id="relMode" aria-label="Affichage"><option value="grid">Cartes</option><option value="firsts">Nouveaux #1</option><option value="month">Calendrier mensuel</option><option value="list">Liste chronologique</option><option value="publisher">Par éditeur</option><option value="series">Par série</option><option value="market">Par marché</option></select>
+            <select class="field-input rel-sel" id="relPeriod" aria-label="Période"><option value="week">Mercredi</option><option value="month">Mois</option><option value="quarter">3 mois</option><option value="all">Toutes les dates</option></select>
+            <select class="field-input rel-sel" id="relMode" aria-label="Affichage"><option value="grid">Cartes</option><option value="firsts">Nouveaux #1</option><option value="month">Mercredis du mois</option><option value="list">Liste chronologique</option><option value="publisher">Par éditeur</option><option value="series">Par série</option><option value="market">Par marché</option></select>
           </div>
         </div>
         <div class="rel-quick">
           <input class="field-input" id="releasesSearch" type="search" placeholder="Série ou titre…" style="width:170px" aria-label="Filtrer par série ou titre">
           <label class="toolbar-row" style="font-size:12px;color:var(--ink-dim);gap:6px;cursor:pointer"><input type="checkbox" id="releasesPullOnly" class="ink-check"> Ma pull list seulement</label>
           <label class="toolbar-row" style="font-size:12px;color:var(--ink-dim);gap:6px;cursor:pointer"><input type="checkbox" id="releasesMineOnly" class="ink-check"> Mes séries seulement</label>
-          <details class="rel-fr"><summary>Sorties francophones à venir</summary>
-            <p>Les éditeurs français ne publient pas leur planning sous une forme que Panel peut reprendre librement. Leurs pages officielles, toujours à jour :</p>
-            <div class="rel-fr-links">
-              <a href="https://www.urban-comics.com/a-paraitre/" target="_blank" rel="noopener noreferrer">Urban Comics</a>
-              <a href="https://www.panini.fr/shp_fra_fr/comics/checklist.html" target="_blank" rel="noopener noreferrer">Panini Comics</a>
-              <a href="https://www.editions-delcourt.fr/comics/a-paraitre-comics" target="_blank" rel="noopener noreferrer">Delcourt Comics</a>
-              <a href="https://www.casterman.com/A-paraitre" target="_blank" rel="noopener noreferrer">Casterman</a>
-            </div>
-            <p class="rel-note">Un numéro vous intéresse ? Ajoutez-le à la pull list avec sa date (« + Ajouter » dans la pull list), ou importez un planning (CSV / JSON) depuis « Filtres et outils ».</p>
-          </details>
         </div>
         <details class="rel-more" id="relMore"><summary>Filtres et outils</summary>
         <p class="rel-sync-note"><span id="relSyncInfo" class="rel-note"></span></p>
@@ -21160,7 +21236,7 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
   const relNcbd = d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return d || ''; const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + (3 - ((x.getDay() + 6) % 7 + 1))); return isoDate(x); };
   const REL_WED_MARKETS = ['US', 'FR', 'BE', 'CH', 'CA', 'LU'];
   const relDay = p => { const d = p && p.dates && p.dates.current; return d && REL_WED_MARKETS.includes(String(p.market || '').toUpperCase()) ? relNcbd(d) : (d || ''); };
-  const relSourceLabel = s => ({ comicvine: 'Comic Vine', import: 'Import', manual: 'Saisie', backup: 'Sauvegarde' })[s] || (typeof srcById === 'function' && srcById(s) ? srcById(s).name : '') || s || '—';
+  const relSourceLabel = s => ({ comicvine: 'Comic Vine', bnf: 'BnF', import: 'Import', manual: 'Saisie', backup: 'Sauvegarde' })[s] || (typeof srcById === 'function' && srcById(s) ? srcById(s).name : '') || s || '—';
 
   // ---------- Édition manuelle (la saisie de l'utilisateur prime)
   const relEdit = async (id, patch) => {
@@ -21268,6 +21344,18 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
       } catch (_) { /* éditeur laissé vide : jamais deviné */ }
     }
   };
+  // D-150 : sorties d'un mercredi lues sur le relais de Panel (/releases), qui garde la semaine en cache côté serveur.
+  // Comic Vine pour les comics US (dates de mise en vente), BnF (dépôt légal) pour les albums VF d'Urban, Panini et Delcourt.
+  const relWeds = (from, to) => { const out = []; let w = relNcbd(from); if (w < from) { const x = new Date(w + 'T12:00:00'); x.setDate(x.getDate() + 7); w = isoDate(x); }
+    while (w <= to && out.length < 6) { out.push(w); const x = new Date(w + 'T12:00:00'); x.setDate(x.getDate() + 7); w = isoDate(x); } return out; };
+  const relRelayOk = () => !!apiBase() && !(relayStatus && relayStatus.releases === false);
+  const relReleasesWeek = async (wed, part) => {
+    const r = await fetch(apiBase() + '/releases?wed=' + wed + '&part=' + part, { signal: AbortSignal.timeout(90000) });
+    if (!r.ok) throw new Error('Relais : HTTP ' + r.status);
+    const j = await r.json();
+    if ((j.errors || []).includes(part) && !(j[part] || []).length) throw new Error('Source momentanément indisponible');
+    return j;
+  };
   const RELEASE_CONNECTORS = {
     comicvine: {
       id: 'comicvine', label: 'Comic Vine', markets: ['US'], kind: 'api', automated: true,
@@ -21277,6 +21365,13 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
       fetchRange: async (from, to) => {
         const key = getCvKey();
         const all = [];
+        if (!key && relRelayOk()) {
+          for (const w of relWeds(from, to)) {
+            const j = await relReleasesWeek(w, 'us');
+            (j.us || []).forEach(r => all.push({ id: r.id, volumeId: r.volumeId, volume: r.series || 'Comic', issue: r.issue || '', title: r.title || '', cover: r.image || '', storeDate: r.date || '', url: '', publisher: r.publisher || '' }));
+          }
+          return all;
+        }
         for (let page = 0; page < 10; page++) {
           const url = 'https://comicvine.gamespot.com/api/issues/?api_key=' + encodeURIComponent(key) +
             '&filter=store_date:' + encodeURIComponent(from + '|' + to) + '&sort=store_date:asc&limit=100&offset=' + (page * 100) +
@@ -21295,6 +21390,24 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
         return all;
       },
       normalize: r => ({ series: r.volume, issue: r.issue, title: r.title, date: r.storeDate, cover: r.cover, url: r.url, publisher: r.publisher || '', market: 'US', language: 'en', format: 'single', externalIds: { comicvine: String(r.id) } })
+    },
+    bnf: {
+      id: 'bnf', label: 'BnF (dépôt légal)', markets: ['FR'], kind: 'api', automated: true, needs: 'Relais Panel',
+      terms: 'Licence Ouverte Etalab ; mention de la source (BnF).',
+      available: () => relRelayOk(),
+      fetchRange: async (from, to) => {
+        const all = [];
+        for (const w of relWeds(from, to)) {
+          const j = await relReleasesWeek(w, 'fr');
+          // Les mangas de Panini restent hors du calendrier comics : format poche (moins de 10 €), coffrets « Tomes 1 à 6 »,
+          // auteurs aux noms japonais romanisés (ō, ū)
+          const manga = r => /panini/i.test(r.house) && ((p => p && p < 10)(parseFloat(String(r.price || '').replace(',', '.'))) || /tomes?\s*\d+\s*(à|&|et)\s*\d+/i.test(r.part || '') || /[ōūŌŪ]/.test(r.creator || ''));
+          (j.fr || []).forEach(r => { if (!manga(r)) all.push(r); });
+        }
+        return all;
+      },
+      normalize: r => ({ series: r.title, issue: (String(r.part || '').match(/\d+/) || [''])[0], title: r.subtitle ? r.subtitle.charAt(0).toUpperCase() + r.subtitle.slice(1) : '', date: r.date, cover: '', url: '',
+        publisher: r.house, market: 'FR', language: 'fr', format: 'album', externalIds: r.isbn ? { isbn: r.isbn } : {} })
     },
     import: { id: 'import', label: 'Import contrôlé (CSV / JSON)', markets: ['*'], kind: 'import', automated: false, available: () => true, terms: 'Données fournies par l\'utilisateur (planning éditeur, export d\'un autre outil).' },
     manual: { id: 'manual', label: 'Saisie manuelle', markets: ['*'], kind: 'manual', automated: false, available: () => true, terms: '—' }
@@ -21521,8 +21634,8 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     { id: 'bnf', name: 'BnF — Catalogue général (SRU) et data.bnf.fr', market: 'FR', type: 'third_party', coverage: 'Dépôt légal : notices après parution, ISBN, éditeur, date',
       api: 'SRU (XML), jeux de données sur data.gouv.fr', license: 'Licence Ouverte Etalab', commercial: 'commercial', cost: 'Gratuit',
       attribution: 'Mention de la source (BnF) et de la date de récupération', storage: 'Libre', cache: 'Libre', images: 'Non fournies (Gallica : conditions distinctes)',
-      limits: 'Pas d\'annonces futures ; changement d\'outil (Noemi) en juin 2026 à vérifier', reliability: 'Très élevée après parution', status: 'unavailable', connector: null,
-      note: 'Non appelable directement depuis le navigateur : un relais est nécessaire.' },
+      limits: 'Pas d\'annonces futures : notices enregistrées quelques jours après la parution', reliability: 'Très élevée après parution',
+      statusFn: () => relRelayOk() ? 'operational' : 'credentials', connector: 'bnf', note: 'Lue par le relais de Panel : albums VF d\'Urban, Panini et Delcourt de la semaine (D-150).' },
     { id: 'electre', name: 'Electre Data Services', market: 'FR', type: 'third_party', coverage: 'Livres à paraître dès l\'annonce (flux ONIX des éditeurs)',
       api: 'API d\'alimentation et de recherche (abonnés)', license: 'Contrat de licence', commercial: 'written', cost: 'Abonnement payant', attribution: 'Selon contrat',
       storage: 'Selon contrat', cache: 'Selon contrat', images: 'Selon contrat', limits: 'Selon contrat', reliability: 'Très élevée', status: 'authorization', connector: null },
@@ -22273,7 +22386,11 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
   };
 
   // ---------- Interface du calendrier
-  const relView = { mode: 'grid', period: 'week', anchor: startOfWeek(new Date()), market: '', publisher: '', format: '', status: '', syncing: false };
+  const relView = { mode: 'grid', period: 'week', anchor: startOfWeek(new Date()), market: '', publisher: '', format: '', status: '', syncing: false, house: '' };
+  // D-150 : rayons du mercredi
+  const relHouse = p => String(p.market || '').toUpperCase() !== 'US' ? 'vf' : /^marvel/i.test(p.publisher || '') ? 'marvel' : /^dc( |$)|dc comics/i.test(p.publisher || '') ? 'dc' : /^image/i.test(p.publisher || '') ? 'image' : 'us';
+  const REL_HOUSES = [['', 'Tout'], ['marvel', 'Marvel'], ['dc', 'DC'], ['image', 'Image'], ['us', 'Autres US'], ['vf', 'En français']];
+  const REL_HOUSE_ORDER = { marvel: 0, dc: 1, image: 2, us: 3, vf: 4 };
   let releasesWeekStart = relView.anchor; // compatibilité (navigation existante)
   const relRange = () => {
     const a = relView.anchor;
@@ -22294,7 +22411,7 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
   const REL_LENS_INCLUDE = ['unconfirmed', 'pullPending', 'seriesSubscribed'];
   const relRefOf = p => ({ series: String(p.series || ''), issue: String(p.issue == null ? '' : p.issue), year: String(p.dates.actual || p.dates.current || '').slice(0, 4), pubId: p.id });
   const relWireStrips = root => {
-    root.querySelectorAll('.rel-day').forEach(b => { b.onclick = () => { relView.day = relView.day === b.dataset.day ? '' : b.dataset.day; renderReleasesGrid(); }; });
+    root.querySelectorAll('[data-house]').forEach(b => { b.onclick = () => { relView.house = b.dataset.house; renderReleasesGrid(); }; });
     root.querySelectorAll('[data-rel-jump]').forEach(b => { b.onclick = () => { relView.period = 'week'; relView.day = ''; relView.anchor = startOfWeek(new Date(b.dataset.relJump + 'T12:00:00')); releasesWeekStart = relView.anchor; loadReleasesForWeek(); }; });
   };
   const relLensMap = pubs => {
@@ -22360,7 +22477,7 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     if (p.dates.actual) return '<span class="rel-date is-confirmed" title="Date de sortie confirmée">Sorti le ' + relFmtDate(p.dates.actual) + '</span>';
     if (!p.dates.current) return '<span class="rel-date is-unknown">Date inconnue</span>';
     const day = relDay(p), moved = day !== p.dates.current;
-    return '<span class="rel-date is-announced" title="' + (moved ? 'Sortie rangée au mercredi de sa semaine, jour des nouveautés comics et BD (date de la source : ' + relFmtDate(p.dates.current) + ')' : 'Date annoncée, non confirmée') + '">' + (day < relToday() ? 'Prévu le ' : 'Annoncé · ') + relFmtDate(day) + '</span>';
+    return '<span class="rel-date is-announced" title="' + (moved ? 'Sortie rangée au mercredi de sa semaine, jour des nouveautés comics et BD (date de la source : ' + relFmtDate(p.dates.current) + ')' : 'Date annoncée, non confirmée') + '">' + (day <= relToday() ? (p.market === 'FR' ? 'Enregistré le ' : 'En vente le ') : 'Annoncé · ') + relFmtDate(p.market === 'FR' ? p.dates.current : day) + '</span>';
   };
   const relStatusPill = p => { const st = relStatusOf(p); return '<span class="rel-status st-' + st + '">' + REL_STATUS[st] + '</span>'; };
   const relMarketBadge = p => '<span class="rel-market">' + escapeHtml(p.market || '?') + '</span>';
@@ -22383,8 +22500,7 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     if (!r) el.textContent = 'Toutes les dates';
     else if (relView.period === 'week') {
       const wed = new Date(r[0] + 'T12:00:00'); wed.setDate(wed.getDate() + 2);
-      el.textContent = uiLang === 'fr' ? `Semaine du ${f(r[0])} au ${f(r[1])} ${r[1].slice(0, 4)} · NCBD mer. ${wed.toLocaleDateString(uiLocale(), { day: 'numeric', month: 'short' })}`
-        : `${f(r[0])} – ${f(r[1])} ${r[1].slice(0, 4)} · NCBD ${wed.toLocaleDateString(uiLocale(), { weekday: 'short', day: 'numeric', month: 'short' })}`;
+      el.textContent = wed.toLocaleDateString(uiLocale(), { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
     } else if (relView.period === 'month') el.textContent = new Date(r[0] + 'T12:00:00').toLocaleDateString(uiLocale(), { month: 'long', year: 'numeric' });
     else el.textContent = f(r[0]) + ' → ' + f(r[1]) + ' ' + r[1].slice(0, 4);
   };
@@ -22451,40 +22567,33 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     const relViews = window.PanelDomains.releaseViews; // Nouveaux #1, FOC, variantes : domains/releases/release-views.js
     const queried = relQuery({ range: relView.mode === 'month' && range ? [isoDate(new Date(relView.anchor.getFullYear(), relView.anchor.getMonth(), 1)), isoDate(new Date(relView.anchor.getFullYear(), relView.anchor.getMonth() + 1, 0))] : range });
     const itemsAll = relView.mode === 'firsts' ? relViews.upcomingFirsts(queried, [...relPubs.values()], relToday()) : queried;
-    // D-75 : les six prochaines semaines (sorties, dont VF, et numéros suivis), pour voir venir et sauter à une semaine
-    let upStrip = '';
+    // D-150 : les comics sortent le mercredi (US comme VF) : une bande de mercredis (deux passés, six à venir), puis les rayons d'éditeurs
+    let weekStrip = '';
+    relView.day = '';
     if (relView.mode === 'grid' || relView.mode === 'firsts') {
       const s0 = startOfWeek(new Date());
-      const qa = new Date(s0); qa.setDate(qa.getDate() - 3); const qb = new Date(s0); qb.setDate(qb.getDate() + 6 * 7 + 3);
-      const pool = relQuery({ range: [isoDate(qa), isoDate(qb)] });
+      const qa = new Date(s0); qa.setDate(qa.getDate() - 17); const qb = new Date(s0); qb.setDate(qb.getDate() + 6 * 7 + 3);
+      const pool = relQuery({ range: [isoDate(qa), isoDate(qb)], pullOnly: false });
       const cur = range && relView.period === 'week' ? range[0] : '';
-      upStrip = '<div class="rel-up" role="group" aria-label="Prochaines semaines">' + Array.from({ length: 6 }, (_, w) => {
-        const a = new Date(s0); a.setDate(a.getDate() + 7 * w); const b = new Date(a); b.setDate(b.getDate() + 6);
-        const A = isoDate(a), B = isoDate(b);
+      weekStrip = '<div class="rel-up rel-weds" role="group" aria-label="Mercredis">' + Array.from({ length: 8 }, (_, i) => {
+        const w = i - 2, a = new Date(s0); a.setDate(a.getDate() + 7 * w); const b = new Date(a); b.setDate(b.getDate() + 6);
+        const A = isoDate(a), B = isoDate(b), wed = new Date(a); wed.setDate(wed.getDate() + 2);
         const its = pool.filter(p => { const d = relDay(p); return d >= A && d <= B; });
-        const lm = its.length ? relLensMap(its) : null;
-        const pulled = lm ? its.filter(p => relIsPulled(lm.get(p.id))).length : 0;
-        const vf = its.filter(p => ['FR', 'BE', 'CH', 'CA', 'LU'].includes(String(p.market || '').toUpperCase())).length;
-        const wed = new Date(a); wed.setDate(wed.getDate() + 2);
-        const title = w === 0 ? 'Cette semaine' : w === 1 ? 'Semaine prochaine' : uiLang === 'fr' ? 'Mer. ' + wed.toLocaleDateString(uiLocale(), { day: 'numeric', month: 'short' }).replace('.', '') : wed.toLocaleDateString(uiLocale(), { weekday: 'short', day: 'numeric', month: 'short' });
-        return '<button class="rel-upw' + (cur === A ? ' is-cur' : '') + (its.length ? '' : ' is-empty') + '" data-rel-jump="' + A + '"><small>' + title + '</small>' + (its.length || w === 0 ? '<b>' + its.length + '</b><span>sortie' + (its.length > 1 ? 's' : '') + '</span>' : '<b>—</b><span>Ouvrir la semaine</span>') +
-          (vf || pulled ? '<i>' + [vf ? vf + ' VF' : '', pulled ? pulled + ' suivie' + (pulled > 1 ? 's' : '') : ''].filter(Boolean).join(' · ') + '</i>' : '') + '</button>';
+        const vf = its.filter(p => relHouse(p) === 'vf').length;
+        const tag = w === 0 ? 'Ce mercredi' : w === -1 ? 'Mer. dernier' : w === 1 ? 'Mer. prochain' : w < 0 ? 'Il y a ' + (-w) + ' sem.' : 'Mercredi';
+        return '<button class="rel-upw' + (cur === A ? ' is-cur' : '') + (its.length ? '' : ' is-empty') + (w < 0 ? ' is-past' : '') + '" data-rel-jump="' + A + '"><small>' + tag + '</small><b>' + wed.getDate() + '</b><span>' + wed.toLocaleDateString(uiLocale(), { month: 'short' }).replace('.', '') + '</span>' +
+          '<i>' + (its.length ? its.length + ' sortie' + (its.length > 1 ? 's' : '') + (vf ? ' · ' + vf + ' VF' : '') : 'Ouvrir') + '</i></button>';
       }).join('') + '</div>';
-    }
-    // Bande de la semaine (style calendrier Apple) : un jour choisi filtre les cartes ; mercredi = jour des comics et de la BD
-    let weekStrip = '';
-    if (relView.period === 'week' && range && (relView.mode === 'grid' || relView.mode === 'firsts')) {
-      if (relView.day && (relView.day < range[0] || relView.day > range[1])) relView.day = '';
-      const days = [];
-      for (let i = 0; i < 7; i++) { const d = new Date(range[0] + 'T12:00:00'); d.setDate(d.getDate() + i); days.push(isoDate(d)); }
-      weekStrip = '<div class="rel-week" role="tablist" aria-label="Jours de la semaine">' + days.map(k => {
-        const n = itemsAll.filter(p => relDay(p) === k).length, d = new Date(k + 'T12:00:00');
-        return '<button role="tab" class="rel-day' + (relView.day === k ? ' is-sel' : '') + (k === relToday() ? ' is-today' : '') + (d.getDay() === 3 ? ' is-ncbd' : '') + (n ? '' : ' is-empty') + '" data-day="' + k + '" aria-selected="' + (relView.day === k) + '">' +
-          '<small>' + d.toLocaleDateString(uiLocale(), { weekday: 'short' }).replace('.', '') + '</small><b>' + d.getDate() + '</b><span>' + (n ? n + ' sortie' + (n > 1 ? 's' : '') : '—') + '</span>' + (d.getDay() === 3 ? '<em>Mercredi BD</em>' : '') + '</button>';
-      }).join('') + '</div>';
-    } else relView.day = '';
-    weekStrip = upStrip + weekStrip;
-    const items = relView.day ? itemsAll.filter(p => relDay(p) === relView.day) : itemsAll;
+      if (range && relView.period === 'week') {
+        const wd = new Date(range[0] + 'T12:00:00'); wd.setDate(wd.getDate() + 2);
+        const cnt = h => itemsAll.filter(p => !h || relHouse(p) === h).length;
+        if (relView.house && !cnt(relView.house)) relView.house = '';
+        weekStrip += '<div class="rel-wed-head"><em>Mercredi BD</em><h2>' + escapeHtml(wd.toLocaleDateString(uiLocale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) + '</h2>' +
+          (relView.syncing ? '<span class="rel-wed-sync">Chargement des sorties…</span>' : '') + '</div>' +
+          '<div class="rel-houses" role="tablist" aria-label="Éditeurs">' + REL_HOUSES.map(([k, l]) => { const n = cnt(k); return '<button role="tab" class="rel-house' + (relView.house === k ? ' is-on' : '') + '" data-house="' + k + '" aria-selected="' + (relView.house === k) + '"' + (n || !k ? '' : ' disabled') + '>' + l + ' <b>' + n + '</b></button>'; }).join('') + '</div>';
+      }
+    } else relView.house = '';
+    const items = relView.house ? itemsAll.filter(p => relHouse(p) === relView.house) : itemsAll;
     const lens = relLensMap(items);
     relLastLens = lens;
     const stOf = p => lens ? lens.get(p.id) : null;
@@ -22493,7 +22602,7 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     gridEl.className = cardsMode ? 'comics-grid' : 'rel-alt rel-mode-' + relView.mode;
     if (!items.length) {
       const pullOnly = $('releasesPullOnly') && $('releasesPullOnly').checked;
-      gridEl.innerHTML = weekStrip + '<div class="notice-box" style="grid-column:1/-1">' + (relView.mode === 'firsts' ? 'Aucun nouveau #1 à venir sur cette période (numéro 1 sans numéro antérieur connu de la série).' : pullOnly ? 'Aucune sortie sur cette période pour votre pull list.' : 'Aucune publication sur cette période.') +
+      gridEl.innerHTML = weekStrip + '<div class="notice-box" style="grid-column:1/-1">' + (relView.syncing ? 'Chargement des sorties de ce mercredi (comics US et albums VF)…' : relView.mode === 'firsts' ? 'Aucun nouveau #1 à venir sur cette période (numéro 1 sans numéro antérieur connu de la série).' : pullOnly ? 'Aucune sortie sur cette période pour votre pull list.' : 'Aucune publication sur cette période.') +
         (cvAvailable() ? '' : ' Importez un calendrier (CSV ou JSON) ou ajoutez une publication.') + (undated ? '<br>' + undated + ' publication(s) sans date : période « Toutes les dates ».' : '') + '</div>';
       relWireStrips(gridEl);
       return;
@@ -22521,11 +22630,17 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
       const variantsHtml = vs => !vs.length ? '' : '<details class="rel-variants"><summary>+' + vs.length + ' variante' + (vs.length > 1 ? 's' : '') + '</summary>' +
         vs.map(v => '<div data-id="' + escapeHtml(v.id) + '"><button class="rel-variant-item" data-open>' + escapeHtml(v.variant || 'Variante') + '</button></div>').join('') + '</details>';
       const focBadge = p => { const f = relViews.focOf(p); return f ? '<span class="rel-date is-foc" title="Date limite de commande chez le libraire (FOC)">FOC ' + relFmtDate(f) + '</span>' : ''; };
-      gridEl.innerHTML = weekStrip + `<div style="grid-column:1/-1;font-size:12px;color:var(--muted)">${relView.day ? new Date(relView.day + 'T12:00:00').toLocaleDateString(uiLocale(), { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' : ''}${relView.mode === 'firsts' ? 'Nouveaux #1 à venir : ' : ''}${items.length} publication(s)${groups.length < items.length ? ' · ' + groups.length + ' numéro(s), variantes regroupées' : ''}${pulledCount ? ` · <b style="color:var(--gold)">${pulledCount} dans votre pull list</b>` : ''}${undated ? ' · ' + undated + ' sans date (voir « Toutes les dates »)' : ''}</div>` +
-        groups.map(({ main: p, variants }) => {
+      const byHouse = relView.mode === 'grid' && !relView.house;
+      const sortedGroups = byHouse ? groups.slice().sort((x, y) => REL_HOUSE_ORDER[relHouse(x.main)] - REL_HOUSE_ORDER[relHouse(y.main)]) : groups;
+      const houseCount = h => groups.filter(g => relHouse(g.main) === h).length;
+      const vfNote = '<span>Albums VF d\'Urban, Panini et Delcourt enregistrés au dépôt légal de la BnF cette semaine-là (souvent quelques jours après la sortie en librairie).</span>';
+      let lastHouse = null;
+      const houseHead = p => { const h = relHouse(p); if (!byHouse || h === lastHouse) return ''; lastHouse = h; return '<h3 class="rel-house-h">' + (REL_HOUSES.find(x => x[0] === h) || ['', h])[1] + ' <small>' + houseCount(h) + '</small>' + (h === 'vf' ? vfNote : '') + '</h3>'; };
+      gridEl.innerHTML = weekStrip + (relView.house === 'vf' ? '<h3 class="rel-house-h">En français ' + vfNote + '</h3>' : '') + `<div style="grid-column:1/-1;font-size:12px;color:var(--muted)">${relView.day ? new Date(relView.day + 'T12:00:00').toLocaleDateString(uiLocale(), { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' : ''}${relView.mode === 'firsts' ? 'Nouveaux #1 à venir : ' : ''}${items.length} publication(s)${groups.length < items.length ? ' · ' + groups.length + ' numéro(s), variantes regroupées' : ''}${pulledCount ? ` · <b style="color:var(--gold)">${pulledCount} dans votre pull list</b>` : ''}${undated ? ' · ' + undated + ' sans date (voir « Toutes les dates »)' : ''}</div>` +
+        sortedGroups.map(({ main: p, variants }) => {
           const st = stOf(p), isP = relIsPulled(st);
           const s = { series: p.series, issue: relNumLabel(p), coverUrl: p.cover ? p.cover.url : '' };
-          return '<article class="comic-card release-card' + (isP ? ' pulled' : '') + '" data-id="' + escapeHtml(p.id) + '" tabindex="0">' +
+          return houseHead(p) + '<article class="comic-card release-card' + (isP ? ' pulled' : '') + '" data-id="' + escapeHtml(p.id) + '" tabindex="0">' +
             '<div class="comic-poster">' + coverImgTag(s) + '<div class="comic-poster-gradient"></div>' +
               relFlagHtml(st) +
             '</div>' +
@@ -22537,19 +22652,19 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
             '</div></article>';
         }).join('');
     } else if (relView.mode === 'month') {
-      const first = new Date(relView.anchor.getFullYear(), relView.anchor.getMonth(), 1);
-      const start = startOfWeek(first), last = new Date(first.getFullYear(), first.getMonth() + 1, 0);
-      const byDay = {};
-      items.forEach(p => { const k = relDay(p); (byDay[k] = byDay[k] || []).push(p); });
-      let html = '<div class="rel-cal">' + ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map(d => '<div class="rel-cal-head">' + d + '</div>').join('');
-      for (let d = new Date(start); d <= last || d.getDay() !== 1; d.setDate(d.getDate() + 1)) {
-        const k = isoDate(d), list = byDay[k] || [], inMonth = d.getMonth() === first.getMonth();
-        html += '<div class="rel-cal-day' + (inMonth ? '' : ' is-out') + (k === relToday() ? ' is-today' : '') + '"><span class="rel-cal-num">' + d.getDate() + '</span>' +
-          list.slice(0, 4).map(p => '<div data-id="' + escapeHtml(p.id) + '"><button class="rel-cal-item' + (p.dates.actual ? ' is-confirmed' : '') + ' st-' + relStatusOf(p) + '" data-open title="' + escapeHtml(relLabel(p) + ' · ' + (p.publisher || '') + ' · ' + REL_STATUS[relStatusOf(p)]) + '">' + escapeHtml(p.market + ' · ' + relLabel(p)) + '</button></div>').join('') +
-          (list.length > 4 ? '<span class="rel-cal-more">+' + (list.length - 4) + '</span>' : '') + '</div>';
-        if (d > last && d.getDay() === 0) break;
-      }
-      gridEl.innerHTML = html + '</div><div class="rel-cal-list">' + items.map(p => relRowHtml(p, !!(stOf(p) && stOf(p).pullPending))).join('') + '</div>' + (undated ? '<p class="rel-note">' + undated + ' publication(s) sans date ne figurent pas dans le calendrier.</p>' : '');
+      // D-150 : le mois en mercredis (les autres jours n'ont pas de sorties de comics)
+      const first = new Date(relView.anchor.getFullYear(), relView.anchor.getMonth(), 1), last = new Date(first.getFullYear(), first.getMonth() + 1, 0);
+      const weds = [];
+      for (let d = new Date(first); d <= last; d.setDate(d.getDate() + 1)) if (d.getDay() === 3) weds.push(isoDate(d));
+      const curWed = relNcbd(relToday());
+      gridEl.innerHTML = '<div class="rel-month-weds">' + weds.map(w => {
+        const list = items.filter(p => relNcbd(relDay(p)) === w), wd = new Date(w + 'T12:00:00');
+        return '<section class="rel-mw' + (w === curWed ? ' is-cur' : '') + '"><header><em>Mer.</em><b>' + wd.getDate() + '</b><span>' + escapeHtml(wd.toLocaleDateString(uiLocale(), { month: 'long' })) + ' · ' + list.length + ' sortie' + (list.length > 1 ? 's' : '') + '</span>' +
+          '<button class="btn secondary rel-mini" data-rel-jump="' + w + '">Ouvrir ce mercredi</button></header><div class="rel-mw-covers">' +
+          (list.length ? list.slice(0, 16).map(p => '<div data-id="' + escapeHtml(p.id) + '"><button class="rel-mw-c" data-open title="' + escapeHtml(relLabel(p) + ' · ' + (p.publisher || '')) + '">' + coverImgTag({ series: p.series, issue: relNumLabel(p), coverUrl: p.cover ? p.cover.url : '' }) + '</button></div>').join('') +
+            (list.length > 16 ? '<span class="rel-mw-more">+' + (list.length - 16) + '</span>' : '') : '<span class="rel-mw-none">Rien de chargé pour ce mercredi : ouvrez-le pour récupérer ses sorties.</span>') +
+          '</div></section>';
+      }).join('') + '</div>';
     } else {
       const groupKey = { list: () => '', publisher: p => p.publisher || 'Éditeur inconnu', series: p => p.series, market: p => (REL_MARKETS[p.market] || {}).label || p.market || 'Marché inconnu' }[relView.mode] || (() => '');
       const groups = new Map();
@@ -22568,8 +22683,12 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     relView.syncing = true;
     renderReleasesGrid();
     const r = await syncReleases('comicvine', range[0], range[1]);
+    renderReleasesGrid();
+    const r2 = RELEASE_CONNECTORS.bnf.available() ? await syncReleases('bnf', range[0], range[1]) : null;
     relView.syncing = false;
-    if (!quiet || r.status !== 'ok') showToast(r.status === 'ok' ? `${r.fetched} sortie(s) à jour, ${r.added} nouvelle(s), ${r.changed} modifiée(s).` : 'Actualisation impossible pour le moment. Réessayez plus tard.');
+    const ok = r.status === 'ok' || (r2 && r2.status === 'ok');
+    const n = (r.fetched || 0) + (r2 ? r2.fetched || 0 : 0), add = (r.added || 0) + (r2 ? r2.added || 0 : 0);
+    if (!quiet || !ok) showToast(ok ? `${n} sortie(s) à jour, dont ${add} nouvelle(s).` : 'Actualisation impossible pour le moment. Réessayez plus tard.');
     renderReleasesGrid();
     return r;
   };
@@ -22578,9 +22697,10 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     await loadReleaseData();
     renderReleasesGrid();
     const range = relRange();
-    if (!range || navigator.webdriver || !navigator.onLine || !cvAvailable() || !srcEnabled('comicvine') || !srcAllowed('comicvine') || relView.syncing || relView.period === 'all' || range[1] < relToday()) return;
-    const seen = (relMeta.ranges || {})['comicvine:' + range[0] + ':' + range[1]];
-    if (seen && Date.now() - new Date(seen).getTime() < 12 * 3600000) return;
+    if (!range || navigator.webdriver || !navigator.onLine || !cvAvailable() || !srcEnabled('comicvine') || !srcAllowed('comicvine') || relView.syncing || relView.period === 'all' || relView.period === 'quarter') return;
+    // D-150 : semaines passées comprises (elles changent peu : relues au plus une fois par semaine)
+    const age = (relMeta.ranges || {})['comicvine:' + range[0] + ':' + range[1]], ttl = range[1] < relToday() ? 7 * 86400000 : 12 * 3600000;
+    if (age && Date.now() - new Date(age).getTime() < ttl) return;
     await relSyncCurrent(true);
   };
   registerViewHooks('releases', { open: () => loadReleasesForWeek(), render: () => renderReleasesGrid() });
@@ -23784,6 +23904,87 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     };
     if (q('[data-remove]')) q('[data-remove]').onclick = () => { const r = mediaRemoveRef(kind, key); box.classList.remove('open'); renderExplorer(); if (r.ok) showToastAction('Visuel retiré.', 'Annuler', () => { r.undo(); renderExplorer(); }); };
   };
+
+  // D-150 : frise des grands événements Marvel, DC et Image. Chaque événement renvoie à sa série principale dans Comic Vine
+  // (identifiant vérifié par nom, année et éditeur ; image = couverture du n° 1 fournie par Comic Vine, créditée), avec un
+  // résumé en français écrit pour Panel. [série CV, année, éditeur, titre VO, titre VF, numéros, image, personnages, résumé]
+  const EV_IMG = p => 'https://comicvine.gamespot.com/a/uploads/scale_medium/' + p;
+  const EV_TIMELINE = [
+    [3352, 1984, 'marvel', 'Secret Wars', 'Les Guerres secrètes', 12, '11/117763/2407772-marvelsuperheroessecretwars01.jpg', ['Spider-Man', 'Captain America', 'Doctor Doom', 'Hulk', 'Wolverine', 'Magneto'], 'Le Beyonder enlève héros et vilains et les jette sur Battleworld, une planète forgée pour qu\'ils s\'affrontent. Spider-Man en revient avec un costume noir… le futur Venom.'],
+    [3441, 1985, 'dc', 'Crisis on Infinite Earths', '', 12, '8/84205/2999062-tn.jpg', ['Superman', 'Batman', 'Wonder Woman', 'Flash', 'Supergirl', 'Monitor'], 'L\'Anti-Monitor détruit les univers parallèles un à un. Les héros de toutes les Terres s\'unissent ; Supergirl et Flash tombent, et le multivers ne fait plus qu\'une seule Terre.'],
+    [4596, 1991, 'marvel', 'The Infinity Gauntlet', 'Le Défi de Thanos', 6, '6/67663/6375308-8894791148-STL078742', ['Thanos', 'Adam Warlock', 'Silver Surfer', 'Captain America', 'Iron Man', 'Thor'], 'Thanos réunit les six gemmes de l\'infini et efface la moitié de l\'univers pour plaire à la Mort. Les héros survivants tentent l\'impossible contre un dieu.'],
+    [5271, 1994, 'dc', 'Zero Hour: Crisis in Time', 'Zero Hour', 5, '11112/111120209/5815491-zero%20hour%20%234%20final.jpg', ['Hal Jordan', 'Superman', 'Batman', 'Green Lantern'], 'Hal Jordan, devenu Parallax, veut effacer le temps pour le réécrire. Le compte à rebours va de 4 à 0, et la chronologie de DC en sort remise à plat.'],
+    [18438, 2004, 'dc', 'Identity Crisis', '', 7, '0/9116/1988182-1.jpg', ['Batman', 'Superman', 'Green Arrow', 'Elongated Man', 'Zatanna', 'Flash'], 'Le meurtre de Sue Dibny pousse la Ligue de justice à enquêter… et révèle qu\'elle a jadis effacé la mémoire de vilains, et même celle de Batman.'],
+    [12049, 2005, 'marvel', 'House of M', '', 8, '0/4/71863-12049-104861-1-house-of-m.jpg', ['Scarlet Witch', 'Magneto', 'Wolverine', 'Quicksilver', 'Captain America', 'Spider-Man'], 'La Sorcière rouge réécrit la réalité : les mutants dominent le monde sous le règne de Magnéto. Puis trois mots, « plus de mutants », et l\'espèce passe de millions à quelques centaines.'],
+    [17983, 2005, 'dc', 'Infinite Crisis', '', 7, '0/1867/169494-17983-105305-3-infinite-crisis.jpg', ['Superman', 'Batman', 'Wonder Woman', 'Superboy-Prime', 'Alexander Luthor'], 'Vingt ans après Crisis, Superboy-Prime et Alexander Luthor veulent recréer un multivers « parfait ». Superman, Batman et Wonder Woman, brouillés, doivent se retrouver.'],
+    [18137, 2006, 'marvel', 'Annihilation', '', 6, '0/77/108866-18137-108532-1-annihilation.jpg', ['Nova', 'Drax', 'Gamora', 'Silver Surfer', 'Annihilus', 'Ronan'], 'Annihilus franchit la Zone négative avec une flotte qui ravage l\'espace. Nova mène la résistance : le cosmos de Marvel renaît, jusqu\'aux futurs Gardiens de la Galaxie.'],
+    [18023, 2006, 'marvel', 'Civil War', '', 7, '0/443/82656-18023-105525-1-civil-war.jpg', ['Iron Man', 'Captain America', 'Spider-Man', 'Reed Richards', 'Falcon'], 'Après le drame de Stamford, une loi oblige les super-héros à se déclarer. Iron Man la défend, Captain America refuse : les Vengeurs se déchirent, et Spider-Man se démasque.'],
+    [18053, 2006, 'dc', '52', '', 52, '1/11307/313155-18053-105733-2-52.jpg', ['Booster Gold', 'Renee Montoya', 'Black Adam', 'Steel', 'The Question'], 'Un an sans Superman, Batman ni Wonder Woman, raconté semaine après semaine en 52 numéros : Booster Gold, Renee Montoya, Black Adam et Steel tiennent la scène.'],
+    [18686, 2007, 'marvel', 'World War Hulk', '', 5, '0/40/135179-18686-110435-1-world-war-hulk.jpg', ['Hulk', 'Iron Man', 'Reed Richards', 'Doctor Strange', 'Black Bolt'], 'Exilé dans l\'espace par les Illuminati, Hulk revient de Sakaar avec ses compagnons de gladiature pour se venger. New York devient son arène.'],
+    [21076, 2008, 'marvel', 'Secret Invasion', '', 8, '1/15776/2743383-si1a.jpg', ['Skrull', 'Iron Man', 'Spider-Woman', 'Nick Fury', 'Norman Osborn'], 'Les Skrulls, capables de prendre n\'importe quelle apparence, ont remplacé des héros depuis des années. Qui est qui ? L\'invasion éclate au grand jour.'],
+    [21712, 2008, 'dc', 'Final Crisis', '', 7, '0/40/402616-21712-130994-1-final-crisis.jpg', ['Darkseid', 'Batman', 'Superman', 'Flash', 'Green Lantern'], 'Darkseid, tombé sur Terre, asservit le monde avec l\'équation d\'anti-vie. La crise de Grant Morrison, celle où Batman semble mourir.'],
+    [26266, 2009, 'dc', 'Blackest Night', '', 9, '6/67663/4367469-01.jpg', ['Hal Jordan', 'Green Lantern', 'Sinestro', 'Black Hand', 'Flash'], 'Les anneaux noirs de Nekron relèvent les héros et vilains morts. Green Lantern et les corps de toutes les couleurs de l\'émotion s\'allient contre la nuit la plus noire.'],
+    [30023, 2009, 'image', 'Image United', '', 4, '6/67663/2205983-01.jpg', ['Spawn', 'Savage Dragon', 'Witchblade', 'Youngblood'], 'Les fondateurs d\'Image dessinent ensemble un même crossover, case par case : Spawn, Savage Dragon et les héros de la maison se croisent enfin.'],
+    [30904, 2010, 'marvel', 'Siege', '', 4, '5/52045/1084030-siege001_dc11_0001.jpg', ['Norman Osborn', 'Thor', 'Captain America', 'Iron Man', 'Sentry', 'Loki'], 'Norman Osborn lance ses Vengeurs noirs sur Asgard, qui flotte au-dessus de l\'Oklahoma. La fin de son règne et le retour des vrais Vengeurs.'],
+    [39997, 2011, 'dc', 'Flashpoint', '', 5, '6/66303/1799012-4_07f2adda8d.jpeg', ['Flash', 'Batman', 'Aquaman', 'Wonder Woman', 'Reverse-Flash'], 'Barry Allen se réveille dans un monde où sa mère vit, où Batman est Thomas Wayne et où Atlantes et Amazones se font la guerre. Pour réparer, il relance tout l\'univers DC.'],
+    [39611, 2011, 'marvel', 'Fear Itself', '', 7, '6/67663/2085030-01a.jpg', ['Thor', 'Captain America', 'Odin', 'Hulk', 'The Thing'], 'Le Serpent, dieu de la peur et frère d\'Odin, envoie des marteaux qui changent héros et vilains en ses généraux. Le monde entier cède à la panique.'],
+    [47331, 2012, 'marvel', 'Avengers vs. X-Men', '', 12, '11/110017/2275022-www.jpg', ['Cyclops', 'Captain America', 'Hope Summers', 'Wolverine', 'Iron Man', 'Phoenix'], 'La force Phénix revient vers Hope Summers. Cyclope y voit le salut des mutants, Captain America une menace : Vengeurs et X-Men entrent en guerre.'],
+    [66319, 2013, 'marvel', 'Infinity', '', 6, '6/67663/3237209-01a.jpg', ['Thanos', 'Captain America', 'Black Bolt', 'Thor', 'Ex Nihilo'], 'Pendant que les Vengeurs combattent les Bâtisseurs aux confins de l\'espace, Thanos attaque une Terre sans défense pour trouver son fils caché.'],
+    [67014, 2013, 'dc', 'Forever Evil', '', 7, '6/67663/3287041-01a.jpg', ['Lex Luthor', 'Ultraman', 'Owlman', 'Batman', 'Sinestro'], 'Le Syndicat du crime d\'une Terre parallèle a éliminé la Ligue de justice et pris le pouvoir. Lex Luthor monte sa propre équipe pour reprendre la planète.'],
+    [81833, 2015, 'marvel', 'Secret Wars', '', 9, '6/67663/4545264-01.jpg', ['Doctor Doom', 'Reed Richards', 'Black Panther', 'Thanos', 'Miles Morales'], 'Les univers se percutent et disparaissent. Fatalis, devenu dieu, sauve ce qu\'il peut sur Battleworld, une mosaïque de mondes. La fin de l\'univers Ultimate et un nouveau départ.'],
+    [81060, 2015, 'dc', 'Convergence', '', 9, '6/67663/4502501-01.jpg', ['Brainiac', 'Superman', 'Batman', 'Telos'], 'Brainiac a mis en bouteille des villes de toutes les époques de DC et les force à s\'affronter. Un hommage aux continuités d\'avant les New 52.'],
+    [90521, 2016, 'marvel', 'Civil War II', '', 9, '6/67663/5211082-00.jpg', ['Captain Marvel', 'Iron Man', 'Miles Morales', 'Ulysses'], 'Un Inhumain, Ulysse, voit l\'avenir. Captain Marvel veut arrêter les crimes avant qu\'ils arrivent, Iron Man refuse de juger sur une prédiction : nouvelle guerre civile.'],
+    [100840, 2017, 'marvel', 'Secret Empire', '', 11, '6/67663/5808960-00.jpg', ['Captain America', 'Hydra', 'Sam Wilson', 'Black Widow', 'Iron Man'], 'Réécrit par le Cube cosmique, Captain America se révèle agent d\'Hydra et prend le contrôle des États-Unis. Les héros entrent en résistance.'],
+    [103508, 2017, 'dc', 'Dark Nights: Metal', 'Batman Metal', 6, '6/67663/6012380-01.jpg', ['Batman', 'The Batman Who Laughs', 'Barbatos', 'Superman', 'Hawkman'], 'Batman découvre le Multivers noir, un monde de cauchemars sous l\'univers DC, d\'où surgissent sept Batman maléfiques, dont le Batman qui rit.'],
+    [106286, 2017, 'dc', 'Doomsday Clock', '', 12, '6/67663/6152995-01.jpg', ['Doctor Manhattan', 'Ozymandias', 'Rorschach', 'Superman', 'Batman'], 'Ozymandias et un nouveau Rorschach, venus du monde de Watchmen, débarquent dans l\'univers DC. Docteur Manhattan est au cœur de ce qui a réécrit son histoire.'],
+    [113880, 2018, 'dc', 'Heroes in Crisis', '', 9, '6/67663/6624933-01.jpg', ['Batman', 'Superman', 'Wonder Woman', 'Harley Quinn', 'Booster Gold', 'Wally West'], 'Au Sanctuaire, centre secret où les héros soignent leurs traumatismes, un massacre a lieu. Une enquête sur la culpabilité et ce que coûte d\'être un héros.'],
+    [118154, 2019, 'marvel', 'War of the Realms', 'La Guerre des royaumes', 6, '6/67663/6875025-01.jpg', ['Thor', 'Malekith', 'Jane Foster', 'Loki', 'Odin'], 'Malekith et ses alliés envahissent la Terre, dernier des dix royaumes à tenir. Thor, Jane Foster et tous les héros défendent Midgard.'],
+    [128616, 2020, 'marvel', 'Empyre', '', 6, '6/67663/7468213-01.jpg', ['Hulkling', 'Captain Marvel', 'Fantastic Four', 'Wiccan'], 'Kree et Skrulls, unis sous un même empereur, Hulkling, arrivent sur Terre en pleine guerre contre les Cotati, des plantes conquérantes.'],
+    [127927, 2020, 'dc', 'Dark Nights: Death Metal', 'Batman Death Metal', 7, '6/67663/7423185-01.jpg', ['Wonder Woman', 'The Batman Who Laughs', 'Batman', 'Superman', 'Perpetua'], 'Le Batman qui rit règne sur un monde dévasté. Wonder Woman mène la dernière résistance pour sauver tout le multivers DC.'],
+    [132376, 2021, 'marvel', 'King in Black', '', 5, '6/67663/7696294-01.jpg', ['Venom', 'Eddie Brock', 'Knull', 'Spider-Man', 'Dylan Brock'], 'Knull, dieu des symbiotes, enferme la Terre sous un dôme de ténèbres. Eddie Brock et Venom sont les seuls à pouvoir l\'affronter.'],
+    [144123, 2022, 'marvel', 'A.X.E.: Judgment Day', '', 6, '12/124259/8585692-large-2599422.jpg', ['Eternals', 'X-Men', 'Avengers', 'Ikaris', 'Iron Man'], 'Les Éternels déclarent la guerre aux mutants de Krakoa, et un Céleste se met à juger chaque humain, mutant et Éternel. Verdict dans un jour.'],
+    [143565, 2022, 'dc', 'Dark Crisis', '', 7, '11159/111591490/8526342-25209f3b7985e3bed3451834a89c8019e25f.jpg', ['Nightwing', 'Pariah', 'Deathstroke', 'Superman', 'Justice League'], 'La Ligue de justice a disparu face à la Grande Ténèbre de Pariah. Nightwing et une nouvelle génération de héros doivent prendre la relève.'],
+    [152092, 2023, 'dc', 'Knight Terrors', '', 4, '11/110017/9013005-wwww.jpg', ['Batman', 'Deadman', 'Insomnia'], 'Insomnia plonge le monde dans un sommeil où chacun revit ses pires cauchemars. Batman et Deadman cherchent comment réveiller tout le monde.'],
+    [157939, 2024, 'marvel', 'Blood Hunt', '', 5, '11/110017/9347973-wwww.jpg', ['Blade', 'Doctor Strange', 'Spider-Man', 'Captain America', 'Moon Knight'], 'Les vampires éclipsent le soleil et attaquent partout à la fois. Blade, retourné contre les siens, est au cœur de la nuit la plus longue de Marvel.'],
+    [158685, 2024, 'dc', 'Absolute Power', '', 4, '11/110017/9403363-wwww.jpg', ['Amanda Waller', 'Superman', 'Batman', 'Wonder Woman', 'Brainiac'], 'Amanda Waller et une Brainiac Queen volent les pouvoirs des héros de la Terre. Superman, Batman et Wonder Woman doivent résister sans eux.'],
+    [162403, 2025, 'marvel', 'One World Under Doom', '', 9, '11/110017/9627335-wwww.jpg', ['Doctor Doom', 'Fantastic Four', 'Avengers', 'Doctor Strange'], 'Devenu Sorcier suprême, Fatalis se proclame souverain du monde entier, et beaucoup l\'acceptent. Comment combattre un tyran que le monde a laissé gagner ?']
+  ].map(([vol, year, pub, title, vf, issues, img, chars, text]) => ({ vol, year, pub, title, vf, issues, img: EV_IMG(img), chars, text }));
+  const EV_PUBS = [['', 'Tous'], ['marvel', 'Marvel'], ['dc', 'DC'], ['image', 'Image']];
+  // Noms français usuels des personnages (affichage) ; la correspondance avec Comic Vine garde le nom anglais
+  const EV_FR_NAMES = { 'Doctor Doom': 'Fatalis', 'Scarlet Witch': 'Sorcière rouge', 'Silver Surfer': 'Surfer d\'argent', 'Reed Richards': 'Mister Fantastic', 'Cyclops': 'Cyclope', 'The Thing': 'La Chose', 'Black Widow': 'Veuve noire', 'Doctor Strange': 'Docteur Strange', 'Eternals': 'Éternels', 'Fantastic Four': 'Quatre Fantastiques', 'Avengers': 'Vengeurs', 'Justice League': 'Ligue de justice', 'Doctor Manhattan': 'Docteur Manhattan', 'The Batman Who Laughs': 'Le Batman qui rit', 'Skrull': 'Skrulls', 'Ulysses': 'Ulysse', 'Hope Summers': 'Hope Summers', 'Phoenix': 'Phénix', 'Quicksilver': 'Vif-Argent', 'Elongated Man': 'Elongated Man', 'Hydra': 'Hydra' };
+  const evName = n => EV_FR_NAMES[n] || n;
+  const evNorm = n => catNorm(String(n || '').replace(/^the /i, ''));
+  const evOfNames = names => { const ks = new Set(names.filter(Boolean).map(evNorm)); return EV_TIMELINE.filter(e => e.chars.some(c => ks.has(evNorm(c)))); };
+  const evGuideFor = e => exGuides().find(g => exIsEvent(g) && catNorm(g.title || '').replace(/^the /, '') === catNorm(e.title).replace(/^the /, ''));
+  const evCard = (e, side) => {
+    const g = evGuideFor(e);
+    return '<article class="ev-card' + (side ? ' is-' + side : '') + '" data-pub="' + e.pub + '"><span class="ev-dot" aria-hidden="true"></span>' +
+      '<button class="ev-cover" data-ex-cv="volume:' + e.vol + '" aria-label="Ouvrir ' + h(e.title) + '"><img src="' + h(e.img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-onerr="hide"></button>' +
+      '<div class="ev-body"><span class="ev-year">' + e.year + '</span><span class="ev-pub ev-pub-' + e.pub + '">' + ({ marvel: 'Marvel', dc: 'DC', image: 'Image' })[e.pub] + '</span>' +
+      '<h4>' + h(e.vf || e.title) + '</h4>' + (e.vf ? '<small class="ev-vo">VO : ' + h(e.title) + '</small>' : '') + '<p>' + h(e.text) + '</p>' +
+      '<div class="ev-chars">' + e.chars.map(c => '<button class="ev-char" data-ev-char="' + h(c) + '">' + h(evName(c)) + '</button>').join('') + '</div>' +
+      '<div class="ev-acts"><button class="btn rel-mini" data-ex-cv="volume:' + e.vol + '">Lire la série · ' + e.issues + ' n°</button>' + (g ? '<button class="btn secondary rel-mini" data-ex-guide="' + h(g.id) + '">Guide de lecture</button>' : '') + '</div></div></article>';
+  };
+  const exEventsHtml = () => {
+    const pub = exView.evPub || '', ch = exView.evChar || '';
+    const top = (() => { const m = new Map(); EV_TIMELINE.filter(e => !pub || e.pub === pub).forEach(e => e.chars.forEach(c => m.set(c, (m.get(c) || 0) + 1))); return [...m.entries()].filter(x => x[1] > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 18).map(x => x[0]); })();
+    const list = EV_TIMELINE.filter(e => (!pub || e.pub === pub) && (!ch || e.chars.some(c => evNorm(c) === evNorm(ch)))).sort((a, b) => a.year - b.year);
+    let lastDec = 0, i = 0;
+    const rows = list.map(e => { const dec = Math.floor(e.year / 10) * 10; const head = dec !== lastDec ? (lastDec = dec, '<li class="ev-decade"><span>Années ' + (dec < 2000 ? String(dec).slice(2) : dec) + '</span></li>') : ''; return head + '<li>' + evCard(e, (i++ % 2) ? 'right' : 'left') + '</li>'; }).join('');
+    return '<section class="ex-sec ev-sec"><div class="ex-sec-head"><h3>Les grands événements</h3><p>De 1984 à aujourd\'hui, les crossovers qui ont tout changé chez Marvel, DC et Image. Choisissez un personnage pour suivre son parcours d\'événement en événement.</p></div>' +
+      '<div class="ev-filters"><div class="rel-houses" role="tablist" aria-label="Éditeur">' + EV_PUBS.map(([k, l]) => '<button role="tab" class="rel-house' + (pub === k ? ' is-on' : '') + '" aria-selected="' + (pub === k) + '" data-ev-pub="' + k + '">' + l + ' <b>' + EV_TIMELINE.filter(e => !k || e.pub === k).length + '</b></button>').join('') + '</div>' +
+      '<div class="ev-follow"><span>Suivre un personnage :</span>' + top.map(c => '<button class="ev-char' + (evNorm(c) === evNorm(ch) ? ' is-on' : '') + '" data-ev-char="' + h(c) + '">' + h(evName(c)) + '</button>').join('') + (ch ? '<button class="ev-char is-clear" data-ev-char="">✕ ' + h(evName(ch)) + '</button>' : '') + '</div></div>' +
+      (ch ? '<p class="ev-path">Le parcours de <b>' + h(evName(ch)) + '</b> : ' + list.length + ' événement' + (list.length > 1 ? 's' : '') + (list.length ? ', de ' + list[0].year + ' à ' + list[list.length - 1].year : '') + '.</p>' : '') +
+      (list.length ? '<ol class="ev-line">' + rows + '</ol>' : '<p class="ex-note">Aucun événement pour ce choix.</p>') +
+      '<p class="ex-credit">Couvertures des n° 1 et fiches des séries : Comic Vine. Résumés écrits pour Panel.</p></section>';
+  };
+  // Fiche d'un personnage : ses grands événements, dans l'ordre
+  const exCvEventsHtml = (t, d) => {
+    if (!['character', 'team'].includes(t) || !d) return '';
+    const evs = evOfNames([d.name, d.real_name].concat(String(d.aliases || '').split(',').map(x => x.trim()))).sort((a, b) => a.year - b.year);
+    if (!evs.length) return '';
+    return '<div class="ex-cvd-block"><h4>Ses grands événements <small>' + evs.length + '</small></h4><div class="ev-strip">' + evs.map(e => '<button class="ev-mini" data-ex-cv="volume:' + e.vol + '"><img src="' + h(e.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-onerr="hide"><b>' + h(e.vf || e.title) + '</b><small>' + e.year + ' · ' + ({ marvel: 'Marvel', dc: 'DC', image: 'Image' })[e.pub] + '</small></button>').join('') + '</div></div>';
+  };
   const exGuideCard = (g, big) => {
     const n = ((g.orders || [])[0] || { entries: [] }).entries.length;
     return '<button class="ex-gcard' + (big ? ' is-big' : '') + '" data-ex-guide="' + h(g.id) + '">' + exMediaImg('guide', g, 'ex-gcard-img') +
@@ -23866,7 +24067,7 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     const s = $('exSearch'); if (!s || !document.body.classList.contains('view-discover') || !s.getClientRects().length) return;
     e.preventDefault(); s.focus(); s.select();
   });
-  const EX_TOPICS = [['foryou', 'Pour toi'], ['characters', 'Personnages'], ['series', 'Séries'], ['guides', 'Guides'], ['news', 'Actualités'], ['universes', 'Univers']];
+  const EX_TOPICS = [['foryou', 'Pour toi'], ['events', 'Événements'], ['characters', 'Personnages'], ['series', 'Séries'], ['guides', 'Guides'], ['news', 'Actualités'], ['universes', 'Univers']];
   const exHomeHtml = () => {
     const guides = exGuides();
     const featured = guides.filter(g => g.featured && !exIsEvent(g));
@@ -23896,7 +24097,8 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
         (featured.length ? sec('exSecFeatured', 'À la une', '', '<div class="ex-featured">' + featured.slice(0, 3).map(g => exGuideCard(g, true)).join('') + '</div>') : '<section class="ex-sec" id="exSecFeatured" hidden></section>') +
         exChallengesHtml() + '<div id="exQuiz"></div>' + exClubHtml() +
         sec('exSecTiles', 'Explorer', '', '<div class="ex-tiles">' +
-          tile('is-guides', 'data-ex-topic-go="guides"', 'Guides de lecture', 'Événements, sagas, parcours') +
+          tile('is-guides', 'data-ex-topic-go="events"', 'Grands événements', 'La frise de 1984 à aujourd\'hui') +
+          tile('is-guides', 'data-ex-topic-go="guides"', 'Guides de lecture', 'Sagas et parcours') +
           tile('is-chars', 'data-ex-topic-go="characters"', 'Personnages', 'Héros, équipes, ennemis') +
           tile('is-news', 'data-ex-topic-go="news"', 'Actualités', 'Comics, BD, films et séries') +
           tile('is-cosmos', 'data-ex-go="cosmos"', 'Cosmos et multivers', 'Les cartes illustrées') +
@@ -23905,6 +24107,7 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
           tile('is-maps', 'data-ex-go="maps"', 'Cartes des univers', 'Marvel et DC en grand') +
           (guides.length ? tile('is-random', 'data-ex-rnd="1"', 'Surprends-moi', 'Un guide au hasard') : '') + '</div>') +
         '<div class="ex-personal-foot">' + exPersonalizeHtml() + '</div>') +
+      pane('events', exEventsHtml()) +
       pane('characters', '<div class="ex-index">' +
         sec('exSecCharacters', 'Personnages', 'Touchez un nom pour ouvrir ses comics et ses guides.', chars.length ? '<div class="ex-chips">' + chars.map(c => '<button class="ex-chip" data-ex-go="character" data-ex-id="' + h(c.key) + '">' + h(c.name) + (c.verified ? '' : ' <small>non vérifié</small>') + '</button>').join('') + '</div>' : '<p class="ex-note">Aucun personnage renseigné.</p>') + '</div>') +
       pane('series', '<div class="ex-index">' +
@@ -24271,6 +24474,62 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     ex.wd = wd && wd.found ? wd : null;
     if (app && app.latest && app.latest[0]) exFollowSeen(ref, app.latest[0]);
     if (exView.page === 'cv' && exView.id === ref) renderExplorer();
+  };
+
+  // D-150 : les fiches se lisent en français dans Panel. 1) l'article de Wikipédia en français (texte long, CC BY-SA 4.0)
+  // apporté par le relais ; 2) sinon, la traduction intégrée au navigateur (API Translator, sur l'appareil, rien n'est envoyé) ;
+  // 3) les pouvoirs ont leur dictionnaire. Aucun renvoi vers un site extérieur pour lire la suite.
+  const CV_POWERS_FR = { 'Agility': 'Agilité', 'Flight': 'Vol', 'Super Strength': 'Force surhumaine', 'Super Speed': 'Super-vitesse', 'Stamina': 'Endurance', 'Healing': 'Guérison accélérée', 'Invulnerability': 'Invulnérabilité', 'Durability': 'Résistance physique', 'Energy Blasts': 'Rafales d\'énergie', 'Telepathy': 'Télépathie', 'Telekinesis': 'Télékinésie', 'Shape Shifting': 'Métamorphose', 'Intellect': 'Intelligence', 'Genius': 'Génie', 'Weapon Master': 'Maître d\'armes', 'Marksmanship': 'Tir de précision', 'Martial Arts': 'Arts martiaux', 'Stealth': 'Discrétion', 'Leadership': 'Meneur', 'Teleportation': 'Téléportation', 'Magic': 'Magie', 'Immortality': 'Immortalité', 'Regeneration': 'Régénération', 'Wall Clinging': 'Adhérence aux murs', 'Danger Sense': 'Sens du danger', 'Super Senses': 'Sens surdéveloppés', 'Enhanced Senses': 'Sens accrus', 'Invisibility': 'Invisibilité', 'Size Changing': 'Changement de taille', 'Elasticity': 'Élasticité', 'Gadgets': 'Gadgets', 'Cyborg': 'Cyborg', 'Energy Absorption': 'Absorption d\'énergie', 'Energy Manipulation': 'Manipulation de l\'énergie', 'Force Field': 'Champ de force', 'Precognition': 'Précognition', 'Time Travel': 'Voyage dans le temps', 'Unarmed Combat': 'Combat à mains nues', 'Weapon-based Powers': 'Armes', 'Power Suit': 'Armure', 'Sonic Scream': 'Cri sonique', 'Weather Control': 'Contrôle du climat', 'Fire Control': 'Contrôle du feu', 'Ice Control': 'Contrôle de la glace', 'Electricity Control': 'Contrôle de l\'électricité', 'Magnetism': 'Magnétisme', 'Mind Control': 'Contrôle mental', 'Illusions': 'Illusions', 'Animal Control': 'Contrôle des animaux', 'Water Breathing': 'Respiration aquatique', 'Underwater breathing': 'Respiration aquatique', 'Toxin and Disease Resistance': 'Résistance aux toxines et maladies', 'Cosmic Power': 'Pouvoir cosmique', 'Reality Manipulation': 'Altération de la réalité', 'Matter Manipulation': 'Manipulation de la matière', 'Psionic': 'Pouvoirs psioniques', 'Hypnosis': 'Hypnose', 'Swimming': 'Nage', 'Expert Tactician': 'Tacticien hors pair', 'Intimidation': 'Intimidation', 'Detective': 'Enquêteur', 'Super Smell': 'Odorat surdéveloppé', 'Super Hearing': 'Ouïe surdéveloppée', 'Super Vision': 'Vision surdéveloppée', 'Night Vision': 'Vision nocturne', 'X-Ray Vision': 'Vision à rayons X', 'Heat Vision': 'Vision thermique', 'Freeze Breath': 'Souffle glacial', 'Longevity': 'Longévité', 'Hand-to-hand Combat': 'Corps à corps', 'Willpower': 'Volonté', 'Energy Constructs': 'Constructions d\'énergie', 'Power Ring': 'Anneau de pouvoir', 'Speed Force': 'Speed Force', 'Phasing': 'Intangibilité', 'Intangibility': 'Intangibilité', 'Density Control': 'Contrôle de la densité', 'Claws': 'Griffes', 'Adhesion': 'Adhérence', 'Spider Sense': 'Sens d\'araignée', 'Web Slinging': 'Toiles', 'Sorcery': 'Sorcellerie', 'Possession': 'Possession', 'Empathy': 'Empathie', 'Astral Projection': 'Projection astrale', 'Dimensional Travel': 'Voyage dimensionnel', 'Omnilingualism': 'Maîtrise de toutes les langues', 'Multilingual': 'Polyglotte', 'Berserker Rage': 'Rage berserk', 'Vibranium Shield': 'Bouclier en vibranium', 'Peak Human Condition': 'Condition humaine optimale', 'Enhanced Strength': 'Force accrue', 'Enhanced Speed': 'Vitesse accrue', 'Enhanced Agility': 'Agilité accrue', 'Enhanced Reflexes': 'Réflexes accrus', 'Reflexes': 'Réflexes', 'Accelerated Healing': 'Guérison accélérée', 'Electrokinesis': 'Électrokinésie', 'Pyrokinesis': 'Pyrokinésie', 'Cryokinesis': 'Cryokinésie', 'Hydrokinesis': 'Hydrokinésie', 'Technopathy': 'Technopathie', 'Mimicry': 'Imitation', 'Power Absorption': 'Absorption de pouvoirs', 'Duplication': 'Duplication', 'Super Breath': 'Souffle surpuissant', 'Shapeshifting': 'Métamorphose', 'Stretching': 'Élasticité', 'Animal Abilities': 'Capacités animales', 'Super Sight': 'Vue surdéveloppée', 'Implants': 'Implants', 'Feral': 'Instinct sauvage', 'Immortal': 'Immortel', 'Escape Artist': 'Roi de l\'évasion', 'Tracking': 'Pistage', 'Swordsmanship': 'Maniement de l\'épée', 'Enhance Mutation': 'Mutation renforcée', 'Omni-lingual': 'Maîtrise de toutes les langues', 'Berserker Strength': 'Force berserk', 'Leaping': 'Bonds', 'Hacking': 'Piratage informatique', 'Computer Hacking': 'Piratage informatique', 'Pilot': 'Pilote', 'Gymnastics': 'Gymnastique', 'Acrobatics': 'Acrobaties', 'Bilingual': 'Bilingue', 'Engineering': 'Ingénierie', 'Scientist': 'Scientifique', 'Healing Factor': 'Facteur auto-guérisseur', 'Body Armor': 'Armure corporelle', 'Super Durability': 'Résistance surhumaine', 'Energy Sword': 'Épée d\'énergie', 'Wings': 'Ailes', 'Gliding': 'Vol plané', 'Psychic': 'Pouvoirs psychiques', 'Mind Reading': 'Lecture des pensées', 'Energy Projection': 'Projection d\'énergie', 'Light Manipulation': 'Manipulation de la lumière', 'Sound Manipulation': 'Manipulation du son', 'Earth Control': 'Contrôle de la terre', 'Plant Control': 'Contrôle des plantes', 'Optic Blasts': 'Rafales optiques', 'Healing Others': 'Soin d\'autrui', 'Necromancy': 'Nécromancie', 'Resurrection': 'Résurrection', 'Vampirism': 'Vampirisme', 'Super Jump': 'Super-saut', 'Strategist': 'Stratège', 'Inventor': 'Inventeur', 'Disguise': 'Déguisement', 'Thrown Weapons': 'Armes de jet', 'Archery': 'Tir à l\'arc', 'Firearms': 'Armes à feu', 'Boxing': 'Boxe', 'Interrogation': 'Interrogatoire', 'Seduction': 'Séduction', 'Symbiote': 'Symbiote', 'Power Cosmic': 'Pouvoir cosmique' };
+  const exTrCache = new Map(), exTr = { api: null };
+  const exTranslator = async () => {
+    if (exTr.api) return exTr.api;
+    if (exTr.api === false || typeof Translator === 'undefined' || !Translator.availability) return null;
+    try {
+      const av = await Translator.availability({ sourceLanguage: 'en', targetLanguage: 'fr' });
+      if (av === 'unavailable') { exTr.api = false; return null; }
+      // Le modèle se télécharge sur l'appareil au premier usage, ce que le navigateur n'autorise qu'après un geste
+      if (av !== 'available' && !(navigator.userActivation && navigator.userActivation.isActive)) return null;
+      exTr.api = await Translator.create({ sourceLanguage: 'en', targetLanguage: 'fr' });
+      return exTr.api;
+    } catch (_) { return null; }
+  };
+  const exTranslate = async text => {
+    text = String(text || '').trim();
+    if (!text) return '';
+    if (exTrCache.has(text)) return exTrCache.get(text);
+    const t = await exTranslator();
+    if (!t) return '';
+    try { const out = String(await t.translate(text)).slice(0, 4000); exTrCache.set(text, out); return out; } catch (_) { return ''; }
+  };
+  const exCvFrLoad = async ref => {
+    const d = exCvDetail.data;
+    if (uiLang !== 'fr' || !d || exCvDetail.key !== ref) return;
+    const [t] = String(ref).split(':');
+    const fr = exCvDetail.fr = { key: ref, text: null, deck: '', desc: '', bio: '', powers: {} };
+    const wd = exCvDetail.extra && exCvDetail.extra.wd;
+    const live = () => exCvDetail.key === ref && exCvDetail.fr === fr;
+    const rerender = () => { if (live() && exView.page === 'cv' && exView.id === ref) renderExplorer(); };
+    if (['character', 'team', 'person'].includes(t) && apiBase() && !(relayStatus && relayStatus.frtext === false)) {
+      const fw = wd && /^https:\/\/fr\.wikipedia\.org\/wiki\/./.test(wd.frwiki || '') ? wd.frwiki.split('/wiki/')[1] : '';
+      const q = fw ? { title: fw } : { name: d.name, pub: d.publisher ? d.publisher.name : '' };
+      try {
+        const r = await fetch(apiBase() + '/frtext?' + new URLSearchParams(q), { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(20000) });
+        const j = r.ok ? await r.json() : null;
+        fr.text = j && j.found && j.text ? j : false;
+      } catch (_) { fr.text = false; }
+      if (!live()) return;
+      rerender();
+    } else fr.text = false;
+    const ev = t === 'volume' ? EV_TIMELINE.find(e => e.vol === Number(d.id)) : null;
+    const need = [];
+    if (!fr.text && !ev && !(wd && wd.summary && wd.summaryLang === 'fr') && d.deck) need.push(['deck', d.deck]);
+    if (!fr.text && d.text) need.push(['desc', d.text]);
+    if (!fr.text && wd && wd.summary && wd.summaryLang !== 'fr') need.push(['bio', wd.summary]);
+    const pw = (d.powers || []).filter(p => !CV_POWERS_FR[p.name]);
+    if ((!need.length && !pw.length) || !await exTranslator()) return;
+    for (const [k, v] of need) { const o = await exTranslate(v); if (!live()) return; if (o) fr[k] = o; }
+    if (pw.length) { const o = (await exTranslate(pw.map(p => p.name).join('\n'))).split('\n'); if (o.length === pw.length) pw.forEach((p, i) => { if (o[i].trim()) fr.powers[p.name] = o[i].trim(); }); }
+    rerender();
   };
   // D-67 — VO et VF reliées sur la fiche d'une série
   const exVfHtml = (d, xt) => {
@@ -24647,7 +24906,7 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
       exCvDetail.data = data;
       exCvDetail.status = 'done';
       { const f = exFollows(); if (f[ref] && f[ref].isNew) { f[ref].isNew = false; exFollowsSave(f); } }
-      exCvExtraLoad(ref);
+      exCvExtraLoad(ref).then(() => exCvFrLoad(ref), () => exCvFrLoad(ref));
       if (t === 'volume') {
         let iss = exCvCacheGet('v|' + id);
         if (!iss && cvAvailable()) {
@@ -24716,7 +24975,22 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
       app && app.latest.length ? '<div class="ex-cvd-block"><h4>Apparitions récentes <small>' + app.latest.length + ' sur ' + app.total.toLocaleString(uiLocale()) + '</small></h4><div class="ex-cv-grid is-issues">' + app.latest.map(x => '<button class="ex-cv" data-ex-cv="issue:' + x.id + '"><span class="ex-cv-media">' + (x.image ? '<img src="' + h(x.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '<img src="' + h(exArt((x.volume ? x.volume.name : '') + ' ' + x.issue_number, '')) + '" alt="" aria-hidden="true">') + '</span><b>' + h((x.volume ? x.volume.name : '') + ' #' + x.issue_number) + '</b><small>' + h(exShortDate(x.date)) + '</small></button>').join('') + '</div></div>' : '';
     // D-104 : la biographie suit la langue de Panel (Wikipédia dans cette langue) ; le texte d'origine, en anglais, reste disponible replié
     const localBio = !!(wd && wd.summary && wd.summaryLang === uiLang);
-    const bio = wd && wd.summary && !localBio ? '<div class="ex-cvd-block ex-cvd-bio"><h4>Biographie <small>' + (wd.summaryLang === 'en' && uiLang !== 'en' ? 'Wikipédia, en anglais' : 'Wikipédia') + '</small></h4><p>' + h(wd.summary) + '</p><a class="ex-link" href="' + h(wd.summaryUrl) + '" target="_blank" rel="noopener noreferrer">Lire l\'article complet</a></div>' : '';
+    const fx = uiLang === 'fr' && exCvDetail.fr && exCvDetail.fr.key === ref ? exCvDetail.fr : null;
+    const frPars = fx && fx.text ? String(fx.text.text).split(/\n+/).map(x => x.trim()).filter(x => x.length > 30) : [];
+    const evInfo = t === 'volume' ? EV_TIMELINE.find(e => e.vol === Number(d.id)) : null;
+    const autoNote = ' <small class="ex-lang-note">traduit automatiquement sur cet appareil</small>';
+    const pars = a => a.map(p => '<p>' + h(p) + '</p>').join('');
+    const bio = frPars.length ? '<div class="ex-cvd-block ex-cvd-bio ex-cvd-fr">' + (frPars.length > 1 ? '<h4>Biographie <small>en français</small></h4>' + pars(frPars.slice(1, 4)) + (frPars.length > 4 ? '<details class="ex-cvd-more"><summary>Lire la suite</summary>' + pars(frPars.slice(4)) + '</details>' : '') : '') + '<p class="ex-credit">Texte : article « ' + h(fx.text.title) + ' » de Wikipédia en français, licence CC BY-SA 4.0.</p></div>' :
+      wd && wd.summary && !localBio ? '<div class="ex-cvd-block ex-cvd-bio"><h4>Biographie <small>' + (fx && fx.bio ? 'Wikipédia' : wd.summaryLang === 'en' && uiLang !== 'en' ? 'Wikipédia, en anglais' : 'Wikipédia') + '</small></h4><p' + (fx && fx.bio ? ' lang="fr">' + h(fx.bio) + autoNote : ' lang="' + h(wd.summaryLang || 'en') + '">' + h(wd.summary)) + '</p></div>' : '';
+    const langNote = uiLang !== 'en' ? ' <small class="ex-lang-note">(' + (fx && fx.text === null ? 'recherche d\'un texte en français…' : 'en anglais : aucun texte en ' + h(I18N.LOCALES[uiLang].toLowerCase()) + ' trouvé') + ')</small>' : '';
+    const deckHtml = evInfo && uiLang === 'fr' ? '<p class="ex-cvd-deck" lang="fr">' + h(evInfo.text) + '</p>' :
+      frPars.length ? '<p class="ex-cvd-deck ex-cvd-localbio" lang="fr">' + h(frPars[0]) + '</p>' :
+      localBio ? '<p class="ex-cvd-deck ex-cvd-localbio" lang="' + h(uiLang) + '">' + h(wd.summary) + '</p>' :
+      fx && fx.deck ? '<p class="ex-cvd-deck" lang="fr">' + h(fx.deck) + autoNote + '</p>' :
+      d.deck ? '<p class="ex-cvd-deck" lang="en">' + h(d.deck) + langNote + '</p>' : '';
+    const textHtml = !d.text || frPars.length ? '' : fx && fx.desc ? '<details class="ex-cvd-text"><summary>' + (t === 'issue' ? 'Résumé' : 'Présentation') + ' <small class="ex-lang-note">traduit automatiquement</small></summary><p lang="fr">' + h(fx.desc) + '</p></details>' :
+      '<details class="ex-cvd-text"' + (d.deck || localBio || uiLang !== 'en' ? '' : ' open') + '><summary>' + (t === 'issue' ? 'Résumé' : 'Présentation') + (uiLang !== 'en' ? ' d\'origine (en anglais)' : '') + '</summary><p lang="en">' + h(d.text) + (d.text.length >= 1400 ? '…' : '') + '</p></details>';
+    const powerFr = n => uiLang === 'fr' ? CV_POWERS_FR[n] || (fx && fx.powers[n]) || n : n;
     const vf = t === 'volume' ? exVfHtml(d, xt) : '';
     const members = wd && wd.memberOf.length ? '<div class="ex-cvd-block"><h4>Affiliations</h4><div class="ex-chips">' + wd.memberOf.map(m => '<span class="ex-chip is-static">' + h(m) + '</span>').join('') + '</div></div>' : '';
     const actions = t === 'issue' ? '<div class="ex-row"><button class="btn" data-ex-cv-add="own">' + (owned ? 'Ajouter un autre exemplaire' : 'Ajouter à ma collection') + '</button><button class="btn secondary" data-ex-cv-add="wish">Wishlist</button>' + (d.volume ? '<button class="btn secondary" data-ex-cv="volume:' + d.volume.id + '">Toute la série</button>' : '') + '</div>' : '';
@@ -24730,15 +25004,14 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     return back + '<article class="ex-cvd ex-cvd-' + h(t) + '"><div class="ex-cvd-media">' + (d.image ? '<img src="' + h(d.image) + '" alt="' + h(title) + '" referrerpolicy="no-referrer">' : '<img src="' + h(exArt(title, d.publisher ? d.publisher.name : '')) + '" alt="" aria-hidden="true">') + '</div>' +
       '<div class="ex-cvd-body"><span class="ex-kicker">' + h(EX_KIND_LABEL[t] || '') + (d.publisher ? ' · ' + h(d.publisher.name) : '') + '</span><h2>' + h(title) + '</h2>' +
       (owned ? '<span class="ex-b is-owned">Dans ma collection' + (owned > 1 ? ' ×' + owned : '') + '</span>' : '') +
-      (localBio ? '<p class="ex-cvd-deck ex-cvd-localbio" lang="' + h(uiLang) + '">' + h(wd.summary) + '</p><a class="ex-link ex-cvd-wiki" href="' + h(wd.summaryUrl) + '" target="_blank" rel="noopener noreferrer">Lire la suite sur Wikipédia</a>' :
-        d.deck ? '<p class="ex-cvd-deck" lang="en">' + h(d.deck) + (uiLang !== 'en' ? ' <small class="ex-lang-note">(en anglais : aucune biographie en ' + h(I18N.LOCALES[uiLang].toLowerCase()) + ' trouvée)</small>' : '') + '</p>' : '') +
+      deckHtml +
       (facts.length ? '<dl class="ex-cvd-facts">' + facts.map(([k, v]) => '<div><dt>' + h(k) + '</dt><dd>' + h(String(v)) + '</dd></div>').join('') + '</dl>' : '') + actions + follow +
-      (d.text ? '<details class="ex-cvd-text"' + (d.deck || localBio || uiLang !== 'en' ? '' : ' open') + '><summary>' + (t === 'issue' ? 'Résumé' : 'Présentation') + (uiLang !== 'en' ? ' d\'origine (en anglais)' : '') + '</summary><p lang="en">' + h(d.text) + (d.text.length >= 1400 ? '…' : '') + '</p></details>' : '') +
-      '</div></article>' + recentApp + vf + vIssues + arcIssues + first + bio + members +
+      textHtml +
+      '</div></article>' + recentApp + exCvEventsHtml(t, d) + vf + vIssues + arcIssues + first + bio + members +
       exCvChips(d.persons, 'person', 'Créateurs') + exCvChips(d.characters, 'character', t === 'team' ? 'Membres' : 'Personnages') + exCvChips(d.teams, 'team', 'Équipes') + exCvChips(d.arcs, 'story_arc', 'Arcs') +
       exUniOfHtml(t, d) + (t === 'person' ? exCvChips(exCvDedupe(d.volumes), 'volume', 'Séries') : '') +
       exCvChips(d.creators, 'person', 'Créé par') + exCvChips(d.created, 'character', 'Personnages créés') + exCvChips(d.friends, 'character', 'Alliés') + exCvChips(d.enemies, 'character', 'Ennemis') +
-      (d.powers.length ? '<div class="ex-cvd-block"><h4>Pouvoirs</h4><div class="ex-chips">' + d.powers.map(p => '<span class="ex-chip is-static">' + h(p.name) + '</span>').join('') + '</div></div>' : '') +
+      (d.powers.length ? '<div class="ex-cvd-block"><h4>Pouvoirs</h4><div class="ex-chips">' + d.powers.map(p => '<span class="ex-chip is-static">' + h(powerFr(p.name)) + '</span>').join('') + '</div></div>' : '') +
       '<p class="ex-credit">Données et images : Comic Vine' + (d.site ? ' · <a href="' + h(d.site) + '" target="_blank" rel="noopener noreferrer">voir la fiche d\'origine</a>' : '') + (wd ? ' · ' + h(wd.source) + (wd.qid ? ' · <a href="https://www.wikidata.org/wiki/' + h(wd.qid) + '" target="_blank" rel="noopener noreferrer">' + h(wd.qid) + '</a>' : '') : '') + '.</p>';
   };
   const exWireCv = root => {
@@ -25528,6 +25801,8 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
       else if (d.exUrm) { const l = exUniUser(), i = l.findIndex(x => x.key === d.exUrm); if (i >= 0) { const gone = l.splice(i, 1)[0]; exUniUserSave(l); if (!l.length) exView.uniFam = 'all'; renderExplorer(); showToastAction('Univers retiré.', 'Annuler', () => { const l2 = exUniUser(); l2.splice(Math.min(i, l2.length), 0, gone); exUniUserSave(l2); renderExplorer(); }); } }
       else if (d.exQ) { if (exView.page !== 'home') { Object.assign(exView, { page: 'home', id: '', q: d.exQ }); renderExplorer(); const v = $('singlesExplorerView'); if (v && v.scrollIntoView && !navigator.webdriver) v.scrollIntoView({ block: 'start' }); } if (d.exBrowse) { exFilt.kind = d.exBrowse; root.querySelectorAll('[data-ex-kind]').forEach(x => { const on = x.dataset.exKind === d.exBrowse; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); }); } exView.q = d.exQ; const s = $('exSearch'); if (s) s.value = d.exQ; exRefreshResults(); }
       else if (d.exGcat !== undefined) { exView.guideCat = d.exGcat; renderExplorer(); }
+      else if (d.evPub !== undefined) { exView.evPub = d.evPub; exView.topic = 'events'; renderExplorer(); }
+      else if (d.evChar !== undefined) { exView.evChar = exView.evChar && evNorm(exView.evChar) === evNorm(d.evChar) ? '' : d.evChar; exView.topic = 'events'; if (exView.page !== 'home') exView.page = 'home'; renderExplorer(); const l = root.querySelector('.ev-sec'); if (l && l.scrollIntoView && !navigator.webdriver) l.scrollIntoView({ block: 'start', behavior: smoothScroll() }); }
       else if (d.exLb) exLightbox(exLbStore.get(d.exLb), Number(d.exLbI) || 0);
       else if (d.exVset) { const i = d.exVset.indexOf(':'); const r = mediaSetVerification(d.exVset.slice(0, i), d.exVset.slice(i + 1), d.v); renderExplorer(); if (r.ok) showToastAction('Statut du visuel : ' + MEDIA_VERIF[d.v].toLowerCase() + '.', 'Annuler', () => { r.undo(); renderExplorer(); }); }
       else if (d.exVremove) { const i = d.exVremove.indexOf(':'); const r = mediaRemoveRef(d.exVremove.slice(0, i), d.exVremove.slice(i + 1)); renderExplorer(); if (r.ok) showToastAction('Association retirée (les autres données sont intactes).', 'Annuler', () => { r.undo(); renderExplorer(); }); }

@@ -2142,7 +2142,7 @@ const waitForCdp = async () => {
         const g = document.getElementById('releasesGrid');
         r.uiGrid = g.querySelectorAll('.release-card').length >= 9 && !!g.querySelector('.rel-date.is-announced') && !!g.querySelector('.rel-date.is-confirmed') && !!g.querySelector('.rel-date.is-unknown') && !!g.querySelector('.rel-status.st-delayed');
         R.view({ mode: 'month', period: 'month', anchor: new Date(plus(24) + 'T12:00:00') });
-        r.uiMonth = !!g.querySelector('.rel-cal') && [...g.querySelectorAll('.rel-cal-item')].some(b => b.textContent.includes('T27 Hero'));
+        r.uiMonth = !!g.querySelector('.rel-month-weds') && [...g.querySelectorAll('.rel-mw-c')].some(b => (b.title || '').includes('T27 Hero')); // D-150 : le mois en mercredis
         const modesOk = ['list', 'publisher', 'series', 'market'].every(mode => { R.view({ mode, period: 'all' }); return g.querySelectorAll('.rel-row').length >= 9 && (mode === 'list' || g.querySelectorAll('.rel-group').length >= 2); });
         R.view({ mode: 'list', period: 'all', market: 'FR' });
         const frRows = [...g.querySelectorAll('.rel-row')];
@@ -2267,7 +2267,7 @@ const waitForCdp = async () => {
         const off = await R.sync('comicvine', D1, D1);
         await D.setEnabled('comicvine', true);
         const on = await R.sync('comicvine', D1, D1);
-        r.connectorToggle = off.status === 'disabled' && calls === 1 && on.status === 'ok' && (await D.setEnabled('bnf', true)).ok === false && (await D.setEnabled('manual', false)).ok === false;
+        r.connectorToggle = off.status === 'disabled' && calls === 1 && on.status === 'ok' && (await D.setEnabled('manual', false)).ok === false; // D-150 : la BnF a désormais un connecteur (relais)
         D.setEditionForTest('commercial');
         const blocked = await R.sync('comicvine', D1, D1);
         const cvBlocked = D.sources().find(s => s.id === 'comicvine').allowed === false && D.sources().find(s => s.id === 'import').allowed === true;
@@ -2345,7 +2345,7 @@ const waitForCdp = async () => {
         r.calendarFed = gridTxt.includes('T28 Alpha') && gridTxt.includes('T28 Beta') && gridTxt.includes('T28 Delta');
         await D.open('sources');
         const body = document.getElementById('dataAdminBody');
-        r.uiSources = document.getElementById('dataAdminModal').classList.contains('open') && body.querySelectorAll('.da-table tbody tr').length >= 20 && body.querySelectorAll('[data-src-toggle]').length === 2 && body.textContent.includes('Non commercial uniquement');
+        r.uiSources = document.getElementById('dataAdminModal').classList.contains('open') && body.querySelectorAll('.da-table tbody tr').length >= 20 && body.querySelectorAll('[data-src-toggle]').length >= 2 && body.textContent.includes('Non commercial uniquement');
         const pUi = await D.planInUi(csv(['serie;numero;editeur;date_annoncee;Remarque', 'T28 Ui;1;Image;' + D1 + ';note']), 't28-ui.csv');
         r.uiImport = !!pUi && !!body.querySelector('.da-plan') && body.querySelectorAll('[data-map-col]').length === 5 && body.textContent.includes('Nouvelle') && !byS('T28 Ui');
         await D.open('conflicts');
@@ -2544,7 +2544,7 @@ const waitForCdp = async () => {
           ['Marvel', 'DC Comics', 'Image Comics', 'Dark Horse', 'IDW Publishing', 'BOOM! Studios', 'Dynamite'].every(n => [...root.querySelectorAll('.ex-unitile b')].some(b => b.textContent === n)) &&
           /Les actualités passent par le relais local/.test(document.getElementById('exSecNews').textContent) &&
           // D-64 : les événements ne sont plus affichés sur l'accueil, mais restent référencés et trouvés par la recherche
-          !root.querySelector('[data-ex-guide="gd_king_in_black"]') && !!(X.search('king in black').guides || { items: [] }).items.includes('gd_king_in_black');
+          ![...root.querySelectorAll('[data-ex-guide="gd_king_in_black"]')].some(b => !b.closest('[data-ex-pane="events"]')) && !!(X.search('king in black').guides || { items: [] }).items.includes('gd_king_in_black');
         const inp = document.getElementById('exSearch');
         inp.value = 'venom'; inp.dispatchEvent(new Event('input', { bubbles: true }));
         await new Promise(res => setTimeout(res, 400));
@@ -6146,7 +6146,7 @@ const waitForCdp = async () => {
           $('navExplorer').click(); await wait(500);
           const root = $('explorerRoot');
           const tabs = [...root.querySelectorAll('.ex-topics [data-ex-topic]')];
-          r.tabs = tabs.map(b => b.dataset.exTopic).join(',') === 'foryou,characters,series,guides,news,universes' && tabs[0].getAttribute('aria-selected') === 'true';
+          r.tabs = tabs.map(b => b.dataset.exTopic).join(',') === 'foryou,events,characters,series,guides,news,universes' && tabs[0].getAttribute('aria-selected') === 'true';
           const panes = [...root.querySelectorAll('[data-ex-pane]')];
           r.onePane = panes.filter(x => !x.hidden).length === 1 && !root.querySelector('[data-ex-pane="foryou"]').hidden;
           // Plus de calendrier ni de sommaire sur Découvrir
@@ -6154,7 +6154,7 @@ const waitForCdp = async () => {
           // Les personnages, les séries et les personnes suivies ne sont pas mélangés
           r.separated = !!root.querySelector('[data-ex-pane="characters"] #exSecCharacters') && !!root.querySelector('[data-ex-pane="series"] #exSecSeries') &&
             !root.querySelector('[data-ex-pane="foryou"] #exSecCharacters') && !root.querySelector('[data-ex-pane="foryou"] #exSecSeries');
-          tabs[3].click(); await wait(250);
+          tabs[4].click(); await wait(250);
           const panes2 = [...root.querySelectorAll('[data-ex-pane]')];
           r.switch = !panes2.find(x => x.dataset.exPane === 'guides').hidden && panes2.filter(x => !x.hidden).length === 1 && root.querySelector('[data-ex-topic="guides"]').getAttribute('aria-selected') === 'true';
           root.querySelector('[data-ex-topic="foryou"]').click(); await wait(200);

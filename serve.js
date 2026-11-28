@@ -646,6 +646,133 @@ const handleNews = async (u, res) => {
     notice: 'Titres, extraits courts et images d\'illustration fournis par les flux RSS publics des sites cités ; les articles restent sur leur site.' });
 };
 
+// ---------- Relais sorties du mercredi (D-150) : /api/releases?wed=2026-11-25
+// US : numéros dont la date de mise en vente (store_date Comic Vine) tombe dans la semaine du mercredi demandé,
+// avec la série, l'éditeur (lu sur la fiche de la série) et la couverture Comic Vine. Les éditeurs japonais
+// (éditions originales de mangas) sont écartés. VF : albums Urban Comics, Panini (hors mangas) et Delcourt enregistrés
+// au dépôt légal de la BnF cette semaine-là (date de la notice, quelques jours après la parution). Aucune donnée
+// personnelle transmise ; cache en mémoire : 6 h pour la semaine en cours et à venir, 7 jours pour le passé.
+const REL_JP = /shogakukan|kodansha|shueisha|square enix|coamix|hakusensha|akita|kadokawa|futabasha|shonen gahosha|houbunsha|ichijinsha|mag garden|takeshobo|enterbrain|media factory|gentosha|tokuma/i;
+const relCache = {}; // clé : mercredi|partie (us, fr ou all)
+const relIso = d => d.toISOString().slice(0, 10);
+const relAdd = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return relIso(d); };
+const relUs = async wed => {
+  const from = relAdd(wed, -2), to = relAdd(wed, 4), issues = [];
+  for (let page = 0; page < 6; page++) {
+    if (!cvBudgetTake('issues')) break;
+    const d = await cvJson('issues', { filter: 'store_date:' + from + '|' + to, field_list: 'id,name,issue_number,volume,image,store_date', limit: 100, offset: page * 100, sort: 'id:asc' });
+    const rows = (d && Array.isArray(d.results)) ? d.results : [];
+    issues.push(...rows);
+    if (rows.length < 100 || issues.length >= (d.number_of_total_results || 0)) break;
+  }
+  const vids = [...new Set(issues.map(x => x.volume && x.volume.id).filter(Number.isInteger))];
+  const pubOf = {};
+  for (let i = 0; i < vids.length; i += 100) {
+    if (!cvBudgetTake('volumes')) break;
+    const d = await cvJson('volumes', { filter: 'id:' + vids.slice(i, i + 100).join('|'), field_list: 'id,publisher', limit: 100 });
+    ((d && d.results) || []).forEach(v => { pubOf[v.id] = v.publisher && v.publisher.name ? String(v.publisher.name).slice(0, 80) : ''; });
+  }
+  return issues.filter(x => x && x.volume && !REL_JP.test(pubOf[x.volume.id] || '')).map(x => ({
+    id: x.id, series: String(x.volume.name || '').slice(0, 160), volumeId: x.volume.id, issue: String(x.issue_number || '').slice(0, 12), title: String(x.name || '').slice(0, 160),
+    publisher: pubOf[x.volume.id] || '', date: String(x.store_date || '').slice(0, 10),
+    image: x.image && /^https:\/\/comicvine\.gamespot\.com\//.test(x.image.medium_url || '') ? x.image.medium_url : ''
+  }));
+};
+const REL_FR = [['urban comics', 'Urban Comics'], ['panini', 'Panini Comics'], ['delcourt', 'Delcourt']];
+const relFrYear = {};
+const relFrList = async (q, year) => {
+  const k = q + '|' + year, hit = relFrYear[k];
+  if (hit && Date.now() - hit.at < 12 * 3600000) return hit.recs;
+  const recs = [];
+  for (let start = 1; start <= 451; start += 50) {
+    if (bnfBudget() < 1) break;
+    bnfCalls.push(Date.now());
+    const cql = 'bib.publisher all "' + q + '" and bib.date any "' + year + '" and bib.doctype any "a"';
+    const xml = await bnfGet('https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&recordSchema=unimarcxchange&maximumRecords=50&startRecord=' + start + '&query=' + encodeURIComponent(cql));
+    const parts = xml.split('<srw:record>').slice(1);
+    parts.forEach(r => {
+      const df = tag => { const m = r.match(new RegExp('tag="' + tag + '"[^>]*>([\\s\\S]*?)</mxc:datafield>')); return m ? m[1] : ''; };
+      const sf = (tag, code) => { const m = df(tag).match(new RegExp('code="' + code + '">([^<]*)<')); return m ? xmlDecode(m[1]).trim() : ''; };
+      const d100 = sf('100', 'a').slice(0, 8);
+      const isbn = sf('010', 'a').replace(/[^0-9Xx]/g, '');
+      recs.push({ title: sf('200', 'a').replace(/[\u0098\u009c]/g, '').trim().slice(0, 160), part: (sf('200', 'h') || sf('461', 'v') || sf('225', 'v')).slice(0, 20), subtitle: sf('200', 'e').slice(0, 160),
+        collection: sf('225', 'a').replace(/[\u0098\u009c]/g, '').slice(0, 100), publisher: (sf('214', 'c') || sf('210', 'c')).slice(0, 80), price: sf('010', 'd').slice(0, 20),
+        isbn: /^(97[89])?\d{9}[\dX]$/i.test(isbn) ? isbn : '', date: /^\d{8}$/.test(d100) ? d100.slice(0, 4) + '-' + d100.slice(4, 6) + '-' + d100.slice(6, 8) : '',
+        creator: [sf('700', 'b'), sf('700', 'a')].filter(Boolean).join(' ').slice(0, 80) });
+    });
+    if (parts.length < 50) break;
+  }
+  relFrYear[k] = { at: Date.now(), recs };
+  return recs;
+};
+const relFr = async wed => {
+  const mon = relAdd(wed, -2), sun = relAdd(wed, 4), out = [];
+  for (const [q, label] of REL_FR) {
+    const years = [...new Set([mon.slice(0, 4), sun.slice(0, 4)])];
+    for (const y of years) {
+      const recs = await relFrList(q, y);
+      recs.filter(r => r.date >= mon && r.date <= sun && r.title && !/manga|planet manga/i.test(r.collection + ' ' + r.publisher)).forEach(r => out.push(Object.assign({ house: label }, r)));
+    }
+  }
+  const seen = new Set();
+  return out.filter(r => { const k = r.isbn || (r.title + r.part); if (seen.has(k)) return false; seen.add(k); return true; });
+};
+const handleReleases = async (u, res) => {
+  if (u.pathname !== '/api/releases') return sendJson(res, 404, { error: 'introuvable' });
+  const wed = String(u.searchParams.get('wed') || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(wed) || new Date(wed + 'T12:00:00Z').getUTCDay() !== 3) return sendJson(res, 400, { error: 'date de mercredi attendue (AAAA-MM-JJ)' });
+  const part = ['us', 'fr'].includes(u.searchParams.get('part')) ? u.searchParams.get('part') : 'all', ck = wed + '|' + part;
+  const now = Date.now(), past = new Date(wed + 'T12:00:00Z').getTime() < now - 8 * 86400000;
+  const hit = relCache[ck];
+  if (hit && now - hit.at < (past ? 7 * 86400000 : 6 * 3600000)) return sendJson(res, 200, Object.assign({ cached: true }, hit.data));
+  const data = { wed, us: [], fr: [], errors: [], sources: { us: 'Comic Vine (dates de mise en vente, couvertures)', fr: 'BnF, catalogue général, dépôt légal (Licence Ouverte)' } };
+  if (part !== 'fr') { try { if (cvApiKey) data.us = await relUs(wed); else data.errors.push('us'); } catch (_) { data.errors.push('us'); } }
+  if (part !== 'us') { try { data.fr = await relFr(wed); } catch (_) { data.errors.push('fr'); } }
+  if (!data.errors.length || data.us.length || data.fr.length) relCache[ck] = { at: now, data };
+  return sendJson(res, 200, data);
+};
+
+// ---------- Relais texte français (D-150) : /api/frtext?title=Wolverine_(comics)  ou  /api/frtext?name=Wolverine&pub=Marvel
+// Un extrait long de l'article Wikipédia en français (texte brut, CC BY-SA 4.0), lu dans Panel sans quitter l'application.
+// Sans titre connu, une recherche sur fr.wikipedia.org garde le premier article dont le titre contient le nom et qui parle
+// de comics (et de l'éditeur s'il est donné) ; sinon rien (jamais un article au hasard).
+const frCache = {};
+const handleFrText = async (u, res) => {
+  if (u.pathname !== '/api/frtext') return sendJson(res, 404, { error: 'introuvable' });
+  let title = String(u.searchParams.get('title') || '').trim().slice(0, 160);
+  const name = String(u.searchParams.get('name') || '').replace(/[^\p{L}\p{N} .'’\-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const pub = String(u.searchParams.get('pub') || '').replace(/[^\p{L}\p{N} .'’\-]/gu, ' ').trim().slice(0, 40);
+  if (!title && name.length < 2) return sendJson(res, 400, { error: 'paramètres invalides' });
+  const key = (title || 'q:' + name + '|' + pub).toLowerCase(), hit = frCache[key];
+  if (hit && Date.now() - hit.at < 14 * 86400000) return sendJson(res, 200, Object.assign({ cached: true }, hit.data));
+  if (wdBudget() < 2) return sendJson(res, 429, { error: 'quota atteint, réessayez dans une heure' });
+  try {
+    if (!title) {
+      wdCalls.push(Date.now());
+      const s = await wdGet('https://fr.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=10&srsearch=' + encodeURIComponent('intitle:"' + name + '" comics'));
+      const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      // Titre exact ou « Nom (comics / personnage / Marvel / DC) » d'abord ; jamais un film, une série télévisée ou un jeu
+      const nn = norm(name), bare = t => norm(t).replace(/\s*\([^)]*\)\s*$/, '');
+      const ok = r => bare(r.title) === nn && !/\b(film|s[ée]rie t[ée]l[ée]vis[ée]e|jeu vid[ée]o|t[ée]l[ée]film)\b/i.test(r.title + ' ' + r.snippet.slice(0, 120).replace(/<[^>]*>/g, '')) &&
+        /comics|bande dessin|super-h[ée]ros|super-vilain|personnage|marvel|dc comics|image comics/i.test(r.snippet + ' ' + r.title) && (!pub || new RegExp(pub.split(' ')[0], 'i').test(r.snippet + ' ' + r.title) || /comics|personnage/i.test(r.title));
+      const cands = ((s && s.query && s.query.search) || []).filter(ok);
+      const pick = cands.find(r => /\((comics|personnage|marvel|dc comics)\)/i.test(r.title)) || cands[0];
+      if (!pick) { const data = { found: false }; frCache[key] = { at: Date.now(), data }; return sendJson(res, 200, data); }
+      title = pick.title;
+    }
+    title = decodeURIComponent(title).replace(/_/g, ' ');
+    wdCalls.push(Date.now());
+    const d = await wdGet('https://fr.wikipedia.org/w/api.php?action=query&prop=extracts|pageimages&explaintext=1&exsectionformat=plain&exchars=3500&piprop=thumbnail&pithumbsize=400&redirects=1&format=json&titles=' + encodeURIComponent(title));
+    const pg = d && d.query && d.query.pages ? Object.values(d.query.pages)[0] : null;
+    const text = pg && typeof pg.extract === 'string' ? pg.extract.replace(/\n{3,}/g, '\n\n').trim() : '';
+    const data = text ? { found: true, title: String(pg.title).slice(0, 160), text: text.slice(0, 3600), source: 'Wikipédia en français (CC BY-SA 4.0)', page: 'https://fr.wikipedia.org/wiki/' + encodeURIComponent(String(pg.title).replace(/ /g, '_')) } : { found: false };
+    frCache[key] = { at: Date.now(), data };
+    return sendJson(res, 200, data);
+  } catch (e) {
+    return sendJson(res, 502, { error: 'Wikipédia indisponible' });
+  }
+};
+
 // ---------- Durcissement (D-68)
 // 1. Hôte : seules les adresses locales sont servies (protection contre le « DNS rebinding » : un site tiers qui ferait
 //    pointer son nom vers 127.0.0.1 ne peut ni lire Panel ni utiliser les relais et leurs quotas).
@@ -750,7 +877,7 @@ const server = http.createServer((req, res) => {
   if (p.includes('\0') || p.includes('..')) { res.writeHead(400, SECURITY_HEADERS); return res.end(); }
   if (!requestGuard(req, res, p)) return;
   // État des relais (aucun secret renvoyé) : l'app vérifie au démarrage quels outils en ligne sont réellement disponibles
-  if (p === '/api/status' && req.method === 'GET') return void sendJson(res, 200, { ok: true, cv: !!cvApiKey, metron: !!metronCreds, gcd: true, wd: true, bnf: true, shops: true, news: true });
+  if (p === '/api/status' && req.method === 'GET') return void sendJson(res, 200, { ok: true, cv: !!cvApiKey, metron: !!metronCreds, gcd: true, wd: true, bnf: true, shops: true, news: true, releases: true, frtext: true });
   if (p.startsWith('/api/gcd/') && req.method === 'GET') return void handleGcd(new URL(req.url, 'http://x'), res);
   if (p.startsWith('/api/metron/') && req.method === 'GET') return void handleMetron(new URL(req.url, 'http://x'), res);
   if (p.startsWith('/api/cv/') && req.method === 'GET') return void handleCv(new URL(req.url, 'http://x'), res);
@@ -759,6 +886,8 @@ const server = http.createServer((req, res) => {
   if (p === '/api/shops' && req.method === 'GET') return void handleShops(new URL(req.url, 'http://x'), res);
   if (p.startsWith('/api/bnf/') && req.method === 'GET') return void handleBnf(new URL(req.url, 'http://x'), res);
   if (p.startsWith('/api/wd/') && req.method === 'GET') return void handleWd(new URL(req.url, 'http://x'), res);
+  if (p === '/api/releases' && req.method === 'GET') return void handleReleases(new URL(req.url, 'http://x'), res);
+  if (p === '/api/frtext' && req.method === 'GET') return void handleFrText(new URL(req.url, 'http://x'), res);
   if (!ALLOWED.test(p)) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS }); return res.end('Introuvable'); }
   serveStatic(req, res, path.join(root, p === '/' ? 'index.html' : p));
 });

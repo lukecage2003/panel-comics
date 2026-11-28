@@ -54,7 +54,7 @@ Deno.serve(async req => {
   let out = { code: 500, headers: {}, body: '' };
   const res = { writeHead(code, h) { out.code = code; out.headers = h || {}; }, end(b) { out.body = b || ''; } };
   try {
-    if (p === '/api/status') return reply(200, { ok: true, hosted: true, cv: !!cvApiKey, metron: false, gcd: true, wd: true, bnf: true, shops: true, news: true }, cors);
+    if (p === '/api/status') return reply(200, { ok: true, hosted: true, cv: !!cvApiKey, metron: false, gcd: true, wd: true, bnf: true, shops: true, news: true, releases: true, frtext: true }, cors);
     if (p.startsWith('/api/gcd/')) await handleGcd(pu, res);
     else if (p.startsWith('/api/cv/')) await handleCv(pu, res);
     else if (p === '/api/cv-appearances') await handleCvAppearances(pu, res);
@@ -62,6 +62,8 @@ Deno.serve(async req => {
     else if (p.startsWith('/api/bnf/')) await handleBnf(pu, res);
     else if (p === '/api/shops') await handleShops(pu, res);
     else if (p === '/api/news') await handleNews(pu, res);
+    else if (p === '/api/releases') await handleReleases(pu, res);
+    else if (p === '/api/frtext') await handleFrText(pu, res);
     else return reply(404, { error: 'introuvable' }, cors);
   } catch (_) { return reply(502, { error: 'relais indisponible' }, cors); }
   return new Response(out.body, { status: out.code, headers: { ...out.headers, ...SEC, ...cors } });
