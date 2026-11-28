@@ -62,22 +62,63 @@ const voiceOk = v => !!v && PATH.test(String(v.path || '')) && v.ref && B64.test
   && Number.isInteger(v.ref.size) && v.ref.size > 0 && v.ref.size <= MAX_VOICE_BYTES && Number(v.dur) > 0 && Number(v.dur) <= MAX_VOICE_SEC + 1
   && MIMES.includes(v.mime) && Array.isArray(v.peaks) && v.peaks.length <= 64 && v.peaks.every(p => Number.isInteger(p) && p >= 0 && p <= 100);
 // Texte simple : envoyé tel quel ; vocal : préfixe + JSON
+// D-148 : en plus du texte et du vocal, quatre contenus « à la Panel », tous chiffrés comme le reste :
+//  - tampon (réaction) : une onomatopée de la liste STAMPS tamponnée sur une bulle (vide = tampon retiré) ;
+//  - réponse : le texte ou le vocal porte un récitatif (« En réponse à @x : … ») ;
+//  - retouche : nouveau texte d'un message déjà envoyé, valable 15 min, seulement par son auteur ;
+//  - vocal « à écoute unique » : l'appareil qui le reçoit le brûle après la première écoute.
+const STAMPS = Object.freeze(['POW !', 'WOW !', 'HA HA !', 'SNIF…', 'GLOUPS !', 'BOUM ♥']);
+const MAX_TEXT = 6000, MAX_SNIP = 90, EDIT_WINDOW_MS = 15 * 60 * 1000;
+const midOk = n => Number.isInteger(n) && n > 0;
+const reOf = r => r && midOk(Number(r.mid)) ? { mid: Number(r.mid), who: cleanText(r.who, 25).replace(/[^\w.-]/g, ''), snip: cleanText(r.snip, MAX_SNIP) } : null;
 const encodeContent = c => {
-  if (!c || c.kind !== 'voice') return String(c && c.text !== undefined ? c.text : c || '');
+  const k = c && c.kind;
+  if (k === 'react') { if (!midOk(c.mid) || (c.ono && !STAMPS.includes(c.ono))) throw new Error('invalid_content'); return PREFIX + JSON.stringify({ kind: 'react', mid: c.mid, ono: c.ono || '' }); }
+  if (k === 'edit') { const t = cleanText(c.text, MAX_TEXT); if (!midOk(c.mid) || !t) throw new Error('invalid_content'); return PREFIX + JSON.stringify({ kind: 'edit', mid: c.mid, text: t }); }
+  const re = reOf(c && c.re);
+  if (!c || k !== 'voice') {
+    const t = String(c && c.text !== undefined ? c.text : c || '');
+    return re ? PREFIX + JSON.stringify({ kind: 'text', text: t.slice(0, MAX_TEXT), re }) : t;
+  }
   const v = { kind: 'voice', path: c.path, ref: c.ref, dur: Math.round(Number(c.dur) * 10) / 10, mime: c.mime, peaks: c.peaks || [], tr: cleanText(c.tr, MAX_TRANSCRIPT) };
   if (!voiceOk(v)) throw new Error('invalid_voice');
+  if (c.once) v.once = true;
+  if (re) v.re = re;
   return PREFIX + JSON.stringify(v);
 };
 const decodeContent = s => {
   const t = String(s || '');
   if (!t.startsWith(PREFIX)) return { kind: 'text', text: t };
   try {
-    const v = JSON.parse(t.slice(PREFIX.length));
-    if (v && v.kind === 'voice' && voiceOk(v)) return { kind: 'voice', path: v.path, ref: v.ref, dur: Number(v.dur), mime: v.mime, peaks: v.peaks, tr: cleanText(v.tr, MAX_TRANSCRIPT) };
+    const v = JSON.parse(t.slice(PREFIX.length)), re = v && reOf(v.re);
+    if (v && v.kind === 'voice' && voiceOk(v)) { const o = { kind: 'voice', path: v.path, ref: v.ref, dur: Number(v.dur), mime: v.mime, peaks: v.peaks, tr: cleanText(v.tr, MAX_TRANSCRIPT) }; if (v.once === true) o.once = true; if (re) o.re = re; return o; }
+    if (v && v.kind === 'react' && midOk(v.mid) && (v.ono === '' || STAMPS.includes(v.ono))) return { kind: 'react', mid: v.mid, ono: v.ono };
+    if (v && v.kind === 'edit' && midOk(v.mid) && typeof v.text === 'string' && cleanText(v.text, MAX_TEXT)) return { kind: 'edit', mid: v.mid, text: cleanText(v.text, MAX_TEXT) };
+    if (v && v.kind === 'text' && typeof v.text === 'string') { const o = { kind: 'text', text: v.text.slice(0, MAX_TEXT) }; if (re) o.re = re; return o; }
   } catch (_) { /* contenu illisible : montré comme texte */ }
   return { kind: 'text', text: t };
 };
-const preview = s => { const c = decodeContent(s); return c.kind === 'voice' ? 'Message vocal · ' + formatDuration(c.dur) : c.text.slice(0, 80); };
+// Replie les tampons et retouches sur les bulles visées. Entrée : messages triés ({ id, me, from, at, text }) ;
+// sortie : { shown: messages visibles, stamps: Map(id -> [{ ono, who, me }]), edits: Map(id -> { text, at }) }.
+// Un tampon : le dernier de chaque personne compte. Une retouche : seulement par l'auteur du message, dans les 15 min.
+const fold = msgs => {
+  const list = Array.isArray(msgs) ? msgs : [], byId = new Map(list.map(m => [Number(m.id), m]));
+  const who = m => m.me ? '\u0000me' : String(m.from || ''), shown = [], per = new Map(), edits = new Map();
+  for (const m of list) {
+    const c = m && m.text ? decodeContent(m.text) : null;
+    if (!c || (c.kind !== 'react' && c.kind !== 'edit')) { shown.push(m); continue; }
+    const target = byId.get(c.mid); if (!target) continue;
+    if (c.kind === 'react') { const k = c.mid; if (!per.has(k)) per.set(k, new Map()); per.get(k).set(who(m), { ono: c.ono, who: m.me ? '' : String(m.from || ''), me: !!m.me }); continue; }
+    const t0 = new Date(target.at).getTime(), t1 = new Date(m.at).getTime();
+    if (who(m) === who(target) && !!m.me === !!target.me && isFinite(t0) && isFinite(t1) && t1 - t0 >= 0 && t1 - t0 <= EDIT_WINDOW_MS) edits.set(c.mid, { text: c.text, at: m.at });
+  }
+  const stamps = new Map();
+  per.forEach((mp, k) => { const l = [...mp.values()].filter(x => x.ono); if (l.length) stamps.set(k, l); });
+  return { shown, stamps, edits };
+};
+// Retouche encore possible ? (auteur, texte, moins de 15 min)
+const canEdit = (m, now) => !!m && !!m.me && !!m.text && decodeContent(m.text).kind === 'text' && (Number(now) - new Date(m.at).getTime()) <= EDIT_WINDOW_MS;
+const preview = s => { const c = decodeContent(s); return c.kind === 'voice' ? (c.once ? 'Vocal à écoute unique · ' : 'Message vocal · ') + formatDuration(c.dur) : c.kind === 'react' ? (c.ono ? 'Tampon « ' + c.ono + ' »' : 'Tampon retiré') : c.kind === 'edit' ? 'Message retouché' : c.text.slice(0, 80); };
 
 // Chemin d'un vocal dans le compartiment privé : <fil>/<expéditeur>/<identifiant>.bin
 const voicePath = (threadId, userId, fileHex) => { const p = String(threadId) + '/' + String(userId) + '/' + String(fileHex) + '.bin'; if (!PATH.test(p)) throw new Error('invalid_path'); return p; };
@@ -189,4 +230,4 @@ const layout = (msgs, now) => {
 
 module.exports = { BADGE_MAX, badgeText, threads, summary, filterThreads, rowBadge, rowHint, freshThreads, PREFIX, MAX_VOICE_SEC, MAX_VOICE_BYTES, MAX_TRANSCRIPT, BARS, MIMES,
   encodeContent, decodeContent, preview, voicePath, pickMime, peaks, formatDuration, playedBars, speechSupport, joinTranscript, splitThread, REASON, reason,
-  dayLabel, ago, bigEmoji, layout, GROUP_GAP_MS, BREAK_GAP_MS };
+  dayLabel, ago, bigEmoji, layout, GROUP_GAP_MS, BREAK_GAP_MS, STAMPS, EDIT_WINDOW_MS, fold, canEdit };

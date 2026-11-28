@@ -96,7 +96,7 @@ const cardModel = ({ view = {}, favorite = null } = {}) => {
   return {
     name: pr ? str(pr.displayName || pr.handle, 40) : 'Collectionneur Panel',
     handle: pr ? str(pr.handle, 24) : '',
-    color: pr && /^#[0-9a-f]{6}$/i.test(pr.color || '') ? pr.color : '#7C5CFF',
+    color: pr && /^#[0-9a-f]{6}$/i.test(pr.color || '') ? pr.color : '#FFD400',
     favoriteCharacter: pr ? str(pr.favorite, 60) : '',
     rank: view.rank ? { rank: Number(view.rank.rank) || 0, name: str(view.rank.name, 60) } : null,
     facts: facts.slice(0, 4),

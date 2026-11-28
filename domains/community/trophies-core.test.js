@@ -72,7 +72,7 @@ test('profil local : nettoyage et pseudo valide', () => {
   const p = T.sanitizeProfile({ handle: 'Tadeo comics', displayName: '<b>Moi</b>', color: 'red', bio: 'x'.repeat(300) });
   assert.strictEqual(p.handle, 'Tadeo_comics');
   assert.strictEqual(p.displayName, 'bMoi/b');
-  assert.strictEqual(p.color, '#7C5CFF');
+  assert.strictEqual(p.color, '#FFD400');
   assert.strictEqual(p.bio.length, 160);
   assert.ok(T.validHandle('Tadeo_comics'));
   assert.ok(!T.validHandle('ab'));

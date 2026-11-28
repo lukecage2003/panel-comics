@@ -141,7 +141,7 @@ const titleFor = level => level >= 20 ? 'Légende du multivers' : level >= 12 ? 
 // Profil local : pseudo et préférences, validés (aucune donnée envoyée)
 const sanitizeProfile = p => {
   const s = (v, n) => String(v || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
-  const color = /^#[0-9a-f]{6}$/i.test(String(p && p.color || '')) ? p.color : '#7C5CFF';
+  const color = /^#[0-9a-f]{6}$/i.test(String(p && p.color || '')) ? p.color : '#FFD400';
   const handle = s(p && p.handle, 24).replace(/\s+/g, '_');
   // Top 3 personnages et top 3 runs : trois entrées au plus, sans doublon ni vide
   const top3 = v => (Array.isArray(v) ? v : []).map(x => s(x, 60)).filter((x, i, a) => x && a.findIndex(y => y.toLowerCase() === x.toLowerCase()) === i).slice(0, 3);

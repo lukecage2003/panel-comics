@@ -47,7 +47,7 @@ test('quatorze migrations horodatées, dans l\'ordre attendu', () => {
     '20261122000023_collection_backups.sql',
     '20261122000024_long_notes.sql',
     '20261122000025_messaging_groups_voice.sql',
-    '20261128000026_messaging_seen_unsend.sql'
+    '20261128000026_messaging_seen_unsend.sql', '20261128000027_messaging_typing_seen_by.sql', '20261128000028_messaging_typing_user_index.sql'
   ]);
 });
 

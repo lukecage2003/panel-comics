@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <!-- CSP:début (générée par scripts/csp.js, ne pas modifier à la main) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9tTIFFB33SSDd+p2dgxEwAw2T4qnzr60ek72C5NkAxk=' 'sha256-R9eS9VbLmFEpkAzBteb6rs4rNtbYHNv+mm1XaEuhANI=' 'sha256-l1NUJZQCZhw9/YnSqbHJc8IB4yAqZzTCSS4lJCeS+uQ=' 'sha256-mmGcPXPMirNDG0ZoqP6IW7AgJf0IeqzB/F7uXIXm1Mg=' https://comicvine.gamespot.com/api/ 'wasm-unsafe-eval'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https://www.openstreetmap.org; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9tTIFFB33SSDd+p2dgxEwAw2T4qnzr60ek72C5NkAxk=' 'sha256-R9eS9VbLmFEpkAzBteb6rs4rNtbYHNv+mm1XaEuhANI=' 'sha256-3SfVJ6DkHN/VhivGmNoOxtB95HdUyqxdLBz4VLMp7DI=' 'sha256-027kiohWwpqEJ809TfgJK6NUjQwPTsBFbxP1BXAye/w=' https://comicvine.gamespot.com/api/ 'wasm-unsafe-eval'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https://www.openstreetmap.org; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- CSP:fin -->
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
@@ -5345,12 +5345,146 @@
     .pf-section { font: 800 26px/1 'Barlow Condensed', var(--font-title) !important; text-transform: uppercase; letter-spacing: .005em !important; display: flex; align-items: baseline; gap: 10px; }
     .igp-av { background: var(--acc) !important; }
     .pf-section .stat-sub { font: 600 12.5px/1 var(--font-ui, system-ui); text-transform: none; color: var(--muted); }
+
+    /* D-148 : messages — tampons, récitatif de réponse, retouche, « griffonne », « Vu par » détaillé, vocal à écoute unique */
+    .dmo-msg.has-stamp { position: relative; margin-bottom: 18px; }
+    .dmx-stamps { position: absolute; bottom: -15px; display: flex; gap: 4px; z-index: 2; pointer-events: none; }
+    .dmo-msg.is-me .dmx-stamps { right: 10px; } .dmo-msg.is-them .dmx-stamps { left: 10px; }
+    .dmx-stamp { --k: var(--acc); display: inline-flex; align-items: baseline; gap: 2px; padding: 2px 7px 1px; border: 2px solid #0b0b0c; border-radius: 3px; background: var(--k); color: #0b0b0c; box-shadow: 2px 2px 0 #0b0b0c; transform: rotate(var(--r, -4deg)); font: 800 13px/1.05 'Barlow Condensed', var(--font-title); letter-spacing: .03em; white-space: nowrap; animation: dmxThunk .38s cubic-bezier(.2,1.6,.4,1) both; }
+    .dmx-stamp sup { font-size: 10px; margin-left: 1px; }
+    .dmx-stamp.is-mine { box-shadow: 2px 2px 0 #0b0b0c, 0 0 0 2px #fff; }
+    .dmx-stamp.s0, .dmx-stampbtn.s0 { --k: #ff5a5f; } .dmx-stamp.s1, .dmx-stampbtn.s1 { --k: var(--acc); } .dmx-stamp.s2, .dmx-stampbtn.s2 { --k: #2ed3a0; }
+    .dmx-stamp.s3, .dmx-stampbtn.s3 { --k: #7fc4ff; } .dmx-stamp.s4, .dmx-stampbtn.s4 { --k: #b7e86a; } .dmx-stamp.s5, .dmx-stampbtn.s5 { --k: #ff9fc6; }
+    .dmx-stamp.s0 { color: #fff; -webkit-text-stroke: .4px #0b0b0c; }
+    @keyframes dmxThunk { 0% { opacity: 0; transform: rotate(var(--r, -4deg)) scale(2.2); } 60% { opacity: 1; transform: rotate(var(--r, -4deg)) scale(.92); } 100% { transform: rotate(var(--r, -4deg)) scale(1); } }
+    .dmo-msg.is-stamped { animation: dmxJolt .32s ease-out; }
+    @keyframes dmxJolt { 0%, 100% { translate: 0 0; } 25% { translate: -3px 1px; } 50% { translate: 3px -1px; } 75% { translate: -1px 0; } }
+    .dmx-stamprow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px 2px 8px; margin-bottom: 4px; border-bottom: 1.5px dashed color-mix(in srgb, var(--ink) 18%, transparent); }
+    .dmx-stampbtn { --k: var(--acc); }
+    .dmx-menu .dmx-stampbtn { justify-content: center; min-height: 34px; padding: 0 4px; white-space: nowrap; border: 2px solid #0b0b0c; border-radius: 3px; background: var(--k); color: #0b0b0c; box-shadow: 2px 2px 0 #0b0b0c; font: 800 13px/1 'Barlow Condensed', var(--font-title); letter-spacing: .02em; }
+    .dmx-menu .dmx-stampbtn:nth-child(odd) { transform: rotate(-2deg); } .dmx-menu .dmx-stampbtn:nth-child(even) { transform: rotate(2deg); }
+    .dmx-menu .dmx-stampbtn.is-on { outline: 3px solid var(--ink); outline-offset: 1px; }
+    .dmx-menu .dmx-stampbtn:active { translate: 2px 2px; box-shadow: 0 0 0 #0b0b0c; }
+    .dmx-menu button small { margin-left: auto; font-size: 11px; opacity: .6; }
+    .dmx-recit { display: grid; gap: 1px; max-width: 100%; margin: -2px -4px 6px; padding: 4px 8px 5px; border: 2px solid #0b0b0c; border-radius: 2px; background: var(--acc); color: #0b0b0c; text-align: left; font: inherit; cursor: pointer; box-shadow: 2px 2px 0 rgba(11,11,12,.35); }
+    .dmx-recit b { font: 800 11px/1.1 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .06em; }
+    .dmo-msg.is-me .dmx-recit { background: #fff; }
+    .dmx-recit span { font-size: 12.5px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; opacity: .85; }
+    .dmo-msg.is-flash { animation: dmxFlash 1.1s ease-out; }
+    @keyframes dmxFlash { 0%, 40% { box-shadow: 0 0 0 4px var(--acc); } 100% { box-shadow: 0 0 0 0 transparent; } }
+    .dmx-ctx { display: flex; align-items: center; gap: 8px; margin: 0 10px 6px; padding: 6px 6px 6px 10px; border: 2px solid #0b0b0c; border-left-width: 6px; border-radius: 4px; background: var(--acc); color: #0b0b0c; box-shadow: 3px 3px 0 #0b0b0c; }
+    .dmx-ctx[hidden] { display: none; }
+    .dmx-ctx-t { flex: 1; min-width: 0; display: grid; }
+    .dmx-ctx-t b { font: 800 12px/1.1 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .05em; }
+    .dmx-ctx-t span { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dmx-ctx .dmo-icon { color: #0b0b0c; }
+    .dmx-typing { list-style: none; display: flex; align-items: center; gap: 8px; margin: 6px 0 10px 4px; font-size: 12.5px; color: var(--muted); position: relative; }
+    .dmx-think { position: relative; display: inline-flex; gap: 5px; padding: 9px 13px; border: 2px solid #0b0b0c; border-radius: 22px 26px 24px 20px / 20px 22px 26px 24px; background: #fff; box-shadow: 2px 2px 0 #0b0b0c; }
+    .dmx-think i { width: 8px; height: 8px; border-radius: 50%; border: 2px solid #0b0b0c; background: #fff; animation: dmxInk 1.2s steps(1) infinite; }
+    .dmx-think i:nth-child(2) { animation-delay: .4s; } .dmx-think i:nth-child(3) { animation-delay: .8s; }
+    @keyframes dmxInk { 0% { background: #0b0b0c; } 33%, 100% { background: #fff; } }
+    .dmx-puffs { position: absolute; left: 2px; bottom: -9px; display: flex; gap: 2px; align-items: flex-end; }
+    .dmx-puffs i { width: 7px; height: 7px; border-radius: 50%; border: 2px solid #0b0b0c; background: #fff; } .dmx-puffs i + i { width: 4px; height: 4px; border-width: 1.5px; }
+    .dmx-typing-t b { color: var(--ink); }
+    .dmx-seenby { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+    .dmx-seen.is-open { flex-direction: column; align-items: flex-end; }
+    .dmx-seenlist { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-top: 6px; }
+    .dmx-reader { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 3px; border: 2px solid #0b0b0c; border-radius: 99px; background: var(--bg-card); box-shadow: 2px 2px 0 #0b0b0c; font-size: 12px; }
+    .dmx-reader i { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--av, var(--acc)); color: #0b0b0c; font: 800 10px/1 'Barlow Condensed', var(--font-title); font-style: normal; }
+    .dmx-reader small { opacity: .65; }
+    .dmx-speed { flex: 0 0 auto; min-width: 38px; height: 26px; padding: 0 7px; border: 2px solid currentColor; border-radius: 99px; background: none; color: inherit; font: 800 13px/1 'Barlow Condensed', var(--font-title); cursor: pointer; }
+    .dmx-once { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px; padding: 1px 8px 1px 5px; border: 1.5px solid currentColor; border-radius: 99px; font: 800 11px/1.4 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .05em; }
+    .dmx-once .ic { width: 12px; height: 12px; }
+    .dmo-msg.is-once .dmo-voice { background-image: radial-gradient(circle, color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 1.4px); background-size: 6px 6px; border-radius: 12px; }
+    .dmx-burnt { margin: 0; padding: 2px 4px; font-size: 13px; color: rgba(11,11,12,.6); background: radial-gradient(circle, rgba(11,11,12,.13) 1px, transparent 1.5px) 0 0 / 6px 6px; border-radius: 8px; }
+    .dmx-burnt b { font: 800 17px/1 'Barlow Condensed', var(--font-title); color: #0b0b0c; letter-spacing: .04em; margin-right: 4px; }
+    .dmo-msg.is-burning { animation: dmxSmoke .9s ease-in forwards; }
+    @keyframes dmxSmoke { 0% { filter: none; opacity: 1; } 40% { filter: grayscale(1) contrast(1.4); transform: rotate(-1deg) scale(1.02); } 100% { filter: grayscale(1) blur(6px); opacity: 0; transform: translateY(-18px) scale(1.08); } }
+    .dmx-oncebtn { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #0b0b0c; background: var(--bg-card); color: var(--ink); font: 800 15px/1 'Barlow Condensed', var(--font-title); cursor: pointer; }
+    .dmx-oncebtn.is-on { background: var(--acc); color: #0b0b0c; box-shadow: 2px 2px 0 #0b0b0c; }
+    @media (prefers-reduced-motion: reduce) { .dmx-stamp, .dmo-msg.is-stamped, .dmo-msg.is-flash, .dmo-msg.is-burning, .dmx-think i { animation: none !important; } }
+
+    /* D-148 : « Ma planche » — période, mises en page Strip et « la Une », image */
+    .plc-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+    .plc-seg { display: inline-flex; border: 2px solid #0b0b0c; border-radius: 99px; overflow: hidden; background: #fff; box-shadow: 2px 2px 0 #0b0b0c; }
+    .plc-seg button { min-height: 34px; padding: 0 13px; border: 0; background: none; color: #0b0b0c; font: 800 14px/1 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
+    .plc-seg button + button { border-left: 2px solid #0b0b0c; }
+    .plc-seg button[aria-pressed="true"] { background: var(--acc); }
+    .plc-page.is-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 170px; }
+    .plc-page.is-strip .plc-case { grid-column: span 1 !important; grid-row: span 1 !important; }
+    .plc-page.is-strip .plc-bulle { left: 6px; right: 6px; max-width: none; font-size: 11.5px; }
+    .plc-page.is-une { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 54px; }
+    .plc-mast { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 10px; padding: 8px 12px; background: #0b0b0c; color: #fff; border: 2.5px solid #0b0b0c; }
+    .plc-mast b { font: 800 38px/.85 'Barlow Condensed', var(--font-title); text-transform: uppercase; color: var(--acc); letter-spacing: .01em; }
+    .plc-mast span { margin-left: auto; font-weight: 700; font-size: 12.5px; }
+    .plc-mast i { font-style: normal; padding: 3px 8px; border: 2px solid var(--acc); border-radius: 99px; font: 800 13px/1 'Barlow Condensed', var(--font-title); color: var(--acc); transform: rotate(-4deg); }
+    .plc-case.plc-hero { grid-column: 1 / -1 !important; grid-row: span 6 !important; }
+    .plc-case.plc-mini { grid-column: span 2 !important; grid-row: span 2 !important; }
+    .plc-case.plc-mini .plc-recit { font-size: 11px; max-width: 100%; border-right: 0; right: 0; }
+    .plc-case.plc-mini .plc-ono { top: auto; bottom: 6px; right: 6px; font-size: 12px; }
+    .plc-case.plc-strip .plc-recit { max-width: 100%; right: 0; border-right: 0; font-size: 11.5px; }
+    .plc-case.plc-strip .plc-ono { top: auto; bottom: 8px; right: 6px; font-size: 13px; max-width: 70%; }
+    .plc-case.plc-strip .plc-bulle { bottom: 40px; }
+    .plc-save { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 12px; }
+    @media (max-width: 520px) { .plc-page.is-strip { grid-auto-rows: 140px; } .plc-mast b { font-size: 30px; } .plc-seg button { padding: 0 10px; } }
+
+    /* D-148 : teinte libre et initiales d'avatar à l'encre automatique (noir sur fond clair, blanc sur fond sombre) */
+    #themePickerRow { position: relative; }
+    .acc-custom-sw { background: conic-gradient(#ffd400, #ff8a1f, #ff5a5f, #ff52ae, #a993ff, #2fb4e8, #2ed3a0, #ffd400); }
+    .acc-custom-input { position: absolute; right: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+    .acc-custom-note { margin: 6px 0 0; padding: 5px 9px; border-left: 4px solid var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); font-size: 12px; line-height: 1.35; }
+    .cm-me-av, .sx-av, .igp-av > span, .pfv-av { color: #fff; color: oklch(from var(--pf, #2a2a2c) clamp(0, (0.68 - l) * 1000, 1) 0 0); }
+    .pf-avatar { color: oklch(from var(--pf, #2a2a2c) clamp(0, (0.74 - l) * 1000, 1) 0 0); }
+    .dmo-av, .dmx-av, .dmx-reader i { color: oklch(from var(--av, var(--acc)) clamp(0, (0.6 - l) * 1000, 1) 0 0); }
+
+    /* D-148 : barre des couvertures repliée en pastille (jauge d'encre) */
+    .cover-job-bar.is-folded { display: inline-flex !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; background: none !important; margin-bottom: 10px; }
+    .cjb-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border: 2px solid #0b0b0c; border-radius: 99px; background: var(--bg-card); color: var(--ink); box-shadow: 3px 3px 0 #0b0b0c; font: inherit; cursor: pointer; }
+    .cjb-pill:active { translate: 2px 2px; box-shadow: 1px 1px 0 #0b0b0c; }
+    .cjb-ring { --p: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, var(--bg-card) 56%, transparent 57%), conic-gradient(var(--acc) calc(var(--p) * 1%), color-mix(in srgb, var(--ink) 14%, transparent) 0); }
+    .cjb-ring .ic { width: 14px; height: 14px; }
+    .cover-job-bar.is-running .cjb-ring { animation: cjbInk 1.6s ease-in-out infinite; }
+    @keyframes cjbInk { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 35%, transparent); } }
+    .cjb-num { font: 800 17px/1 'Barlow Condensed', var(--font-title); letter-spacing: .02em; } .cjb-num b { color: var(--ink); }
+    .cjb-lbl { font-size: 12px; color: var(--muted); }
+    .cjb-fold { min-height: 34px; }
+    /* D-148 : étagère « Arrivés cette semaine » */
+    .arv-shelf { position: relative; margin: 4px 0 16px; padding: 12px 14px 14px; border: 2px solid #0b0b0c; border-radius: 14px; background: var(--bg-card); box-shadow: 4px 4px 0 #0b0b0c; background-image: radial-gradient(circle, color-mix(in srgb, var(--acc) 22%, transparent) 1px, transparent 1.5px); background-size: 7px 7px; overflow: hidden; }
+    .arv-shelf.is-stowing { animation: arvStow .38s ease-in forwards; }
+    @keyframes arvStow { to { opacity: 0; transform: translateY(14px) scaleY(.85); } }
+    .arv-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .arv-stamp { flex: 0 0 auto; display: grid; place-items: center; padding: 4px 9px 3px; border: 2.5px solid #0b0b0c; border-radius: 4px; background: var(--acc); color: #0b0b0c; transform: rotate(-6deg); box-shadow: 2px 2px 0 #0b0b0c; font: 800 15px/1 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .06em; }
+    .arv-stamp small { font-size: 10px; letter-spacing: .08em; }
+    .arv-title { flex: 1; min-width: 0; } .arv-title h3 { margin: 0; font: 800 19px/1.05 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .02em; }
+    .arv-title p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    .arv-stow { flex: 0 0 auto; min-height: 32px; padding: 4px 12px !important; font-size: 12.5px !important; }
+    .arv-rail { display: flex; gap: 12px; align-items: flex-end; overflow-x: auto; padding: 6px 4px 12px; scroll-snap-type: x proximity; border-bottom: 5px solid #0b0b0c; box-shadow: 0 3px 0 color-mix(in srgb, var(--acc) 70%, #0b0b0c); scrollbar-width: thin; }
+    .arv-item { flex: 0 0 auto; width: 92px; display: grid; gap: 5px; padding: 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; scroll-snap-align: start; }
+    .arv-cover { position: relative; display: block; aspect-ratio: 2 / 3; border: 2px solid #0b0b0c; border-radius: 3px; overflow: visible; background: #1b1b1d; box-shadow: 3px 3px 0 #0b0b0c; transform: rotate(var(--r, 0deg)); transition: transform .2s; }
+    .arv-cover img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 1px; }
+    .arv-item:focus-visible .arv-cover { outline: 3px solid var(--acc); outline-offset: 2px; }
+    .arv-item:active .arv-cover { transform: rotate(0) translateY(-4px); }
+    @media (hover: hover) { .arv-item:hover .arv-cover { transform: rotate(0) translateY(-6px); } }
+    .arv-hot { position: absolute; top: -9px; right: -10px; padding: 3px 6px 2px; border: 2px solid #0b0b0c; border-radius: 3px; background: #ff5a5f; color: #fff; -webkit-text-stroke: .3px #0b0b0c; transform: rotate(8deg); box-shadow: 2px 2px 0 #0b0b0c; font: 800 11px/1 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+    .arv-cap { display: grid; min-width: 0; } .arv-cap b { font-size: 12px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .arv-cap small { font-size: 11px; color: var(--muted); }
+    .arv-more { flex: 0 0 auto; align-self: center; display: grid; place-items: center; width: 62px; height: 62px; border: 2px dashed color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 50%; font: 800 20px/1 'Barlow Condensed', var(--font-title); } .arv-more small { font-size: 10px; font-weight: 600; color: var(--muted); }
+    @media (max-width: 600px) { .arv-head { flex-wrap: wrap; } .arv-title { flex-basis: calc(100% - 110px); } .arv-stow { margin-left: auto; } .arv-item { width: 80px; } }
+    @media (prefers-reduced-motion: reduce) { .arv-shelf.is-stowing, .cover-job-bar.is-running .cjb-ring { animation: none !important; } .arv-cover { transition: none; } }
+
+    /* D-148 : Statistiques à la manière de Panel — cases encrées, la case jaune reste la vedette, la teinte devient un liseré */
+    .stx-kpi:not(.is-y) { background: #151517; color: #f3f2ee; border-top-width: 7px; border-top-color: var(--k); }
+    .stx-kpi:not(.is-y)::before { background: radial-gradient(circle, color-mix(in srgb, var(--k) 30%, transparent) 1.1px, transparent 1.5px) 0 0 / 8px 8px; }
+    .stx-kpi:not(.is-y) b { color: #fff; }
+    html[data-mode="light"] .stx-kpi:not(.is-y) { background: #fbfaf6; color: #0b0b0c; } html[data-mode="light"] .stx-kpi:not(.is-y) b { color: #0b0b0c; }
+
+    /* D-148 : les remplissages d'accent suivent la teinte choisie (thèmes et teinte libre) : redéclarés sur body, où --acc change */
+    body { --cyan-fill: var(--acc); --yellow-fill: var(--acc); --cyan-line: color-mix(in srgb, var(--acc) 85%, #000); --yellow-line: color-mix(in srgb, var(--acc) 85%, #000); --lime-glow: color-mix(in srgb, var(--acc) 35%, transparent); }
 </style>
 </head>
 <body>
 <div id="splash" class="splash" aria-hidden="true"><div class="splash-in"><svg class="pm" viewBox="0 0 512 512" aria-hidden="true"><rect class="pm-bg" width="512" height="512" rx="116"/><rect class="pm-p" x="124" y="124" width="264" height="124" rx="26"/><rect class="pm-p" x="124" y="268" width="122" height="120" rx="26"/><rect class="pm-p" x="266" y="268" width="122" height="120" rx="26"/></svg></div></div>
 <script>(function(){var s=document.getElementById('splash');if(!s)return;try{if(sessionStorage.getItem('panel_splash_v1')||matchMedia('(prefers-reduced-motion: reduce)').matches){s.remove();return}sessionStorage.setItem('panel_splash_v1','1')}catch(e){}s.addEventListener('animationend',function(e){if(e.animationName==='splashOut'&&s.parentNode)s.remove()});setTimeout(function(){if(s.parentNode)s.remove()},2500)})();</script>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="lk-claws" viewBox="0 0 24 24"><path d="M4.5 3.5c4 4 5 10 2.5 17.5 3.8-6.2 4-12.2-2.5-17.5zM10.5 2.5c4 4.6 5 11 2.5 18.5 3.8-6.8 4-13-2.5-18.5zM16.5 3.5c4 4 5 10 2.5 17.5 3.8-6.2 4-12.2-2.5-17.5z"/></symbol><symbol id="lk-web" viewBox="0 0 24 24"><path d="M12 2.5l6.7 2.8 2.8 6.7-2.8 6.7-6.7 2.8-6.7-2.8L2.5 12l2.8-6.7zM12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7M12 7l3.5 1.5L17 12l-1.5 3.5L12 17l-3.5-1.5L7 12l1.5-3.5z"/></symbol><symbol id="lk-hammer" viewBox="0 0 24 24"><path d="M3 4.5h12.5v7H3zM15.5 6.5h4v3h-4zM8 11.5h2.6V21H8z"/></symbol><symbol id="lk-wings" viewBox="0 0 24 24"><path d="M12 10.5C9.4 6.8 5.3 6.2 2 8.2c2 1 3.1 3 3 5.4 2-1.2 4.3-1 5.6 1 .5-.7 1-1 1.4-1s.9.3 1.4 1c1.3-2 3.6-2.2 5.6-1-.1-2.4 1-4.4 3-5.4-3.3-2-7.4-1.4-10 2.3z"/></symbol><symbol id="lk-flame" viewBox="0 0 24 24"><path d="M12.5 2.5c.6 4.2 5.5 5.6 5.5 11a6 6 0 0 1-12 0c0-3.2 2-4.6 2.4-7 1.1 1.1 1.5 2.3 1.8 3.6.9-2.6 2.3-4.7 2.3-7.6z"/></symbol><symbol id="lk-cosmic" viewBox="0 0 24 24"><path d="M12 2l1.9 6.1L19.8 5l-3.1 5.9L22 12l-5.3 1.1 3.1 5.9-5.9-3.1L12 22l-1.9-6.1L4.2 19l3.1-5.9L2 12l5.3-1.1L4.2 5l5.9 3.1z"/></symbol><symbol id="lk-ring" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 8.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zM9.6 5.4L12 2.5l2.4 2.9L12 8.2z"/></symbol><symbol id="lk-mask" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 9.5c3.2-2.2 7-2.4 10-.6 3-1.8 6.8-1.6 10 .6 0 4.6-2.6 7-5.8 7-2.2 0-3.2-2-4.2-2s-2 2-4.2 2C4.6 16.5 2 14.1 2 9.5zm4.5 1.8c.6 1.2 2.3 1.6 3.4.8-.7-1.1-2.3-1.5-3.4-.8zm11 0c-1.1-.7-2.7-.3-3.4.8 1.1.8 2.8.4 3.4-.8z"/></symbol><symbol id="lk-skull" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.5a7.5 7.5 0 0 0-7.5 7.5c0 3 1.4 4.8 3 5.8V20h9v-4.2c1.6-1 3-2.8 3-5.8A7.5 7.5 0 0 0 12 2.5zM8.8 9.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm6.4 0a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM12 13.5l1.2 2h-2.4z"/></symbol><symbol id="ic-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="ic-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="ic-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol><symbol id="ic-live" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol><symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="ic-barcode" viewBox="0 0 24 24"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12"/></symbol><symbol id="ic-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="ic-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></symbol><symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M3 5h6.5A2.5 2.5 0 0 1 12 7.5V20a2 2 0 0 0-2-2H3zM21 5h-6.5A2.5 2.5 0 0 0 12 7.5V20a2 2 0 0 1 2-2h7z"/></symbol><symbol id="ic-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol><symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="ic-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17 14.2c2.1.6 3.5 2.6 3.5 5.3"/></symbol><symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol><symbol id="ic-chart" viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/></symbol><symbol id="ic-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol><symbol id="ic-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol><symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></symbol><symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M4 4h16"/></symbol><symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><path d="M9 9h10v11H9zM5 15V4h10"/></symbol><symbol id="ic-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></symbol><symbol id="ic-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol><symbol id="ic-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></symbol><symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="ic-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></symbol><symbol id="ic-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16.5 6.5l3 3M14.5 8.5l2 2"/></symbol><symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 14H11l-1 8 8.5-12H12z"/></symbol><symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 17h-19zM12 10v4.5M12 17.5h.01"/></symbol><symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol><symbol id="ic-tag" viewBox="0 0 24 24"><path d="M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01"/></symbol><symbol id="ic-box" viewBox="0 0 24 24"><path d="M3 7.5l9-4.5 9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/></symbol><symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></symbol><symbol id="ic-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.2L6 21z"/></symbol><symbol id="ic-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.2-1-1.6-1-2.6 0-.8.6-1.4 1.4-1.4H17a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><path d="M7.5 12h.01M10 7.5h.01M15 7.5h.01"/></symbol><symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></symbol><symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></symbol><symbol id="ic-image" viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 8"/></symbol><symbol id="ic-pen" viewBox="0 0 24 24"><path d="M3 21c3-1 4.5-3 6-5M14 4l6 6-9 9-4 1 1-4z"/></symbol><symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol><symbol id="ic-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol><symbol id="ic-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM8 3v5h7M8 21v-7h8v7"/></symbol><symbol id="ic-phone" viewBox="0 0 24 24"><path d="M7 2.5h10v19H7zM11 18.5h2"/></symbol><symbol id="ic-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol><symbol id="ic-arrows-h" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></symbol><symbol id="ic-books" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM15.5 5.2l3.4-.9 3.6 14.6-3.4.9z"/></symbol><symbol id="ic-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.4c.8.8 1 1.6 1 2.6h6c0-1 .2-1.8 1-2.6A6 6 0 0 0 12 3z"/></symbol><symbol id="ic-clip" viewBox="0 0 24 24"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l9-9a3.4 3.4 0 0 1 4.8 4.8l-9 9a1.7 1.7 0 0 1-2.4-2.4l8.2-8.2"/></symbol><symbol id="ic-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></symbol><symbol id="ic-gem" viewBox="0 0 24 24"><path d="M6.5 3.5h11L21 9l-9 11.5L3 9zM3 9h18M10 3.5L8.5 9l3.5 11.5L15.5 9 14 3.5"/></symbol><symbol id="ic-torch" viewBox="0 0 24 24"><path d="M8 2.5h8V7l-2 3v11.5h-4V10L8 7zM12 13.5v3"/></symbol><symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="ic-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol><symbol id="ic-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5"/></symbol><symbol id="ic-broom" viewBox="0 0 24 24"><path d="M14 3l-3.5 9M6 13h9l2 8H4z"/></symbol><symbol id="ic-send" viewBox="0 0 24 24"><path d="M21 3L3 10.4l7.2 3.1L13.6 21z"/><path d="M21 3L10.2 13.5"/></symbol><symbol id="ic-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.5H6.2z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol><symbol id="ic-verified" viewBox="0 0 24 24"><path d="M12 2.5l2.5 1.9 3.1-.3.9 3 2.6 1.7-1 3 1 2.9-2.6 1.8-.9 3-3.1-.3L12 21.1l-2.5-1.9-3.1.3-.9-3-2.6-1.8 1-2.9-1-3 2.6-1.7.9-3 3.1.3z"/><path d="M8.6 12l2.3 2.3 4.6-4.7"/></symbol><symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="ic-scan" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="lk-claws" viewBox="0 0 24 24"><path d="M4.5 3.5c4 4 5 10 2.5 17.5 3.8-6.2 4-12.2-2.5-17.5zM10.5 2.5c4 4.6 5 11 2.5 18.5 3.8-6.8 4-13-2.5-18.5zM16.5 3.5c4 4 5 10 2.5 17.5 3.8-6.2 4-12.2-2.5-17.5z"/></symbol><symbol id="lk-web" viewBox="0 0 24 24"><path d="M12 2.5l6.7 2.8 2.8 6.7-2.8 6.7-6.7 2.8-6.7-2.8L2.5 12l2.8-6.7zM12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7M12 7l3.5 1.5L17 12l-1.5 3.5L12 17l-3.5-1.5L7 12l1.5-3.5z"/></symbol><symbol id="lk-hammer" viewBox="0 0 24 24"><path d="M3 4.5h12.5v7H3zM15.5 6.5h4v3h-4zM8 11.5h2.6V21H8z"/></symbol><symbol id="lk-wings" viewBox="0 0 24 24"><path d="M12 10.5C9.4 6.8 5.3 6.2 2 8.2c2 1 3.1 3 3 5.4 2-1.2 4.3-1 5.6 1 .5-.7 1-1 1.4-1s.9.3 1.4 1c1.3-2 3.6-2.2 5.6-1-.1-2.4 1-4.4 3-5.4-3.3-2-7.4-1.4-10 2.3z"/></symbol><symbol id="lk-flame" viewBox="0 0 24 24"><path d="M12.5 2.5c.6 4.2 5.5 5.6 5.5 11a6 6 0 0 1-12 0c0-3.2 2-4.6 2.4-7 1.1 1.1 1.5 2.3 1.8 3.6.9-2.6 2.3-4.7 2.3-7.6z"/></symbol><symbol id="lk-cosmic" viewBox="0 0 24 24"><path d="M12 2l1.9 6.1L19.8 5l-3.1 5.9L22 12l-5.3 1.1 3.1 5.9-5.9-3.1L12 22l-1.9-6.1L4.2 19l3.1-5.9L2 12l5.3-1.1L4.2 5l5.9 3.1z"/></symbol><symbol id="lk-ring" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 8.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zM9.6 5.4L12 2.5l2.4 2.9L12 8.2z"/></symbol><symbol id="lk-mask" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 9.5c3.2-2.2 7-2.4 10-.6 3-1.8 6.8-1.6 10 .6 0 4.6-2.6 7-5.8 7-2.2 0-3.2-2-4.2-2s-2 2-4.2 2C4.6 16.5 2 14.1 2 9.5zm4.5 1.8c.6 1.2 2.3 1.6 3.4.8-.7-1.1-2.3-1.5-3.4-.8zm11 0c-1.1-.7-2.7-.3-3.4.8 1.1.8 2.8.4 3.4-.8z"/></symbol><symbol id="lk-skull" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.5a7.5 7.5 0 0 0-7.5 7.5c0 3 1.4 4.8 3 5.8V20h9v-4.2c1.6-1 3-2.8 3-5.8A7.5 7.5 0 0 0 12 2.5zM8.8 9.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zm6.4 0a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM12 13.5l1.2 2h-2.4z"/></symbol><symbol id="ic-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="ic-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="ic-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol><symbol id="ic-live" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol><symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="ic-barcode" viewBox="0 0 24 24"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12"/></symbol><symbol id="ic-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="ic-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></symbol><symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M3 5h6.5A2.5 2.5 0 0 1 12 7.5V20a2 2 0 0 0-2-2H3zM21 5h-6.5A2.5 2.5 0 0 0 12 7.5V20a2 2 0 0 1 2-2h7z"/></symbol><symbol id="ic-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol><symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="ic-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17 14.2c2.1.6 3.5 2.6 3.5 5.3"/></symbol><symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol><symbol id="ic-chart" viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/></symbol><symbol id="ic-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol><symbol id="ic-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol><symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></symbol><symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M4 4h16"/></symbol><symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol><symbol id="ic-reply" viewBox="0 0 24 24"><path d="M10 7L4 12l6 5M4 12h10a6 6 0 016 6v1"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><path d="M9 9h10v11H9zM5 15V4h10"/></symbol><symbol id="ic-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></symbol><symbol id="ic-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol><symbol id="ic-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></symbol><symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="ic-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></symbol><symbol id="ic-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16.5 6.5l3 3M14.5 8.5l2 2"/></symbol><symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 14H11l-1 8 8.5-12H12z"/></symbol><symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 17h-19zM12 10v4.5M12 17.5h.01"/></symbol><symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol><symbol id="ic-tag" viewBox="0 0 24 24"><path d="M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01"/></symbol><symbol id="ic-box" viewBox="0 0 24 24"><path d="M3 7.5l9-4.5 9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/></symbol><symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></symbol><symbol id="ic-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.2L6 21z"/></symbol><symbol id="ic-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.2-1-1.6-1-2.6 0-.8.6-1.4 1.4-1.4H17a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><path d="M7.5 12h.01M10 7.5h.01M15 7.5h.01"/></symbol><symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></symbol><symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></symbol><symbol id="ic-image" viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 8"/></symbol><symbol id="ic-pen" viewBox="0 0 24 24"><path d="M3 21c3-1 4.5-3 6-5M14 4l6 6-9 9-4 1 1-4z"/></symbol><symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol><symbol id="ic-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol><symbol id="ic-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM8 3v5h7M8 21v-7h8v7"/></symbol><symbol id="ic-phone" viewBox="0 0 24 24"><path d="M7 2.5h10v19H7zM11 18.5h2"/></symbol><symbol id="ic-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol><symbol id="ic-arrows-h" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></symbol><symbol id="ic-books" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM15.5 5.2l3.4-.9 3.6 14.6-3.4.9z"/></symbol><symbol id="ic-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.4c.8.8 1 1.6 1 2.6h6c0-1 .2-1.8 1-2.6A6 6 0 0 0 12 3z"/></symbol><symbol id="ic-clip" viewBox="0 0 24 24"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l9-9a3.4 3.4 0 0 1 4.8 4.8l-9 9a1.7 1.7 0 0 1-2.4-2.4l8.2-8.2"/></symbol><symbol id="ic-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></symbol><symbol id="ic-gem" viewBox="0 0 24 24"><path d="M6.5 3.5h11L21 9l-9 11.5L3 9zM3 9h18M10 3.5L8.5 9l3.5 11.5L15.5 9 14 3.5"/></symbol><symbol id="ic-torch" viewBox="0 0 24 24"><path d="M8 2.5h8V7l-2 3v11.5h-4V10L8 7zM12 13.5v3"/></symbol><symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="ic-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol><symbol id="ic-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5"/></symbol><symbol id="ic-broom" viewBox="0 0 24 24"><path d="M14 3l-3.5 9M6 13h9l2 8H4z"/></symbol><symbol id="ic-send" viewBox="0 0 24 24"><path d="M21 3L3 10.4l7.2 3.1L13.6 21z"/><path d="M21 3L10.2 13.5"/></symbol><symbol id="ic-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.5H6.2z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol><symbol id="ic-verified" viewBox="0 0 24 24"><path d="M12 2.5l2.5 1.9 3.1-.3.9 3 2.6 1.7-1 3 1 2.9-2.6 1.8-.9 3-3.1-.3L12 21.1l-2.5-1.9-3.1.3-.9-3-2.6-1.8 1-2.9-1-3 2.6-1.7.9-3 3.1.3z"/><path d="M8.6 12l2.3 2.3 4.6-4.7"/></symbol><symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="ic-scan" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/></symbol></svg>
 
 <div class="app-layout">
   <!-- SIDEBAR DESKTOP -->
@@ -5816,6 +5950,9 @@
         </div>
       </div>
       <p class="coll-summary" id="singlesBoxFilterBar"><span id="boxCountSummary">0 comics</span></p>
+
+      <!-- D-148 : étagère « Arrivés cette semaine » -->
+      <section class="arv-shelf" id="arrivalsShelf" hidden aria-label="Arrivés cette semaine"></section>
 
       <!-- GRILLE DES SINGLES US -->
       <div class="comics-grid" id="singlesGrid"></div>
@@ -6488,7 +6625,10 @@
         <button type="button" class="btn secondary" data-theme="purple" style="font-size: 12px;padding:6px 10px"><span class="swatch" style="background:#B9A3FF"></span> Violet</button>
         <button type="button" class="btn secondary" data-theme="green" style="font-size: 12px;padding:6px 10px"><span class="swatch" style="background:#2ED3A0"></span> Vert</button>
         <button type="button" class="btn secondary" data-theme="orange" style="font-size: 12px;padding:6px 10px"><span class="swatch" style="background:#FF8A1F"></span> Orange</button>
+        <button type="button" class="btn secondary acc-custom-btn" data-theme="custom" style="font-size: 12px;padding:6px 10px" aria-label="Ma couleur : choisir une teinte libre"><span class="swatch acc-custom-sw" id="accCustomSwatch"></span> Ma couleur</button>
+        <input type="color" id="accCustomInput" value="#ffd400" class="acc-custom-input" tabindex="-1" aria-hidden="true">
       </div>
+      <p class="acc-custom-note" id="accCustomNote" hidden></p>
     </div>
 
     <!-- OPTIONS SON ET FEEDBACK -->
@@ -9144,7 +9284,7 @@ const cardModel = ({ view = {}, favorite = null } = {}) => {
   return {
     name: pr ? str(pr.displayName || pr.handle, 40) : 'Collectionneur Panel',
     handle: pr ? str(pr.handle, 24) : '',
-    color: pr && /^#[0-9a-f]{6}$/i.test(pr.color || '') ? pr.color : '#7C5CFF',
+    color: pr && /^#[0-9a-f]{6}$/i.test(pr.color || '') ? pr.color : '#FFD400',
     favoriteCharacter: pr ? str(pr.favorite, 60) : '',
     rank: view.rank ? { rank: Number(view.rank.rank) || 0, name: str(view.rank.name, 60) } : null,
     facts: facts.slice(0, 4),
@@ -10964,22 +11104,63 @@ const voiceOk = v => !!v && PATH.test(String(v.path || '')) && v.ref && B64.test
   && Number.isInteger(v.ref.size) && v.ref.size > 0 && v.ref.size <= MAX_VOICE_BYTES && Number(v.dur) > 0 && Number(v.dur) <= MAX_VOICE_SEC + 1
   && MIMES.includes(v.mime) && Array.isArray(v.peaks) && v.peaks.length <= 64 && v.peaks.every(p => Number.isInteger(p) && p >= 0 && p <= 100);
 // Texte simple : envoyé tel quel ; vocal : préfixe + JSON
+// D-148 : en plus du texte et du vocal, quatre contenus « à la Panel », tous chiffrés comme le reste :
+//  - tampon (réaction) : une onomatopée de la liste STAMPS tamponnée sur une bulle (vide = tampon retiré) ;
+//  - réponse : le texte ou le vocal porte un récitatif (« En réponse à @x : … ») ;
+//  - retouche : nouveau texte d'un message déjà envoyé, valable 15 min, seulement par son auteur ;
+//  - vocal « à écoute unique » : l'appareil qui le reçoit le brûle après la première écoute.
+const STAMPS = Object.freeze(['POW !', 'WOW !', 'HA HA !', 'SNIF…', 'GLOUPS !', 'BOUM ♥']);
+const MAX_TEXT = 6000, MAX_SNIP = 90, EDIT_WINDOW_MS = 15 * 60 * 1000;
+const midOk = n => Number.isInteger(n) && n > 0;
+const reOf = r => r && midOk(Number(r.mid)) ? { mid: Number(r.mid), who: cleanText(r.who, 25).replace(/[^\w.-]/g, ''), snip: cleanText(r.snip, MAX_SNIP) } : null;
 const encodeContent = c => {
-  if (!c || c.kind !== 'voice') return String(c && c.text !== undefined ? c.text : c || '');
+  const k = c && c.kind;
+  if (k === 'react') { if (!midOk(c.mid) || (c.ono && !STAMPS.includes(c.ono))) throw new Error('invalid_content'); return PREFIX + JSON.stringify({ kind: 'react', mid: c.mid, ono: c.ono || '' }); }
+  if (k === 'edit') { const t = cleanText(c.text, MAX_TEXT); if (!midOk(c.mid) || !t) throw new Error('invalid_content'); return PREFIX + JSON.stringify({ kind: 'edit', mid: c.mid, text: t }); }
+  const re = reOf(c && c.re);
+  if (!c || k !== 'voice') {
+    const t = String(c && c.text !== undefined ? c.text : c || '');
+    return re ? PREFIX + JSON.stringify({ kind: 'text', text: t.slice(0, MAX_TEXT), re }) : t;
+  }
   const v = { kind: 'voice', path: c.path, ref: c.ref, dur: Math.round(Number(c.dur) * 10) / 10, mime: c.mime, peaks: c.peaks || [], tr: cleanText(c.tr, MAX_TRANSCRIPT) };
   if (!voiceOk(v)) throw new Error('invalid_voice');
+  if (c.once) v.once = true;
+  if (re) v.re = re;
   return PREFIX + JSON.stringify(v);
 };
 const decodeContent = s => {
   const t = String(s || '');
   if (!t.startsWith(PREFIX)) return { kind: 'text', text: t };
   try {
-    const v = JSON.parse(t.slice(PREFIX.length));
-    if (v && v.kind === 'voice' && voiceOk(v)) return { kind: 'voice', path: v.path, ref: v.ref, dur: Number(v.dur), mime: v.mime, peaks: v.peaks, tr: cleanText(v.tr, MAX_TRANSCRIPT) };
+    const v = JSON.parse(t.slice(PREFIX.length)), re = v && reOf(v.re);
+    if (v && v.kind === 'voice' && voiceOk(v)) { const o = { kind: 'voice', path: v.path, ref: v.ref, dur: Number(v.dur), mime: v.mime, peaks: v.peaks, tr: cleanText(v.tr, MAX_TRANSCRIPT) }; if (v.once === true) o.once = true; if (re) o.re = re; return o; }
+    if (v && v.kind === 'react' && midOk(v.mid) && (v.ono === '' || STAMPS.includes(v.ono))) return { kind: 'react', mid: v.mid, ono: v.ono };
+    if (v && v.kind === 'edit' && midOk(v.mid) && typeof v.text === 'string' && cleanText(v.text, MAX_TEXT)) return { kind: 'edit', mid: v.mid, text: cleanText(v.text, MAX_TEXT) };
+    if (v && v.kind === 'text' && typeof v.text === 'string') { const o = { kind: 'text', text: v.text.slice(0, MAX_TEXT) }; if (re) o.re = re; return o; }
   } catch (_) { /* contenu illisible : montré comme texte */ }
   return { kind: 'text', text: t };
 };
-const preview = s => { const c = decodeContent(s); return c.kind === 'voice' ? 'Message vocal · ' + formatDuration(c.dur) : c.text.slice(0, 80); };
+// Replie les tampons et retouches sur les bulles visées. Entrée : messages triés ({ id, me, from, at, text }) ;
+// sortie : { shown: messages visibles, stamps: Map(id -> [{ ono, who, me }]), edits: Map(id -> { text, at }) }.
+// Un tampon : le dernier de chaque personne compte. Une retouche : seulement par l'auteur du message, dans les 15 min.
+const fold = msgs => {
+  const list = Array.isArray(msgs) ? msgs : [], byId = new Map(list.map(m => [Number(m.id), m]));
+  const who = m => m.me ? '\u0000me' : String(m.from || ''), shown = [], per = new Map(), edits = new Map();
+  for (const m of list) {
+    const c = m && m.text ? decodeContent(m.text) : null;
+    if (!c || (c.kind !== 'react' && c.kind !== 'edit')) { shown.push(m); continue; }
+    const target = byId.get(c.mid); if (!target) continue;
+    if (c.kind === 'react') { const k = c.mid; if (!per.has(k)) per.set(k, new Map()); per.get(k).set(who(m), { ono: c.ono, who: m.me ? '' : String(m.from || ''), me: !!m.me }); continue; }
+    const t0 = new Date(target.at).getTime(), t1 = new Date(m.at).getTime();
+    if (who(m) === who(target) && !!m.me === !!target.me && isFinite(t0) && isFinite(t1) && t1 - t0 >= 0 && t1 - t0 <= EDIT_WINDOW_MS) edits.set(c.mid, { text: c.text, at: m.at });
+  }
+  const stamps = new Map();
+  per.forEach((mp, k) => { const l = [...mp.values()].filter(x => x.ono); if (l.length) stamps.set(k, l); });
+  return { shown, stamps, edits };
+};
+// Retouche encore possible ? (auteur, texte, moins de 15 min)
+const canEdit = (m, now) => !!m && !!m.me && !!m.text && decodeContent(m.text).kind === 'text' && (Number(now) - new Date(m.at).getTime()) <= EDIT_WINDOW_MS;
+const preview = s => { const c = decodeContent(s); return c.kind === 'voice' ? (c.once ? 'Vocal à écoute unique · ' : 'Message vocal · ') + formatDuration(c.dur) : c.kind === 'react' ? (c.ono ? 'Tampon « ' + c.ono + ' »' : 'Tampon retiré') : c.kind === 'edit' ? 'Message retouché' : c.text.slice(0, 80); };
 
 // Chemin d'un vocal dans le compartiment privé : <fil>/<expéditeur>/<identifiant>.bin
 const voicePath = (threadId, userId, fileHex) => { const p = String(threadId) + '/' + String(userId) + '/' + String(fileHex) + '.bin'; if (!PATH.test(p)) throw new Error('invalid_path'); return p; };
@@ -11091,7 +11272,7 @@ const layout = (msgs, now) => {
 
 module.exports = { BADGE_MAX, badgeText, threads, summary, filterThreads, rowBadge, rowHint, freshThreads, PREFIX, MAX_VOICE_SEC, MAX_VOICE_BYTES, MAX_TRANSCRIPT, BARS, MIMES,
   encodeContent, decodeContent, preview, voicePath, pickMime, peaks, formatDuration, playedBars, speechSupport, joinTranscript, splitThread, REASON, reason,
-  dayLabel, ago, bigEmoji, layout, GROUP_GAP_MS, BREAK_GAP_MS };
+  dayLabel, ago, bigEmoji, layout, GROUP_GAP_MS, BREAK_GAP_MS, STAMPS, EDIT_WINDOW_MS, fold, canEdit };
   return Object.freeze(module.exports); })();
   /* domains/community/verify-core.js */
   out.verify = (() => { const module = { exports: {} };
@@ -11970,7 +12151,7 @@ const publicView = (input, prefs) => {
   const p = sanitize(prefs), i = input || {}, pr = i.profile || null;
   const copies = Array.isArray(i.copies) ? i.copies : [];
   const out = { version: VERSION, prefs: p, never: NEVER.slice() };
-  out.profile = pr ? { handle: str(pr.handle, 24), displayName: str(pr.displayName, 40), bio: str(pr.bio, 160), favorite: str(pr.favorite, 60), color: /^#[0-9a-f]{6}$/i.test(pr.color || '') ? pr.color : '#7C5CFF' } : null;
+  out.profile = pr ? { handle: str(pr.handle, 24), displayName: str(pr.displayName, 40), bio: str(pr.bio, 160), favorite: str(pr.favorite, 60), color: /^#[0-9a-f]{6}$/i.test(pr.color || '') ? pr.color : '#FFD400' } : null;
   if (p.tops && pr) { out.topCharacters = (pr.topCharacters || []).filter(Boolean).slice(0, 3).map(x => str(x, 60)); out.topRuns = (pr.topRuns || []).filter(Boolean).slice(0, 3).map(x => str(x, 60)); }
   if (p.counts) out.counts = { copies: copies.length, series: new Set(copies.map(c => normKey(c && c.series)).filter(Boolean)).size };
   if (p.reading) out.read = Math.max(0, Number(i.readCount) || 0);
@@ -12801,7 +12982,7 @@ const titleFor = level => level >= 20 ? 'Légende du multivers' : level >= 12 ? 
 // Profil local : pseudo et préférences, validés (aucune donnée envoyée)
 const sanitizeProfile = p => {
   const s = (v, n) => String(v || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
-  const color = /^#[0-9a-f]{6}$/i.test(String(p && p.color || '')) ? p.color : '#7C5CFF';
+  const color = /^#[0-9a-f]{6}$/i.test(String(p && p.color || '')) ? p.color : '#FFD400';
   const handle = s(p && p.handle, 24).replace(/\s+/g, '_');
   // Top 3 personnages et top 3 runs : trois entrées au plus, sans doublon ni vide
   const top3 = v => (Array.isArray(v) ? v : []).map(x => s(x, 60)).filter((x, i, a) => x && a.findIndex(y => y.toLowerCase() === x.toLowerCase()) === i).slice(0, 3);
@@ -13571,7 +13752,7 @@ const phrases = {
   'Sorties & calendrier': 'Releases & calendar', 'Calendrier': 'Calendar', 'Pull list': 'Pull list', 'Wishlist': 'Wishlist', 'Key Issues': 'Key Issues',
   'Rechercher dans Panel': 'Search Panel', 'Rechercher une série, numéro...': 'Search a series, issue...', 'Rechercher dans Explorer': 'Search Explore',
   'Collection, Lecture, Explorer, Communauté': 'Collection, Reading, Explore, Community', 'Fermer': 'Close', 'Ouvrir': 'Open', 'Masquer': 'Hide',
-  'Ajouter': 'Add', '+ Ajouter': '+ Add', 'Ajouter manuellement': 'Add manually', 'Ajouter un single': 'Add a single', 'Ajouter un numéro': 'Add an issue', 'Fiche du numéro': 'Issue details', 'Exporter': 'Export',
+  'Ajouter': 'Add', '+ Ajouter': '+ Add', 'Ajouter manuellement': 'Add manually', 'Ajouter un single': 'Add a single', 'Exporter': 'Export',
   'Importer': 'Import', 'Import': 'Import', 'Restaurer': 'Restore', 'Restaurer…': 'Restore…', 'Vérifier': 'Check', 'Suivre': 'Follow', 'Publier': 'Post',
   'Tout voir': 'See all', 'Tout': 'All', 'Tous': 'All', 'Tout afficher ({n})': 'Show all ({n})', 'Parcourir': 'Browse', 'Filtres': 'Filters',
   'Filtres et outils': 'Filters and tools', 'Filtres et tri': 'Filters and sorting', 'Tri': 'Sort', 'Liste': 'List', 'Cartes / liste': 'Cards / list',
@@ -14749,8 +14930,6 @@ const phrases = {
   "+ Ajouter": "+ Añadir",
   "Ajouter manuellement": "Añadir manualmente",
   "Ajouter un single": "Añadir un número",
-  "Ajouter un numéro": "Añadir un número",
-  "Fiche du numéro": "Ficha del número",
   "Exporter": "Exportar",
   "Importer": "Importar",
   "Restaurer": "Restaurar",
@@ -14925,8 +15104,6 @@ const phrases = {
   "+ Ajouter": "+ Adicionar",
   "Ajouter manuellement": "Adicionar manualmente",
   "Ajouter un single": "Adicionar uma edição",
-  "Ajouter un numéro": "Adicionar uma edição",
-  "Fiche du numéro": "Ficha da edição",
   "Exporter": "Exportar",
   "Importer": "Importar",
   "Restaurer": "Restaurar",
@@ -20151,6 +20328,42 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     on('[data-toggle-read]', () => { item.isRead = !rdReadOfCopy(item); rdFromCopyToggle(item); persistSingles(); renderSinglesCollection(); if (item.isRead) showToastAction('Lu ! Notez-le en story de lecture.', 'Story', () => openStoryEditor(item)); });
   };
 
+  // D-148 : étagère « Arrivés cette semaine » — les numéros entrés dans la collection ces 7 derniers jours.
+  // « Ranger » la masque jusqu'au prochain arrivage (préférence d'affichage, aucune donnée de collection touchée).
+  const ARV_WEEK_MS = 7 * 864e5;
+  const renderArrivalsShelf = () => {
+    const box = $('arrivalsShelf');
+    if (!box) return;
+    const now = Date.now();
+    const fresh = physicalSingles.filter(x => !x.isWishlist && x.addedAt && now - Date.parse(x.addedAt) < ARV_WEEK_MS && now >= Date.parse(x.addedAt) - 864e5)
+      .sort((a, b) => String(b.addedAt).localeCompare(String(a.addedAt)));
+    let seen = '';
+    try { seen = localStorage.getItem('panel_arrivals_seen') || ''; } catch (e) {}
+    const latest = fresh.length ? String(fresh[0].addedAt) : '';
+    const show = fresh.length && !singlesSearchQuery && activeSingleFilter === 'all' && singlesViewMode !== 'boxes' && latest > seen;
+    box.hidden = !show;
+    if (!show) { box.replaceChildren(); return; }
+    const MAX = 8, shown = fresh.slice(0, MAX), extra = fresh.length - shown.length;
+    const d = new Date(); const wk = (() => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - y0) / 864e5 + 1) / 7); })();
+    const when = iso => { const h = (now - Date.parse(iso)) / 36e5; return h < 1 ? 'à l’instant' : h < 24 ? 'aujourd’hui' : h < 48 ? 'hier' : new Date(iso).toLocaleDateString(uiLocale(), { weekday: 'long' }); };
+    box.innerHTML =
+      '<header class="arv-head"><span class="arv-stamp">Arrivage<small>sem. ' + wk + '</small></span>' +
+        '<div class="arv-title"><h3>Arrivés cette semaine</h3><p>' + fresh.length + ' numéro' + (fresh.length > 1 ? 's' : '') + ' entré' + (fresh.length > 1 ? 's' : '') + ' dans ta collection ces 7 derniers jours</p></div>' +
+        '<button type="button" class="btn secondary arv-stow" data-arv-stow>Ranger</button></header>' +
+      '<div class="arv-rail">' + shown.map((x, i) =>
+        '<button type="button" class="arv-item" data-arv="' + i + '" style="--r:' + ((i % 3) - 1) * 2 + 'deg" aria-label="' + escapeHtml((x.series || '') + ' ' + (x.issue || '') + ', arrivé ' + when(x.addedAt)) + '">' +
+          '<span class="arv-cover">' + coverImgTag(x) + (i === 0 ? '<b class="arv-hot">Tout chaud !</b>' : '') + '</span>' +
+          '<span class="arv-cap"><b>' + escapeHtml(x.series || '') + ' ' + escapeHtml(x.issue || '') + '</b><small>' + escapeHtml(when(x.addedAt)) + '</small></span></button>').join('') +
+        (extra > 0 ? '<span class="arv-more">+' + extra + '<small>autres</small></span>' : '') + '</div>';
+    box.querySelectorAll('[data-arv]').forEach(b => { b.onclick = () => openSingleInspector(shown[Number(b.dataset.arv)]); });
+    box.querySelector('[data-arv-stow]').onclick = () => {
+      try { localStorage.setItem('panel_arrivals_seen', latest); } catch (e) {}
+      box.classList.add('is-stowing');
+      setTimeout(() => { box.classList.remove('is-stowing'); renderArrivalsShelf(); }, 380);
+      showToast('Rangé ! L’étagère reviendra au prochain arrivage.');
+    };
+  };
+
   // RENDU DE LA COLLECTION PHYSIQUE DE SINGLES AVEC FILTRAGE, RÉPARTITION & TRI
   // Boîtes de comics : façade carton, étiquette manuscrite, tranches des numéros qui dépassent, jauge de remplissage
   const CBOX_PUB_COLORS = { 'Marvel': '#e23636', 'DC Comics': '#0476f2', 'DC': '#0476f2', 'Image Comics': '#f2a900', 'Image': '#f2a900', 'Dark Horse': '#4b4b4b', 'IDW Publishing': '#2e7d6b', 'BOOM! Studios': '#d6336c', 'Urban Comics': '#1f1f1f', 'Panini Comics': '#c8102e' };
@@ -20231,6 +20444,7 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
 
     // D-78 : la grille n'est reconstruite que lorsqu'elle est visible ; showSinglesView('collection') la reconstruit au retour
     if (activeSinglesView !== 'collection') return;
+    renderArrivalsShelf();
     const grid = $('singlesGrid');
     grid.innerHTML = '';
     grid.className = singlesViewMode === 'list' ? 'singles-list' : 'comics-grid';
@@ -26050,33 +26264,99 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
   // D-145 : « Ma planche » — les lectures des 7 derniers jours mises en page comme une planche de BD
   // (cases de tailles variées, récitatifs, bulles tirées des avis, étoiles en onomatopée). Rien n'est envoyé.
   const PLANCHE_ONO = ['CHEF-D’ŒUVRE !', 'WOW !', 'BIEN !', 'MOUAIS…', 'BOF', 'AÏE'];
+  // D-148 : semaine ou mois, trois mises en page (planche, strip, « la Une »), image à enregistrer, dessinée sur l'appareil
+  let plcPeriod = 'week', plcLayout = 'planche';
+  const PLC_LAYOUTS = [['planche', 'Planche'], ['strip', 'Strip'], ['une', 'La Une']];
   const openPlanche = () => {
-    const d = storyLoad(), since = Date.now() - 7 * 86400000;
-    const list = d.stories.filter(x => new Date(x.readAt || x.createdAt).getTime() >= since - 86400000).sort((a, b) => String(a.readAt).localeCompare(String(b.readAt)) || String(a.createdAt).localeCompare(String(b.createdAt))).slice(-7);
-    if (!list.length) { showToast('Aucune lecture notée ces 7 derniers jours : ajoutez une story pour remplir votre planche.'); return; }
-    const day = x => { try { return new Date((x.readAt || '') + 'T12:00:00').toLocaleDateString(uiLocale(), { weekday: 'long' }); } catch (_) { return ''; } };
+    const days = plcPeriod === 'month' ? 30 : 7, max = plcPeriod === 'month' ? 12 : 7, d = storyLoad(), since = Date.now() - days * 86400000;
+    const list = d.stories.filter(x => new Date(x.readAt || x.createdAt).getTime() >= since - 86400000).sort((a, b) => String(a.readAt).localeCompare(String(b.readAt)) || String(a.createdAt).localeCompare(String(b.createdAt))).slice(-max);
+    if (!list.length && plcPeriod === 'week') { const m = d.stories.some(x => new Date(x.readAt || x.createdAt).getTime() >= Date.now() - 31 * 86400000); if (m) { plcPeriod = 'month'; return openPlanche(); } }
+    if (!list.length) { showToast('Aucune lecture notée ces ' + days + ' derniers jours : ajoutez une story pour remplir votre planche.'); return; }
+    const day = x => { try { return new Date((x.readAt || '') + 'T12:00:00').toLocaleDateString(uiLocale(), plcPeriod === 'month' ? { day: 'numeric', month: 'short' } : { weekday: 'long' }); } catch (_) { return ''; } };
     const ono = r => r >= 5 ? PLANCHE_ONO[0] : r >= 4 ? PLANCHE_ONO[1] : r >= 3 ? PLANCHE_ONO[2] : r >= 2 ? PLANCHE_ONO[3] : r > 0 ? PLANCHE_ONO[4] : '';
-    const cells = list.map((x, i) => {
+    const order = plcLayout === 'une' ? list.slice().sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0)) : list;
+    const cells = order.map((x, i) => {
       const r = Number(x.rating) || 0, quote = x.review && !x.spoiler ? x.review : '';
-      return '<figure class="plc-case plc-' + (list.length === 1 ? 'solo' : (i % 5)) + '">' +
+      const cls = plcLayout === 'planche' ? (order.length === 1 ? 'solo' : (i % 5)) : plcLayout === 'une' ? (i === 0 ? 'hero' : 'mini') : 'strip';
+      return '<figure class="plc-case plc-' + cls + '">' +
         '<div class="plc-art">' + (x.coverUrl ? coverImgTag(x) : '<span class="sx-face" style="--c:' + cboxHue(x) + '"><b>' + escapeHtml(cboxInitials(x.series || '?')) + '</b></span>') + '</div>' +
         '<figcaption class="plc-recit">' + escapeHtml(day(x)) + ' — ' + escapeHtml(String(x.series || '').slice(0, 40)) + (storyIssue(x) ? ' #' + escapeHtml(storyIssue(x)) : '') + '</figcaption>' +
-        (quote ? '<p class="plc-bulle">' + escapeHtml(quote.slice(0, 90)) + (quote.length > 90 ? '…' : '') + '</p>' : '') +
+        (quote && cls !== 'mini' ? '<p class="plc-bulle">' + escapeHtml(quote.slice(0, 90)) + (quote.length > 90 ? '…' : '') + '</p>' : '') +
         (ono(r) ? '<b class="plc-ono" aria-label="' + r + ' sur 5">' + escapeHtml(ono(r)) + '</b>' : '') +
         '<i class="plc-num" aria-hidden="true">' + (i + 1) + '</i></figure>';
     }).join('');
     let box = document.getElementById('plancheDialog');
-    if (!box) { box = document.createElement('div'); box.id = 'plancheDialog'; box.className = 'plc-wrap'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Ma planche de la semaine'); document.body.appendChild(box); }
-    const total = list.length, avg = list.reduce((n, x) => n + (Number(x.rating) || 0), 0) / total;
-    box.innerHTML = '<div class="plc-sheet"><header class="plc-head"><div><small>Panel · 7 derniers jours</small><h2>Ma planche</h2></div><button type="button" class="plc-x" data-pl-close aria-label="Fermer">' + igIcon('ic-x') + '</button></header>' +
-      '<div class="plc-page">' + cells + '</div>' +
-      '<p class="plc-foot">' + total + ' lecture' + (total > 1 ? 's' : '') + (avg ? ' · moyenne ' + avg.toLocaleString(uiLocale(), { maximumFractionDigits: 1 }) + ' / 5' : '') + ' · tirée de vos stories, visible par vous seul</p></div>';
+    if (!box) { box = document.createElement('div'); box.id = 'plancheDialog'; box.className = 'plc-wrap'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Ma planche'); document.body.appendChild(box); }
+    const total = list.length, rated = list.filter(x => Number(x.rating) > 0), avg = rated.length ? rated.reduce((n, x) => n + Number(x.rating), 0) / rated.length : 0;
+    const now = new Date(), wk = (() => { const t = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())); const dn = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - dn); return Math.ceil(((t - new Date(Date.UTC(t.getUTCFullYear(), 0, 1))) / 864e5 + 1) / 7); })();
+    const mast = plcLayout === 'une' ? '<div class="plc-mast"><b>' + (plcPeriod === 'month' ? 'Mon mois' : 'Ma semaine') + '</b><span>N° ' + (plcPeriod === 'month' ? now.getMonth() + 1 : wk) + ' · ' + now.getFullYear() + '</span><i>' + total + ' lecture' + (total > 1 ? 's' : '') + '</i></div>' : '';
+    box.innerHTML = '<div class="plc-sheet"><header class="plc-head"><div><small>Panel · ' + days + ' derniers jours</small><h2>Ma planche</h2></div><button type="button" class="plc-x" data-pl-close aria-label="Fermer">' + igIcon('ic-x') + '</button></header>' +
+      '<div class="plc-tools"><span class="plc-seg" role="group" aria-label="Période">' + [['week', 'Semaine'], ['month', 'Mois']].map(([k, l]) => '<button type="button" data-plc-period="' + k + '" aria-pressed="' + (plcPeriod === k) + '">' + l + '</button>').join('') + '</span>' +
+      '<span class="plc-seg" role="group" aria-label="Mise en page">' + PLC_LAYOUTS.map(([k, l]) => '<button type="button" data-plc-layout="' + k + '" aria-pressed="' + (plcLayout === k) + '">' + l + '</button>').join('') + '</span></div>' +
+      '<div class="plc-page is-' + plcLayout + '" data-plc-page>' + mast + cells + '</div>' +
+      '<p class="plc-foot">' + total + ' lecture' + (total > 1 ? 's' : '') + (avg ? ' · moyenne ' + avg.toLocaleString(uiLocale(), { maximumFractionDigits: 1 }) + ' / 5' : '') + ' · tirée de vos stories, visible par vous seul</p>' +
+      '<button type="button" class="btn plc-save" data-plc-save>' + igIcon('ic-download') + 'Enregistrer l’image</button></div>';
     const close = () => { box.classList.remove('open'); document.removeEventListener('keydown', key); };
     const key = e => { if (e.key === 'Escape') close(); };
-    box.onclick = e => { if (e.target === box || e.target.closest('[data-pl-close]')) close(); };
-    document.addEventListener('keydown', key);
+    box.onclick = e => {
+      const p = e.target.closest('[data-plc-period]'), l = e.target.closest('[data-plc-layout]');
+      if (p) { plcPeriod = p.dataset.plcPeriod; document.removeEventListener('keydown', key); return openPlanche(); }
+      if (l) { plcLayout = l.dataset.plcLayout; document.removeEventListener('keydown', key); return openPlanche(); }
+      if (e.target.closest('[data-plc-save]')) return plancheSave(box, order, day);
+      if (e.target === box || e.target.closest('[data-pl-close]')) close();
+    };
+    document.removeEventListener('keydown', key); document.addEventListener('keydown', key);
     box.classList.add('open');
     const x = box.querySelector('[data-pl-close]'); if (x) x.focus({ preventScroll: true });
+  };
+  // Image de la planche : redessinée case par case d'après la mise en page affichée. Une couverture que son site
+  // n'autorise pas à recopier est remplacée par le visage de la série (rien n'est envoyé, l'image reste sur l'appareil).
+  const plancheSave = async (box, order, day) => {
+    const page = box.querySelector('[data-plc-page]'); if (!page) return;
+    const btn = box.querySelector('[data-plc-save]'); if (btn) btn.disabled = true;
+    try {
+      const pr = page.getBoundingClientRect(), S = 2, pad = 28, head = 92, foot = 44;
+      const cv = document.createElement('canvas'); cv.width = Math.round((pr.width + pad * 2) * S); cv.height = Math.round((pr.height + pad * 2 + head + foot) * S);
+      const g = cv.getContext('2d'); g.scale(S, S);
+      const acc = getComputedStyle(document.body).getPropertyValue('--acc').trim() || '#ffd400', ink = '#0b0b0c';
+      g.fillStyle = '#f6f4ec'; g.fillRect(0, 0, cv.width, cv.height);
+      g.fillStyle = 'rgba(0,0,0,.07)'; for (let y = 0; y < cv.height / S; y += 8) for (let x2 = 0; x2 < cv.width / S; x2 += 8) { g.beginPath(); g.arc(x2, y, 1, 0, 7); g.fill(); }
+      g.fillStyle = ink; g.font = '800 46px "Barlow Condensed", sans-serif'; g.fillText('MA PLANCHE', pad, pad + 44);
+      g.font = '700 14px system-ui, sans-serif'; g.fillStyle = 'rgba(11,11,12,.65)'; g.fillText((plcPeriod === 'month' ? '30' : '7') + ' derniers jours · ' + new Date().toLocaleDateString(uiLocale()), pad, pad + 68);
+      const load = src => new Promise(res => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; setTimeout(() => res(null), 6000); });
+      const wrap = (txt, w, f) => { g.font = f; const out = []; let cur = ''; String(txt).split(/\s+/).forEach(wd => { const t2 = cur ? cur + ' ' + wd : wd; if (g.measureText(t2).width > w && cur) { out.push(cur); cur = wd; } else cur = t2; }); if (cur) out.push(cur); return out; };
+      const figs = [...page.querySelectorAll('.plc-case')];
+      for (let i = 0; i < figs.length; i++) {
+        const f = figs[i], r = f.getBoundingClientRect(), x = r.left - pr.left + pad, y = r.top - pr.top + pad + head, w = r.width, h = r.height, it = order[i] || {};
+        g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+        const img = f.querySelector('.plc-art img'), im = img && img.currentSrc ? await load(img.currentSrc) : null;
+        let ok = false;
+        if (im) { try { const sc = Math.max(w / im.width, h / im.height); g.drawImage(im, x + (w - im.width * sc) / 2, y + (h - im.height * sc) / 2, im.width * sc, im.height * sc); g.getImageData(x * S, y * S, 1, 1); ok = true; } catch (_) { ok = false; } }
+        if (!ok) { g.fillStyle = cboxHue(it); g.fillRect(x, y, w, h); g.fillStyle = '#fff'; g.font = '800 ' + Math.round(Math.min(w, h) / 3) + 'px "Barlow Condensed", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(cboxInitials(it.series || '?'), x + w / 2, y + h / 2); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; }
+        g.fillStyle = 'rgba(0,0,0,.18)'; for (let yy = y; yy < y + h; yy += 6) for (let xx = x; xx < x + w; xx += 6) { g.beginPath(); g.arc(xx, yy, .9, 0, 7); g.fill(); }
+        const rc = f.querySelector('.plc-recit');
+        if (rc) { const lines = wrap(rc.textContent.toUpperCase(), Math.min(w * .78, 260) - 14, '800 13px "Barlow Condensed", sans-serif').slice(0, 2), rw = Math.min(w * .82, Math.max(...lines.map(l => g.measureText(l).width)) + 16), rh = lines.length * 15 + 8;
+          g.fillStyle = acc; g.fillRect(x, y, rw, rh); g.strokeStyle = ink; g.lineWidth = 2.5; g.strokeRect(x, y, rw, rh); g.fillStyle = ink; lines.forEach((l, k) => g.fillText(l, x + 8, y + 17 + k * 15)); }
+        const bu = f.querySelector('.plc-bulle');
+        if (bu && getComputedStyle(bu).display !== 'none') { const lines = wrap(bu.textContent, w * .62, '500 12.5px system-ui, sans-serif').slice(0, 3), bw = Math.max(...lines.map(l => g.measureText(l).width)) + 20, bh = lines.length * 16 + 12, bx = x + w - bw - 8, by = y + h - bh - 16;
+          g.fillStyle = '#fff'; g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); if (g.roundRect) g.roundRect(bx, by, bw, bh, 14); else g.rect(bx, by, bw, bh); g.fill(); g.stroke();
+          g.beginPath(); g.moveTo(bx + 18, by + bh - 1); g.lineTo(bx + 12, by + bh + 10); g.lineTo(bx + 30, by + bh - 1); g.fill(); g.stroke(); g.fillStyle = ink; lines.forEach((l, k) => g.fillText(l, bx + 10, by + 19 + k * 16)); }
+        const on = f.querySelector('.plc-ono');
+        if (on) { g.save(); g.font = '800 17px "Barlow Condensed", sans-serif'; const t = on.textContent, tw = g.measureText(t).width + 16; g.translate(x + w - tw / 2 - 10, y + 52); g.rotate(.1); g.fillStyle = '#ff5a5f'; g.fillRect(-tw / 2, -13, tw, 24); g.strokeStyle = ink; g.lineWidth = 2; g.strokeRect(-tw / 2, -13, tw, 24); g.fillStyle = '#fff'; g.fillText(t, -tw / 2 + 8, 5); g.restore(); }
+        g.restore(); g.strokeStyle = ink; g.lineWidth = 3; g.strokeRect(x, y, w, h);
+      }
+      const mast = page.querySelector('.plc-mast');
+      if (mast) { const r = mast.getBoundingClientRect(), x = r.left - pr.left + pad, y = r.top - pr.top + pad + head; g.fillStyle = ink; g.fillRect(x, y, r.width, r.height); g.fillStyle = acc; g.font = '800 30px "Barlow Condensed", sans-serif'; g.fillText((mast.querySelector('b') || {}).textContent.toUpperCase(), x + 12, y + r.height - 12); g.fillStyle = '#fff'; g.font = '700 13px system-ui, sans-serif'; const sub = (mast.querySelector('span') || {}).textContent || ''; g.fillText(sub, x + r.width - g.measureText(sub).width - 12, y + r.height - 14); }
+      g.fillStyle = ink; g.font = '800 18px "Barlow Condensed", sans-serif'; g.fillText('PANEL', pad, cv.height / S - 18);
+      g.font = '600 12px system-ui, sans-serif'; g.fillStyle = 'rgba(11,11,12,.6)'; const ft = 'Tirée de mes stories de lecture'; g.fillText(ft, cv.width / S - pad - g.measureText(ft).width, cv.height / S - 19);
+      const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+      if (!blob) throw new Error('canvas');
+      const file = new File([blob], 'ma-planche-panel.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ files: [file], title: 'Ma planche' }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+      const url = URL.createObjectURL(blob), a2 = document.createElement('a'); a2.href = url; a2.download = 'ma-planche-panel.png'; document.body.appendChild(a2); a2.click(); a2.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast('Image de la planche enregistrée sur cet appareil.');
+    } catch (_) { showToast('Image impossible sur cet appareil.'); }
+    finally { if (btn) btn.disabled = false; }
   };
   const wireStoriesBar = host => {
     if (!host) return;
@@ -28627,7 +28907,7 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     const up = await c.storage.from('voice').upload(path, new Blob([att.blob], { type: 'application/octet-stream' }), { contentType: 'application/octet-stream', upsert: false });
     if (up.error) throw new Error(up.error.message || 'unknown');
     dmoUrls.set(path, Promise.resolve(URL.createObjectURL(r.blob)));
-    const content = I.encodeContent({ kind: 'voice', path, ref: att.ref, dur: Math.min(I.MAX_VOICE_SEC, an.dur), mime: r.mime, peaks: an.peaks, tr: r.tr });
+    const content = I.encodeContent({ kind: 'voice', path, ref: att.ref, dur: Math.min(I.MAX_VOICE_SEC, an.dur), mime: r.mime, peaks: an.peaks, tr: r.tr, once: !!r.once, re: r.re || null });
     await (t.kind === 'group' ? dmoSendGroup(t, content) : dmoSendDm(t, content));
   };
   const dmoVoiceUrl = v => {
@@ -28641,9 +28921,9 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
   };
   // Lecteur à onde partagé (messages et pensées) : une seule lecture à la fois
   let dmoAudio = null, dmoAudioBtn = null;
-  const dmoWaveHtml = (key, peaks, dur, tr) => '<div class="dmo-voice" data-voice="' + escapeHtml(key) + '"><button type="button" class="dmo-play" data-voice-play aria-label="Écouter le message vocal">' + igIcon('ic-play') + '</button>' +
+  const dmoWaveHtml = (key, peaks, dur, tr, once) => '<div class="dmo-voice" data-voice="' + escapeHtml(key) + '"' + (once ? ' data-once="1"' : '') + '><button type="button" class="dmo-play" data-voice-play aria-label="Écouter le message vocal">' + igIcon('ic-play') + '</button>' +
     '<span class="dmo-wave" data-voice-wave role="slider" aria-label="Position de lecture" aria-valuemin="0" aria-valuemax="' + Math.round(dur) + '" aria-valuenow="0" tabindex="0">' +
-    (peaks && peaks.length ? peaks : new Array(DMI().BARS).fill(20)).map(p => '<i style="--h:' + Math.max(8, p) + '%;--s:' + (Math.max(8, Math.min(100, p)) / 100).toFixed(2) + '"></i>').join('') + '</span><small data-voice-time>' + DMI().formatDuration(dur) + '</small></div>' +
+    (peaks && peaks.length ? peaks : new Array(DMI().BARS).fill(20)).map(p => '<i style="--h:' + Math.max(8, p) + '%;--s:' + (Math.max(8, Math.min(100, p)) / 100).toFixed(2) + '"></i>').join('') + '</span><small data-voice-time>' + DMI().formatDuration(dur) + '</small><button type="button" class="dmx-speed" data-voice-speed aria-label="Vitesse de lecture">' + dmoSpeedLabel(dmoSpeed()) + '</button></div>' +
     (tr ? '<p class="dmo-trtext"><b>Retranscription</b> ' + escapeHtml(tr) + '</p>' : '');
   const dmoPaintWave = (box, cur, dur) => {
     const bars = box.querySelectorAll('[data-voice-wave] i'), n = DMI().playedBars(cur, dur, bars.length);
@@ -28661,7 +28941,8 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     if (dmoAudioBtn !== btn || !dmoAudio) { dmoAudio = new Audio(url); dmoAudioBtn = btn; }
     const a = dmoAudio;
     a.onplay = () => { btn.innerHTML = igIcon('ic-pause'); btn.setAttribute('aria-label', 'Mettre en pause'); };
-    a.onpause = a.onended = () => { btn.innerHTML = igIcon('ic-play'); btn.setAttribute('aria-label', 'Écouter le message vocal'); if (a.ended) dmoPaintWave(box, 0, dur); };
+    a.onpause = a.onended = () => { btn.innerHTML = igIcon('ic-play'); btn.setAttribute('aria-label', 'Écouter le message vocal'); if (a.ended) { dmoPaintWave(box, 0, dur); if (box.dataset.once === '1') box.dispatchEvent(new CustomEvent('dmx-burn', { bubbles: true })); } };
+    a.playbackRate = dmoSpeed();
     a.ontimeupdate = () => dmoPaintWave(box, a.currentTime, dur);
     if (seekFrac !== undefined) { try { a.currentTime = Math.max(0, Math.min(1, seekFrac)) * (isFinite(a.duration) ? a.duration : dur); } catch (_) { /* pas encore prêt */ } }
     a.play().catch(() => showToast('Lecture impossible sur cet appareil.'));
@@ -28669,6 +28950,13 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
   // Délégation : un clic sur ▶ ou sur l'onde, partout dans l'application
   document.addEventListener('click', e => {
     const box = e.target.closest('.dmo-voice'); if (!box) return;
+    if (e.target.closest('[data-voice-speed]')) {
+      const v = DMO_SPEEDS[(DMO_SPEEDS.indexOf(dmoSpeed()) + 1) % DMO_SPEEDS.length];
+      try { localStorage.setItem(DMO_SPEED_KEY, String(v)); } catch (_) { /* réglage non gardé */ }
+      document.querySelectorAll('[data-voice-speed]').forEach(x => { x.textContent = dmoSpeedLabel(v); });
+      if (dmoAudio) dmoAudio.playbackRate = v;
+      return;
+    }
     const key = box.dataset.voice, src = dmoVoices.get(key);
     if (!src) return;
     const wave = e.target.closest('[data-voice-wave]');
@@ -28720,13 +29008,19 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
   };
   // D-145 : « Vu » (réciproque, désactivable) et messages retirés pour tous, demandés au plus toutes les 10 s par fil
   const dmoStates = new Map();
+  // D-148 : réponse en cours (récitatif), retouche en cours, « griffonne », « Vu par » déplié, vocal à écoute unique
+  let dmoReply = null, dmoEditing = null, dmoTypingAt = 0, dmoSeenOpen = false, dmoVoiceOnce = false;
+  const DMO_SPEED_KEY = 'panel_dm_voice_speed', DMO_SPEEDS = [1, 1.5, 2];
+  const dmoSpeed = () => { try { const v = Number(localStorage.getItem(DMO_SPEED_KEY)); return DMO_SPEEDS.includes(v) ? v : 1; } catch (_) { return 1; } };
+  const dmoSpeedLabel = v => String(v).replace('.', ',') + '×';
+  const dmoBurnt = async tid => new Set(((await kvGet('burnt:' + tid)) || []).map(Number));
   const dmoLoadState = async (t, force) => {
     const old = dmoStates.get(t.id);
-    if (!force && old && Date.now() - old.t < 10000) return false;
+    if (!force && old && Date.now() - old.t < 4000) return false;
     let st; try { st = await dmoRpc('thread_state', { p_thread: t.id }); } catch (_) { return false; }
     const gone = new Set((st.unsent || []).map(Number));
     if (gone.size) { const all = (await kvGet('msgs:' + t.id)) || [], keep = all.filter(m => !gone.has(Number(m.id))); if (keep.length !== all.length) await kvSet('msgs:' + t.id, keep); }
-    const sig = JSON.stringify([st.receipts, st.seen, st.unsent]);
+    const sig = JSON.stringify([st.receipts, st.seen, st.unsent, st.typing || []]);
     dmoStates.set(t.id, { t: Date.now(), st, sig });
     return !old || old.sig !== sig;
   };
@@ -28735,38 +29029,58 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     const last = msgs[msgs.length - 1]; if (!last.me) return '';
     const id = Number(last.id);
     if (t.kind === 'group') {
-      const n = (Array.isArray(st.seen) ? st.seen : []).filter(x => Number(x.upto) >= id).length;
-      return n ? '<li class="dmx-seen is-on">' + igIcon('ic-eye') + 'Vu par ' + n + '</li>' : '<li class="dmx-seen">Envoyé</li>';
+      const who = (Array.isArray(st.seen) ? st.seen : []).filter(x => Number(x.upto) >= id), n = who.length;
+      if (!n) return '<li class="dmx-seen">Envoyé</li>';
+      const names = who.filter(x => x.handle);
+      return '<li class="dmx-seen is-on' + (dmoSeenOpen ? ' is-open' : '') + '"><button type="button" class="dmx-seenby" data-dmo-seenby aria-expanded="' + dmoSeenOpen + '">' + igIcon('ic-eye') + 'Vu par ' + n + '</button>' +
+        (dmoSeenOpen && names.length ? '<span class="dmx-seenlist">' + names.map(x => '<span class="dmx-reader"><i style="--av:' + dmoHue(x.handle) + '">' + escapeHtml(String(x.handle).slice(0, 2).toUpperCase()) + '</i><b>@' + escapeHtml(x.handle) + '</b>' + (x.at ? '<small>' + escapeHtml(dmoTime(x.at)) + '</small>' : '') + '</span>').join('') + '</span>' : '') + '</li>';
     }
     if (st.seen && Number(st.seen.upto) >= id) return '<li class="dmx-seen is-on">' + igIcon('ic-eye') + 'Vu' + (st.seen.at ? ' · ' + escapeHtml(dmoTime(st.seen.at)) : '') + '</li>';
     return '<li class="dmx-seen">' + (st.receipts === false ? 'Envoyé · accusés coupés' : 'Envoyé') + '</li>';
   };
-  // Menu d'un message (appui long, clic droit ou bouton « … ») : copier, retirer pour tous, supprimer pour moi
-  const dmoMenuHtml = (t, m) => {
+  // « … griffonne » : une bulle de pensée dont les trois ronds se remplissent d'encre tour à tour
+  const dmoTypingHtml = t => {
+    const e = dmoStates.get(t.id), who = e && e.st && Array.isArray(e.st.typing) ? e.st.typing : [];
+    if (!who.length) return '';
+    const label = t.kind === 'dm' ? '@' + t.handle : who.slice(0, 2).map(h => '@' + h).join(', ') + (who.length > 2 ? ' et ' + (who.length - 2) + ' autre' + (who.length > 3 ? 's' : '') : '');
+    return '<li class="dmx-typing" aria-live="polite"><span class="dmx-think"><i></i><i></i><i></i></span><span class="dmx-typing-t"><b>' + escapeHtml(label) + '</b> ' + (who.length > 1 && t.kind === 'group' ? 'griffonnent' : 'griffonne') + '…</span><span class="dmx-puffs" aria-hidden="true"><i></i><i></i></span></li>';
+  };
+  // Menu d'un message (appui long, clic droit) : tampons, répondre, retoucher, copier, retirer pour tous, supprimer pour moi
+  const dmoMenuHtml = (t, m, mine) => {
     const c = m.text ? DMI().decodeContent(m.text) : null;
     return '<div class="dmx-menu" role="menu" data-dmx-menu>' +
+      (c ? '<div class="dmx-stamprow" role="group" aria-label="Tamponner ce message">' + DMI().STAMPS.map((o, i) => '<button type="button" role="menuitem" class="dmx-stampbtn s' + i + (mine === o ? ' is-on' : '') + '" data-dmo-stamp="' + escapeHtml(o) + '" data-mid="' + m.id + '" aria-pressed="' + (mine === o) + '">' + escapeHtml(o) + '</button>').join('') + '</div>' : '') +
+      (c ? '<button type="button" role="menuitem" data-dmo-act="reply" data-mid="' + m.id + '">' + igIcon('ic-reply') + 'Répondre</button>' : '') +
+      (DMI().canEdit(m, Date.now()) ? '<button type="button" role="menuitem" data-dmo-act="edit" data-mid="' + m.id + '">' + igIcon('ic-pencil') + 'Retoucher <small>15 min</small></button>' : '') +
       (c && c.kind !== 'voice' ? '<button type="button" role="menuitem" data-dmo-act="copy" data-mid="' + m.id + '">' + igIcon('ic-copy') + 'Copier</button>' : '') +
       (m.me ? '<button type="button" role="menuitem" class="is-danger" data-dmo-act="unsend" data-mid="' + m.id + '">' + igIcon('ic-undo') + 'Retirer pour tous</button>' : '') +
       '<button type="button" role="menuitem" data-dmo-act="hide" data-mid="' + m.id + '">' + igIcon('ic-trash') + 'Supprimer pour moi</button></div>';
   };
-  const dmoMsgHtml = (t, m, pos, av) => {
-    const I = DMI(), c = m.text ? I.decodeContent(m.text) : null, key = t.id + ':' + m.id;
-    let body, emoji = false;
+  const dmoMsgHtml = (t, m, pos, av, F, burnt) => {
+    const I = DMI(), c = m.text ? I.decodeContent(m.text) : null, key = t.id + ':' + m.id, id = Number(m.id);
+    const ed = F && F.edits.get(id), stamps = F && F.stamps.get(id);
+    let body, emoji = false, gone = false;
     if (!c) body = '<p class="dmo-bad">' + igIcon(m.elsewhere ? 'ic-phone' : 'ic-alert') + (m.elsewhere ? 'Envoyé depuis un autre appareil' : 'Message illisible sur cet appareil') + '</p>';
-    else if (c.kind === 'voice') { dmoVoices.set(key, { url: () => dmoVoiceUrl(c), dur: c.dur }); body = dmoWaveHtml(key, c.peaks, c.dur, c.tr); }
-    else { emoji = I.bigEmoji(c.text); body = '<p>' + escapeHtml(c.text).replace(/\n/g, '<br>') + '</p>'; }
+    else if (c.kind === 'voice' && c.once && !m.me && burnt && burnt.has(id)) { gone = true; body = '<p class="dmx-burnt"><b>PFFT !</b> Vocal à écoute unique : écouté, parti en fumée.</p>'; }
+    else if (c.kind === 'voice') { dmoVoices.set(key, { url: () => dmoVoiceUrl(c), dur: c.dur }); body = (c.once ? '<span class="dmx-once">' + igIcon('ic-eye') + 'Écoute unique</span>' : '') + dmoWaveHtml(key, c.peaks, c.dur, c.tr, c.once && !m.me); }
+    else { const tx = ed ? ed.text : c.text; emoji = !c.re && I.bigEmoji(tx); body = '<p>' + escapeHtml(tx).replace(/\n/g, '<br>') + '</p>'; }
+    const re = c && c.re ? '<button type="button" class="dmx-recit" data-dmo-jump="' + c.re.mid + '"><b>' + (c.re.who ? 'En réponse à @' + escapeHtml(c.re.who) : 'En réponse') + '</b><span>' + escapeHtml(c.re.snip || 'Message vocal') + '</span></button>' : '';
+    const st = stamps ? '<span class="dmx-stamps">' + [...stamps.reduce((mp, x) => mp.set(x.ono, (mp.get(x.ono) || []).concat(x)), new Map())].map(([o, l], i) =>
+      '<b class="dmx-stamp s' + I.STAMPS.indexOf(o) + (l.some(x => x.me) ? ' is-mine' : '') + '" style="--r:' + (((id * 7 + i * 11) % 13) - 6) + 'deg" title="' + escapeHtml(l.map(x => x.me ? 'vous' : '@' + x.who).join(', ')) + '">' + escapeHtml(o) + (l.length > 1 ? '<sup>×' + l.length + '</sup>' : '') + '</b>').join('') + '</span>' : '';
     const p = pos || { first: true, last: true };
-    return '<li class="dmo-msg ' + (m.me ? 'is-me' : 'is-them') + (p.first ? ' is-first' : '') + (p.last ? ' is-last' : '') + (emoji ? ' is-emoji' : '') + (c && c.kind === 'voice' ? ' is-voice' : '') + '" data-mid="' + Number(m.id) + '">' +
+    return '<li class="dmo-msg ' + (m.me ? 'is-me' : 'is-them') + (p.first ? ' is-first' : '') + (p.last ? ' is-last' : '') + (emoji ? ' is-emoji' : '') + (c && c.kind === 'voice' && !gone ? ' is-voice' : '') + (c && c.once ? ' is-once' : '') + (re ? ' has-re' : '') + (st ? ' has-stamp' : '') + '" data-mid="' + id + '">' +
       (av && !m.me && p.last ? '<span class="dmx-av" style="--av:' + dmoHue(m.from || t.handle) + '" aria-hidden="true">' + escapeHtml(String(m.from || t.handle || '?').slice(0, 2).toUpperCase()) + '</span>' : '') +
-      (t.kind === 'group' && !m.me && m.from && p.first ? '<small class="dmo-from">@' + escapeHtml(m.from) + '</small>' : '') + body +
-      '<time datetime="' + escapeHtml(m.at || '') + '">' + escapeHtml(dmoTime(m.at)) + (m.expires ? ' · ' + igIcon('ic-hourglass') : '') + '</time></li>';
+      (t.kind === 'group' && !m.me && m.from && p.first ? '<small class="dmo-from">@' + escapeHtml(m.from) + '</small>' : '') + re + body + st +
+      '<time datetime="' + escapeHtml(m.at || '') + '">' + escapeHtml(dmoTime(m.at)) + (ed ? ' · retouché' : '') + (m.expires ? ' · ' + igIcon('ic-hourglass') : '') + '</time></li>';
   };
   const dmoPaintMsgs = async (el, t) => {
     const ol = el.querySelector('[data-dmo-msgs]'); if (!ol) return;
-    const msgs = await dmoMsgs(t.id), near = ol.scrollHeight - ol.scrollTop - ol.clientHeight < 80;
+    const all = await dmoMsgs(t.id), near = ol.scrollHeight - ol.scrollTop - ol.clientHeight < 80;
+    // D-148 : tampons et retouches se replient sur leur bulle ; les vocaux à écoute unique déjà écoutés restent brûlés
+    const F = DMI().fold(all), msgs = F.shown, burnt = await dmoBurnt(t.id);
     // D-135 : bulles regroupées par auteur, cartouches de date façon BD entre les moments de la conversation
     const L = DMI().layout(msgs, Date.now()), av = t.kind === 'group' || t.kind === 'dm';
-    ol.innerHTML = msgs.length ? '<li class="dmo-first">' + igIcon('ic-shield') + 'Chiffré de bout en bout</li>' + L.map(x => x.sep ? '<li class="dmx-sep"><span>' + escapeHtml(x.sep) + '</span></li>' : dmoMsgHtml(t, msgs[x.i], x, av)).join('') + dmoSeenHtml(t, msgs)
+    ol.innerHTML = msgs.length ? '<li class="dmo-first">' + igIcon('ic-shield') + 'Chiffré de bout en bout</li>' + L.map(x => x.sep ? '<li class="dmx-sep"><span>' + escapeHtml(x.sep) + '</span></li>' : dmoMsgHtml(t, msgs[x.i], x, av, F, burnt)).join('') + dmoSeenHtml(t, msgs) + dmoTypingHtml(t)
       : '<li class="dmx-hello">' + dmoAvatar(t) + '<b>' + escapeHtml(t.title) + '</b><span>' + igIcon('ic-shield') + 'Chiffré de bout en bout : seuls les membres de cette conversation lisent ces messages.</span><span class="dmx-hint">Dites bonjour, ou envoyez 💥</span></li>';
     // D-134 : seules les bulles arrivées depuis le dernier affichage surgissent (pas de clignotement à chaque actualisation)
     const bubbles = Array.from(ol.querySelectorAll('.dmo-msg'));
@@ -28814,13 +29128,21 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
       (t.kind === 'group' && t.status === 'active' ? '<button type="button" class="dmo-icon' + (t.muted ? ' is-off' : '') + '" data-dmo-mute aria-pressed="' + t.muted + '" aria-label="' + (t.muted ? 'Réactiver les alertes du groupe' : 'Mettre le groupe en sourdine') + '">' + igIcon('ic-bell') + '</button>' : '') +
       (t.kind === 'group' ? '<button type="button" class="dmo-icon" data-dmo-panel="members" aria-expanded="' + (dmoPanel === 'members') + '" aria-label="Membres et réglages du groupe">' + igIcon('ic-users') + '</button>' : '<button type="button" class="dmo-icon" data-dmo-panel="info" aria-expanded="' + (dmoPanel === 'info') + '" aria-label="Sécurité et messages éphémères">' + igIcon('ic-shield') + '</button>') + '</header>' +
       banner + warn + (panel ? panel.replace(/<\/section>$/, (can ? dmoTrHtml() : '') + '</section>') : '') + '<ol class="dmo-msgs" data-dmo-msgs aria-live="polite"></ol>' +
-      (can ? '<form class="dmo-compose" data-dmo-form="send"><div class="dmx-pill"><button type="button" class="dmo-icon dmx-mic" data-dmo-mic aria-label="Enregistrer un message vocal">' + igIcon('ic-mic') + '</button>' +
+      (can ? '<div class="dmx-ctx" data-dmo-ctx hidden></div><form class="dmo-compose" data-dmo-form="send"><div class="dmx-pill"><button type="button" class="dmo-icon dmx-mic" data-dmo-mic aria-label="Enregistrer un message vocal">' + igIcon('ic-mic') + '</button>' +
         '<textarea name="text" rows="1" maxlength="2000" placeholder="Écrire un message…" aria-label="Votre message" enterkeyhint="send"></textarea>' +
         '<button type="button" class="dmx-boom" data-dmo-quick="💥" aria-label="Envoyer 💥">💥</button></div><button type="submit" class="dmo-icon is-send" aria-label="Envoyer">' + igIcon('ic-send') + '</button></form>' +
-        '<div class="dmo-rec" data-dmo-rec hidden><span class="dmo-dot"></span><b data-dmo-rec-time>0:00</b><span class="dmx-recviz" data-dmo-viz aria-hidden="true"><i class="dmx-recballoon"></i><span class="dmx-recdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><button type="button" class="btn secondary" data-dmo-rec-cancel>Annuler</button><button type="button" class="btn" data-dmo-rec-send>' + igIcon('ic-send') + 'Envoyer</button></div>' : '') + '</div>';
+        '<div class="dmo-rec" data-dmo-rec hidden><span class="dmo-dot"></span><b data-dmo-rec-time>0:00</b><span class="dmx-recviz" data-dmo-viz aria-hidden="true"><i class="dmx-recballoon"></i><span class="dmx-recdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><button type="button" class="dmx-oncebtn" data-dmo-once aria-pressed="false" title="Écoute unique : le vocal part en fumée après la première écoute">1×</button><button type="button" class="btn secondary" data-dmo-rec-cancel>Annuler</button><button type="button" class="btn" data-dmo-rec-send>' + igIcon('ic-send') + 'Envoyer</button></div>' : '') + '</div>';
     if (t.status !== 'invited') await dmoLoadState(t, true);
     await dmoPaintMsgs(el, t);
+    dmoCtxPaint(el);
     if (can) await dmoMarkRead(t);
+  };
+  // Bandeau au-dessus du champ : réponse (récitatif jaune) ou retouche en cours
+  const dmoCtxPaint = el => {
+    const box = el.querySelector('[data-dmo-ctx]'); if (!box) return;
+    const x = dmoEditing || dmoReply;
+    box.hidden = !x;
+    box.innerHTML = !x ? '' : '<span class="dmx-ctx-t"><b>' + (dmoEditing ? 'Retouche' : 'En réponse à ' + (dmoReply.who ? '@' + escapeHtml(dmoReply.who) : 'vous-même')) + '</b><span>' + escapeHtml(x.snip || 'Message vocal') + '</span></span><button type="button" class="dmo-icon" data-dmo-ctxx aria-label="Annuler">' + igIcon('ic-x') + '</button>';
   };
   const dmoRefresh = async (el, quiet) => {
     if (!el || !el.isConnected) return;
@@ -28860,15 +29182,24 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
       else if (kind === 'send' && t) {
         const ta = f.querySelector('textarea'), text = ta.value.trim();
         if (!text) { if (btn) btn.disabled = false; return; }
-        try { await (t.kind === 'group' ? dmoSendGroup(t, text) : dmoSendDm(t, text)); ta.value = ''; ta.style.height = ''; await dmoPaintMsgs(el, t); }
+        const I = DMI(), body = dmoEditing ? I.encodeContent({ kind: 'edit', mid: dmoEditing.mid, text }) : dmoReply ? I.encodeContent({ kind: 'text', text, re: dmoReply }) : text;
+        try { await (t.kind === 'group' ? dmoSendGroup(t, body) : dmoSendDm(t, body)); ta.value = ''; ta.style.height = ''; dmoEditing = null; dmoReply = null; dmoCtxPaint(el); await dmoPaintMsgs(el, t); }
         catch (err) { showToast(/key_changed/.test(String(err && err.message)) ? DMR().TRUST_LABEL.changed : DMI().reason(err)); if (/request_pending|closed|not_found/.test(String(err && err.message))) await dmoRefresh(el, true); }
       }
       if (btn && btn.isConnected) btn.disabled = false;
     });
+    el.addEventListener('dmx-burn', async e => {
+      const t = dmoThread(), li = e.target.closest('.dmo-msg[data-mid]'); if (!t || !li) return;
+      const set = await dmoBurnt(t.id); set.add(Number(li.dataset.mid)); await kvSet('burnt:' + t.id, [...set].slice(-500));
+      li.classList.add('is-burning'); setTimeout(() => dmoPaintMsgs(el, t), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900);
+    });
     el.addEventListener('keydown', e => { const ta = e.target.closest('.dmo-compose textarea'); if (ta && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ta.form.requestSubmit(); } });
     el.addEventListener('input', e => {
       if (e.target.matches('[data-dmo-search]')) { dmoQuery = e.target.value; clearTimeout(el._q); el._q = setTimeout(async () => { await dmoRenderList(el); const q = el.querySelector('[data-dmo-search]'); if (q) { q.focus(); q.selectionStart = q.selectionEnd = q.value.length; } }, 200); }
-      else if (e.target.matches('.dmo-compose textarea')) { e.target.style.height = 'auto'; e.target.style.height = Math.min(160, e.target.scrollHeight) + 'px'; }
+      else if (e.target.matches('.dmo-compose textarea')) {
+        e.target.style.height = 'auto'; e.target.style.height = Math.min(160, e.target.scrollHeight) + 'px';
+        const t = dmoThread(); if (t && e.target.value.trim() && !dmoEditing && Date.now() - dmoTypingAt > 3000) { dmoTypingAt = Date.now(); dmoRpc('typing_ping', { p_thread: t.id }).catch(() => {}); }
+      }
     });
     el.addEventListener('change', async e => {
       const t = dmoThread(), x = e.target;
@@ -28888,10 +29219,27 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
       else if (ds.dmoTakeover !== undefined) await dmoAct(el, () => dmoEnsureKeys(true), 'Vos nouveaux messages arriveront sur cet appareil.');
       else if (ds.dmoQuick && t) { b.disabled = true; try { await (t.kind === 'group' ? dmoSendGroup(t, ds.dmoQuick) : dmoSendDm(t, ds.dmoQuick)); await dmoPaintMsgs(el, t); } catch (err) { showToast(DMI().reason(err)); } b.disabled = false; }
       else if (!t) return;
+      else if (ds.dmoStamp !== undefined) {
+        const mid = Number(ds.mid), on = b.getAttribute('aria-pressed') === 'true'; dmoMenuClose(el);
+        const li = el.querySelector('.dmo-msg[data-mid="' + mid + '"]'); if (li && !on) { li.classList.remove('is-stamped'); void li.offsetWidth; li.classList.add('is-stamped'); }
+        try { const body = DMI().encodeContent({ kind: 'react', mid, ono: on ? '' : ds.dmoStamp }); await (t.kind === 'group' ? dmoSendGroup(t, body) : dmoSendDm(t, body)); await dmoPaintMsgs(el, t); }
+        catch (err) { showToast(DMI().reason(err)); }
+      }
+      else if (ds.dmoJump) { const li = el.querySelector('.dmo-msg[data-mid="' + Number(ds.dmoJump) + '"]'); if (li) { li.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); li.classList.remove('is-flash'); void li.offsetWidth; li.classList.add('is-flash'); } else showToast('Message d’origine plus disponible sur cet appareil.'); }
+      else if (ds.dmoSeenby !== undefined) { dmoSeenOpen = !dmoSeenOpen; await dmoPaintMsgs(el, t); }
+      else if (ds.dmoCtxx !== undefined) { const ta = el.querySelector('.dmo-compose textarea'); if (dmoEditing && ta) ta.value = ''; dmoEditing = null; dmoReply = null; dmoCtxPaint(el); }
+      else if (ds.dmoOnce !== undefined) { dmoVoiceOnce = !dmoVoiceOnce; b.setAttribute('aria-pressed', String(dmoVoiceOnce)); b.classList.toggle('is-on', dmoVoiceOnce); }
       else if (ds.dmoAct) {
         const mid = Number(ds.mid), list = await dmoMsgs(t.id), m = list.find(x => Number(x.id) === mid); dmoMenuClose(el);
         if (!m) return;
-        if (ds.dmoAct === 'copy') { const c = m.text ? DMI().decodeContent(m.text) : null; try { await navigator.clipboard.writeText(c && c.text || ''); showToast('Message copié.'); } catch (_) { showToast('Copie impossible sur cet appareil.'); } }
+        if (ds.dmoAct === 'reply' || ds.dmoAct === 'edit') {
+          const c = m.text ? DMI().decodeContent(m.text) : null, F = DMI().fold(list), ed = F.edits.get(mid), tx = c && c.kind === 'text' ? (ed ? ed.text : c.text) : '';
+          const snip = tx ? tx.replace(/\s+/g, ' ').slice(0, 90) : 'Message vocal', ta = el.querySelector('.dmo-compose textarea');
+          if (ds.dmoAct === 'edit') { dmoReply = null; dmoEditing = { mid, snip }; if (ta) ta.value = tx; }
+          else { dmoEditing = null; dmoReply = { mid, who: m.me ? (dmoMe && dmoMe.handle) || '' : (m.from || t.handle || ''), snip }; }
+          dmoCtxPaint(el); if (ta) { ta.focus(); ta.dispatchEvent(new Event('input', { bubbles: true })); }
+        }
+        else if (ds.dmoAct === 'copy') { const c = m.text ? DMI().decodeContent(m.text) : null; try { await navigator.clipboard.writeText(c && c.text || ''); showToast('Message copié.'); } catch (_) { showToast('Copie impossible sur cet appareil.'); } }
         else if (ds.dmoAct === 'hide') { await kvSet('msgs:' + t.id, list.filter(x => Number(x.id) !== mid)); await dmoPaintMsgs(el, t); showToast('Supprimé de cet appareil.'); }
         else if (ds.dmoAct === 'unsend' && m.me && confirm('Retirer ce message pour tout le monde ? Il disparaît aussi chez ' + (t.kind === 'group' ? 'les membres du groupe' : '@' + t.handle) + '.')) {
           try { await dmoRpc('msg_unsend', { p_thread: t.id, p_message: mid }); await kvSet('msgs:' + t.id, list.filter(x => Number(x.id) !== mid)); await dmoLoadState(t, true); await dmoPaintMsgs(el, t); showToast('Message retiré pour tous.'); }
@@ -28907,7 +29255,8 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
       else if (ds.dmoLeave !== undefined) { if (confirm('Quitter « ' + t.title + ' » ? Vous ne lirez plus ses messages.')) { await dmoAct(el, () => dmoRpc('group_leave', { p_group: t.id }), 'Vous avez quitté le groupe.'); dmoOpen = ''; dmoPanel = ''; await dmoRefresh(el, true); } }
       else if (ds.dmoMic !== undefined) {
         const bar = el.querySelector('[data-dmo-rec]'), form = el.querySelector('.dmo-compose'), tm = el.querySelector('[data-dmo-rec-time]');
-        try { const st = await dmoRecStart(s => { if (tm) tm.textContent = DMI().formatDuration(s); }); st.done = r => { if (r) dmoAct(el, () => dmoSendVoice(t, r), 'Vocal envoyé (2 min 59 au plus).'); };
+        dmoVoiceOnce = false; { const ob = el.querySelector('[data-dmo-once]'); if (ob) { ob.setAttribute('aria-pressed', 'false'); ob.classList.remove('is-on'); } }
+        try { const st = await dmoRecStart(s => { if (tm) tm.textContent = DMI().formatDuration(s); }); st.done = r => { if (r) { r.once = dmoVoiceOnce; r.re = dmoReply; dmoReply = null; dmoCtxPaint(el); dmoAct(el, () => dmoSendVoice(t, r), 'Vocal envoyé (2 min 59 au plus).'); } };
           bar.hidden = false; form.hidden = true; dmoRecViz(bar, st); }
         catch (err) { showToast(DMI().reason(err)); }
       } else if (ds.dmoRecCancel !== undefined || ds.dmoRecSend !== undefined) {
@@ -28915,7 +29264,7 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
         b.disabled = true;
         const r = await dmoRecStop(send);
         if (bar) bar.hidden = true; if (form) form.hidden = false;
-        if (r) { try { await dmoSendVoice(t, r); await dmoPaintMsgs(el, t); } catch (err) { showToast(DMI().reason(err)); } }
+        if (r) { r.once = dmoVoiceOnce; r.re = dmoReply; try { await dmoSendVoice(t, r); dmoReply = null; dmoCtxPaint(el); await dmoPaintMsgs(el, t); } catch (err) { showToast(DMI().reason(err)); } }
       }
     });
   };
@@ -28923,7 +29272,9 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
   const dmoMenuOpen = async (el, li) => {
     const t = dmoThread(); if (!t || !li) return;
     const m = (await dmoMsgs(t.id)).find(x => Number(x.id) === Number(li.dataset.mid)); if (!m) return;
-    dmoMenuClose(el); li.classList.add('is-menu'); li.insertAdjacentHTML('beforeend', dmoMenuHtml(t, m));
+    if (li.querySelector('.dmx-burnt')) return;
+    const all = await dmoMsgs(t.id), mine = ((DMI().fold(all).stamps.get(Number(m.id)) || []).find(x => x.me) || {}).ono || '';
+    dmoMenuClose(el); li.classList.add('is-menu'); li.insertAdjacentHTML('beforeend', dmoMenuHtml(t, m, mine));
     const f = li.querySelector('[data-dmx-menu] button'); if (f) f.focus({ preventScroll: true });
     if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) { /* sans vibreur */ }
   };
@@ -30736,12 +31087,22 @@ const histMeta = s => { const m = coverMetaOf(s); return m ? Object.assign({}, m
       msg = `<b>${c.withCover} / ${c.total} couvertures</b>${document.documentElement.classList.contains('is-dev') ? ` · ${c.src_fandom || 0} Fandom · ${c.src_comicvine || 0} Comic Vine` : ''} · ${c.src_manual || 0} manuelle(s)${c.approx ? ` · ${c.approx} approchée(s)` : ''} · ${c.notfound} introuvable(s)${c.skipped ? ` · ${c.skipped} recueil(s) ignoré(s)` : ''}${c.regular ? ` · ${c.regular} variante(s) avec la couverture standard (variante introuvable : photographiez votre exemplaire dans la fiche)` : ''}.`;
       actions = (c.notfound ? '<button class="btn secondary" data-cover="retry">Réessayer les introuvables</button>' : '') + (lastCoverBatch() ? '<button class="btn secondary" data-cover="undo">Annuler le dernier lot</button>' : '');
     }
-    bar.innerHTML = `<div class="cover-job-text"><svg class=ic aria-hidden=true><use href=#ic-image /></svg> ${msg}</div><div class="cover-job-actions">${actions}</div>` +
-      `<div class="progress-track" style="grid-column:1/-1;margin:2px 0 0"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+    let folded = false;
+    try { folded = localStorage.getItem('panel_cover_bar_folded') === '1'; } catch (e) {}
+    bar.classList.toggle('is-folded', folded);
+    bar.classList.toggle('is-running', !!coverJob.running);
+    if (folded) {
+      bar.innerHTML = `<button type="button" class="cjb-pill" data-cover="unfold" aria-label="Couvertures : ${c.withCover} sur ${c.total}. Déplier le détail"><span class="cjb-ring" style="--p:${pct}"><svg class=ic aria-hidden=true><use href=#ic-image /></svg></span>` +
+        `<span class="cjb-num"><b>${c.withCover}</b>/${c.total}</span><span class="cjb-lbl">${coverJob.running ? 'à l’encrage…' : coverJob.phase === 'quota' ? 'en pause' : c.pending ? c.pending + ' à trouver' : 'couvertures'}</span></button>`;
+    } else {
+      bar.innerHTML = `<div class="cover-job-text"><svg class=ic aria-hidden=true><use href=#ic-image /></svg> ${msg}</div><div class="cover-job-actions">${actions}<button type="button" class="btn secondary cjb-fold" data-cover="fold" title="Replier en pastille" aria-label="Replier la barre des couvertures en pastille">Replier</button></div>` +
+        `<div class="progress-track" style="grid-column:1/-1;margin:2px 0 0"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+    }
     bar.querySelectorAll('[data-cover]').forEach(el => {
       const act = el.dataset.cover;
       if (act === 'variants') el.onchange = () => { coverJobOptions.variants = el.checked; saveJson('panel_cover_job', coverJobOptions); };
       else el.onclick = () => {
+        if (act === 'fold' || act === 'unfold') { try { localStorage.setItem('panel_cover_bar_folded', act === 'fold' ? '1' : '0'); } catch (e) {} renderCoverJobBar(); return; }
         if (act === 'start') runCoverJob();
         if (act === 'pause') pauseCoverJob();
         if (act === 'retry') { const n = retryNotFoundCovers(); showToast(n + ' couverture(s) remise(s) en file.'); runCoverJob(); }
@@ -31871,16 +32232,53 @@ const histMeta = s => { const m = coverMetaOf(s); return m ? Object.assign({}, m
     };
 
     // Sélecteur de thème (D-145 : seules les classes de thème changent ; le choix courant est marqué)
+    // D-148 : teinte libre. L'encre de Panel reste noire : si la teinte est trop sombre, elle est éclaircie
+    // jusqu'à un contraste d'au moins 6:1 avec le noir (lisible comme une case imprimée).
+    function panelAccentSafe(hex) {
+      const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+      if (!m) return null;
+      const rgb = [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16));
+      const lum = c => { const v = c.map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+      const ratio = c => (lum(c) + 0.05) / (0.0037 + 0.05);
+      let c = rgb.slice(), steps = 0;
+      while (ratio(c) < 6 && steps < 40) { c = c.map(x => Math.round(x + (255 - x) * 0.06)); steps++; }
+      const out = '#' + c.map(x => x.toString(16).padStart(2, '0')).join('');
+      return { hex: out, adjusted: steps > 0, chosen: '#' + m[1].toLowerCase() };
+    }
     function panelApplyTheme(th) {
-      const ok = ['lime', 'cyan', 'gold', 'red', 'purple', 'green', 'orange'].includes(th) ? th : 'lime';
+      const ok = ['lime', 'cyan', 'gold', 'red', 'purple', 'green', 'orange', 'custom'].includes(th) ? th : 'lime';
       Array.from(document.body.classList).filter(c => /^theme-/.test(c)).forEach(c => document.body.classList.remove(c));
-      if (ok !== 'lime') document.body.classList.add('theme-' + ok);
-      document.querySelectorAll('#themePickerRow [data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === ok)));
+      const note = $('accCustomNote'), sw = $('accCustomSwatch');
+      const custom = ok === 'custom' ? panelAccentSafe(localStorage.getItem('panel_accent_custom')) : null;
+      if (custom) {
+        document.body.style.setProperty('--acc', custom.hex);
+        if (sw) sw.style.background = custom.hex;
+        if (note) { note.hidden = false; note.textContent = custom.adjusted ? 'Encre ajustée : ta teinte ' + custom.chosen.toUpperCase() + ' a été éclaircie en ' + custom.hex.toUpperCase() + ' pour que le noir reste lisible dessus.' : 'Ta teinte ' + custom.hex.toUpperCase() + ' garde l’encre noire bien lisible.'; }
+      } else {
+        document.body.style.removeProperty('--acc');
+        if (note) note.hidden = true;
+      }
+      if (ok !== 'lime' && ok !== 'custom') document.body.classList.add('theme-' + ok);
+      const cur = (ok === 'custom' && !custom) ? 'lime' : ok;
+      document.querySelectorAll('#themePickerRow [data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === cur)));
+    }
+    if ($('accCustomInput')) {
+      const inp = $('accCustomInput');
+      const saved = panelAccentSafe(localStorage.getItem('panel_accent_custom'));
+      if (saved) { inp.value = saved.chosen; if ($('accCustomSwatch')) $('accCustomSwatch').style.background = saved.hex; }
+      inp.addEventListener('input', () => { try { localStorage.setItem('panel_accent_custom', inp.value); } catch (e) {} panelApplyTheme('custom'); });
+      inp.addEventListener('change', () => {
+        try { localStorage.setItem('panel_accent_custom', inp.value); localStorage.setItem('panel_theme', 'custom'); } catch (e) {}
+        panelApplyTheme('custom');
+        const r = panelAccentSafe(inp.value);
+        showToast(r && r.adjusted ? 'Ta couleur, encre ajustée pour rester lisible !' : 'Ta couleur est appliquée !');
+      });
     }
     $('themePickerRow').onclick = e => {
       const btn = e.target.closest('button[data-theme]');
       if (!btn) return;
       const th = btn.dataset.theme;
+      if (th === 'custom') { const inp = $('accCustomInput'); if (inp) { if (typeof inp.showPicker === 'function') { try { inp.showPicker(); return; } catch (err) {} } inp.click(); } return; }
       panelApplyTheme(th);
       localStorage.setItem('panel_theme', th);
       showToast('Thème ' + btn.textContent.trim() + ' activé !');

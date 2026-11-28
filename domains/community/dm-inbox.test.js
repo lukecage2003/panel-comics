@@ -138,3 +138,38 @@ test('fil façon messagerie (D-135) : jours, heure relative, emojis en grand, bu
   // Sans date lisible : pas d'intertitre, chaque bulle reste seule
   assert.deepEqual(I.layout([{ me: true }, { me: true }], now).map(x => x.first + '/' + x.last), ['true/true', 'true/true']);
 });
+
+test('D-148 : tampons, réponses, retouches et vocal à écoute unique', () => {
+  const at = m => new Date(Date.UTC(2026, 10, 28, 10, m)).toISOString();
+  const react = I.encodeContent({ kind: 'react', mid: 1, ono: 'POW !' });
+  assert.deepEqual(I.decodeContent(react), { kind: 'react', mid: 1, ono: 'POW !' });
+  assert.equal(I.preview(react), 'Tampon « POW ! »');
+  assert.throws(() => I.encodeContent({ kind: 'react', mid: 1, ono: '<script>' }), /invalid_content/);
+  assert.equal(I.decodeContent(I.PREFIX + '{"kind":"react","mid":1,"ono":"<b>"}').kind, 'text', 'onomatopée inconnue : jamais interprétée');
+  const reply = I.encodeContent({ kind: 'text', text: 'Oui !', re: { mid: 1, who: 'bob<x>', snip: 'x'.repeat(200) } });
+  const rb = I.decodeContent(reply);
+  assert.deepEqual([rb.text, rb.re.mid, rb.re.who, rb.re.snip.length], ['Oui !', 1, 'bobx', 90]);
+  assert.equal(I.encodeContent({ kind: 'text', text: 'Sans réponse' }), 'Sans réponse', 'texte simple : inchangé (compatible)');
+  const msgs = [
+    { id: 1, me: false, from: 'bob', at: at(0), text: 'Salut' },
+    { id: 2, me: true, at: at(1), text: 'Hello' },
+    { id: 3, me: true, at: at(2), text: react },
+    { id: 4, me: false, from: 'bob', at: at(3), text: I.encodeContent({ kind: 'react', mid: 1, ono: 'WOW !' }) },
+    { id: 5, me: true, at: at(4), text: I.encodeContent({ kind: 'react', mid: 1, ono: 'HA HA !' }) },
+    { id: 6, me: true, at: at(5), text: I.encodeContent({ kind: 'edit', mid: 2, text: 'Hello !' }) },
+    { id: 7, me: false, from: 'bob', at: at(6), text: I.encodeContent({ kind: 'edit', mid: 2, text: 'piraté' }) },
+    { id: 8, me: true, at: at(30), text: I.encodeContent({ kind: 'edit', mid: 2, text: 'trop tard' }) },
+    { id: 9, me: false, from: 'bob', at: at(7), text: I.encodeContent({ kind: 'react', mid: 404, ono: 'POW !' }) }
+  ];
+  const f = I.fold(msgs);
+  assert.deepEqual(f.shown.map(m => m.id), [1, 2], 'tampons et retouches ne font pas de bulle');
+  assert.deepEqual(f.stamps.get(1).map(x => x.ono).sort(), ['HA HA !', 'WOW !'], 'le dernier tampon de chacun compte');
+  assert.equal(f.edits.get(2).text, 'Hello !', 'seul l\'auteur retouche, et dans les 15 min');
+  assert.equal(I.canEdit(msgs[1], Date.parse(at(10))), true);
+  assert.equal(I.canEdit(msgs[1], Date.parse(at(20))), false);
+  assert.equal(I.canEdit(msgs[0], Date.parse(at(1))), false);
+  const v = { kind: 'voice', path: I.voicePath(U1, U2, 'cd'.repeat(16)), ref: { key: 'a2V5', iv: 'aXY=', digest: 'e'.repeat(64), size: 99 }, dur: 3, mime: 'audio/mp4', peaks: [1], once: true, re: { mid: 2, who: 'moi', snip: 'Hello' } };
+  const vb = I.decodeContent(I.encodeContent(v));
+  assert.deepEqual([vb.once, vb.re.mid], [true, 2]);
+  assert.equal(I.preview(I.encodeContent(v)), 'Vocal à écoute unique · 0:03');
+});

@@ -47,7 +47,7 @@ const publicView = (input, prefs) => {
   const p = sanitize(prefs), i = input || {}, pr = i.profile || null;
   const copies = Array.isArray(i.copies) ? i.copies : [];
   const out = { version: VERSION, prefs: p, never: NEVER.slice() };
-  out.profile = pr ? { handle: str(pr.handle, 24), displayName: str(pr.displayName, 40), bio: str(pr.bio, 160), favorite: str(pr.favorite, 60), color: /^#[0-9a-f]{6}$/i.test(pr.color || '') ? pr.color : '#7C5CFF' } : null;
+  out.profile = pr ? { handle: str(pr.handle, 24), displayName: str(pr.displayName, 40), bio: str(pr.bio, 160), favorite: str(pr.favorite, 60), color: /^#[0-9a-f]{6}$/i.test(pr.color || '') ? pr.color : '#FFD400' } : null;
   if (p.tops && pr) { out.topCharacters = (pr.topCharacters || []).filter(Boolean).slice(0, 3).map(x => str(x, 60)); out.topRuns = (pr.topRuns || []).filter(Boolean).slice(0, 3).map(x => str(x, 60)); }
   if (p.counts) out.counts = { copies: copies.length, series: new Set(copies.map(c => normKey(c && c.series)).filter(Boolean)).size };
   if (p.reading) out.read = Math.max(0, Number(i.readCount) || 0);
