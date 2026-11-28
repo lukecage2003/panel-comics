@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <!-- CSP:début (générée par scripts/csp.js, ne pas modifier à la main) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9tTIFFB33SSDd+p2dgxEwAw2T4qnzr60ek72C5NkAxk=' 'sha256-R9eS9VbLmFEpkAzBteb6rs4rNtbYHNv+mm1XaEuhANI=' 'sha256-3SfVJ6DkHN/VhivGmNoOxtB95HdUyqxdLBz4VLMp7DI=' 'sha256-027kiohWwpqEJ809TfgJK6NUjQwPTsBFbxP1BXAye/w=' https://comicvine.gamespot.com/api/ 'wasm-unsafe-eval'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https://www.openstreetmap.org; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9tTIFFB33SSDd+p2dgxEwAw2T4qnzr60ek72C5NkAxk=' 'sha256-R9eS9VbLmFEpkAzBteb6rs4rNtbYHNv+mm1XaEuhANI=' 'sha256-3SfVJ6DkHN/VhivGmNoOxtB95HdUyqxdLBz4VLMp7DI=' 'sha256-Ghy4QCHBJ4gWOF7Fy2nRcAf3h5iSSNn6h1bEGNR4Rm4=' https://comicvine.gamespot.com/api/ 'wasm-unsafe-eval'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https://www.openstreetmap.org; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <!-- CSP:fin -->
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
@@ -5478,7 +5478,53 @@
     html[data-mode="light"] .stx-kpi:not(.is-y) { background: #fbfaf6; color: #0b0b0c; } html[data-mode="light"] .stx-kpi:not(.is-y) b { color: #0b0b0c; }
 
     /* D-148 : les remplissages d'accent suivent la teinte choisie (thèmes et teinte libre) : redéclarés sur body, où --acc change */
-    body { --cyan-fill: var(--acc); --yellow-fill: var(--acc); --cyan-line: color-mix(in srgb, var(--acc) 85%, #000); --yellow-line: color-mix(in srgb, var(--acc) 85%, #000); --lime-glow: color-mix(in srgb, var(--acc) 35%, transparent); }
+    body { --cyan-fill: var(--acc); --yellow-fill: var(--acc); --cyan-line: color-mix(in srgb, var(--acc) 85%, #000); --yellow-line: color-mix(in srgb, var(--acc) 85%, #000); --lime-glow: color-mix(in srgb, var(--acc) 35%, transparent);
+      /* D-149 : l'ancienne seconde teinte violette suit l'accent (une nuance plus chaude) */
+      --vibranium: color-mix(in srgb, var(--acc) 62%, #ff6a1f); --vibranium-soft: color-mix(in srgb, var(--acc) 14%, transparent); --vibranium-glow: color-mix(in srgb, var(--acc) 28%, transparent); }
+
+    /* D-149 : fiche d'un numéro, séries, calendrier, Pull list et Wishlist à la manière de Panel */
+    .ins-fin { background: var(--bg-card) !important; background-image: radial-gradient(circle, color-mix(in srgb, var(--acc) 16%, transparent) 1px, transparent 1.4px) !important; background-size: 8px 8px !important; border: 2px solid #0b0b0c !important; box-shadow: 4px 4px 0 #0b0b0c !important; }
+    .ins-fin > div:first-child > div:last-child { background: var(--acc) !important; color: #0b0b0c !important; border: 2px solid #0b0b0c !important; box-shadow: 3px 3px 0 #0b0b0c; transform: rotate(-.6deg); }
+    .ins-fin > div:first-child > div:last-child > span, .ins-fin #inspectEstValue { color: #0b0b0c !important; }
+    .read-dot.read, .read-dot.unread { background: none !important; background-image: none !important; text-shadow: none !important; border: 2px solid currentColor !important; border-radius: 99px !important; padding: 2px 9px !important; color: var(--ink) !important; font: 800 12px/1.3 'Barlow Condensed', var(--font-title) !important; letter-spacing: .04em; text-transform: uppercase; }
+    .read-dot.read { background: var(--acc) !important; color: #0b0b0c !important; border-color: #0b0b0c !important; box-shadow: 2px 2px 0 #0b0b0c; }
+    .read-dot.unread { opacity: .7; }
+    .ins-del { color: var(--ink) !important; border-style: dashed !important; }
+    .series-track-card { border: 2px solid #0b0b0c !important; border-radius: 14px !important; box-shadow: 3px 3px 0 #0b0b0c !important; }
+    .series-track-card > img { border: 2px solid #0b0b0c; border-radius: 3px !important; box-shadow: 2px 2px 0 #0b0b0c !important; }
+    .series-track-card h3 { font: 800 17px/1.1 'Barlow Condensed', var(--font-title) !important; text-transform: uppercase; letter-spacing: .01em; }
+    .series-track-card .progress-track { height: 8px !important; border: 1.5px solid #0b0b0c; border-radius: 99px; background: color-mix(in srgb, var(--ink) 10%, transparent) !important; }
+    .progress-fill, .progress-line-fill, .hbar > div { --bar2: var(--bar, var(--acc)); }
+    .st-wish { color: var(--acc); font-weight: 700; }
+    .pull-star.on { color: var(--acc) !important; text-shadow: 1px 1px 0 #0b0b0c; }
+    .missing-line.complete { color: var(--acc) !important; font-weight: 800; }
+    .rel-upw { border: 2px solid #0b0b0c !important; box-shadow: 3px 3px 0 #0b0b0c; }
+    .rel-upw b { font-family: 'Barlow Condensed', var(--font-title); font-weight: 800; }
+    .rel-upw.is-cur { background: var(--acc) !important; color: #0b0b0c !important; box-shadow: 3px 3px 0 #0b0b0c !important; }
+    .rel-upw.is-cur small, .rel-upw.is-cur span, .rel-upw.is-cur b { color: #0b0b0c !important; }
+    .rel-upw.is-empty:not(.is-cur) { background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1.4px); background-size: 7px 7px; }
+    .rel-week { border: 2px solid #0b0b0c !important; box-shadow: 3px 3px 0 #0b0b0c; }
+    .rel-day.is-ncbd:not(.is-sel) { background: color-mix(in srgb, var(--acc) 14%, transparent) !important; background-image: none !important; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--acc) 55%, transparent) !important; }
+    .rel-day.is-today b { color: var(--acc) !important; }
+    .rel-day.is-sel { background: var(--acc) !important; background-image: none !important; color: #0b0b0c !important; box-shadow: 2px 2px 0 #0b0b0c !important; outline: 2px solid #0b0b0c; outline-offset: -2px; }
+    .rel-day.is-ncbd:not(.is-sel)::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--acc); }
+    .rel-fr, .rel-filters { border: 2px solid #0b0b0c !important; border-radius: 12px !important; box-shadow: 2px 2px 0 #0b0b0c; }
+    .rel-fr > summary { font-family: 'Barlow Condensed', var(--font-title); font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+    input.ink-check { accent-color: var(--acc); }
+    .wnt-poster { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; margin: 4px 0 16px; padding: 14px 16px; border: 2px solid #0b0b0c; border-radius: 4px; background: #f2e6c9; color: #1d1810; box-shadow: 5px 5px 0 #0b0b0c; transform: rotate(-.4deg); background-image: radial-gradient(circle at 12% 20%, rgba(120,80,20,.12), transparent 40%), radial-gradient(circle at 90% 85%, rgba(120,80,20,.14), transparent 45%); }
+    .wnt-poster::before, .wnt-poster::after { content: ""; position: absolute; top: -6px; width: 14px; height: 14px; border-radius: 50%; background: #0b0b0c; box-shadow: inset -3px -3px 0 rgba(255,255,255,.25); }
+    .wnt-poster::before { left: 14px; } .wnt-poster::after { right: 14px; }
+    .wnt-kicker { display: inline-block; padding: 2px 8px 1px; border: 2px solid #1d1810; font: 800 12px/1.2 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .22em; }
+    .wnt-poster .wnt-head h3 { text-transform: uppercase !important; margin: 6px 0 0; font: 800 30px/1 'Barlow Condensed', var(--font-title); text-transform: uppercase; letter-spacing: .01em; color: #1d1810; }
+    .wnt-head p { margin: 3px 0 0; font-size: 12.5px; font-style: italic; opacity: .75; }
+    .wnt-facts { display: flex; gap: 8px; }
+    .wnt-facts span { display: grid; place-items: center; min-width: 74px; padding: 7px 8px; border: 2px solid #1d1810; border-radius: 3px; font-size: 11px; font-weight: 700; text-align: center; line-height: 1.15; background: rgba(255,255,255,.35); }
+    .wnt-facts span:first-child { background: var(--acc); color: #0b0b0c; }
+    .wnt-facts b { font: 800 24px/1 'Barlow Condensed', var(--font-title); }
+    .wnt-top { grid-column: 1 / -1; margin: 2px 0 0; padding-top: 8px; border-top: 2px dashed rgba(29,24,16,.4); font-size: 12.5px; }
+    @media (max-width: 600px) { .wnt-poster { grid-template-columns: 1fr; } .wnt-facts span { flex: 1; min-width: 0; } .wnt-head h3 { font-size: 26px; } }
+    .rel-day.is-ncbd em { top: -9px !important; right: auto !important; left: 50% !important; transform: translateX(-50%) rotate(-4deg); padding: 2px 6px 1px; border: 1.5px solid #0b0b0c; border-radius: 3px; background: var(--acc); color: #0b0b0c !important; box-shadow: 1.5px 1.5px 0 #0b0b0c; white-space: nowrap; font: 800 10px/1 'Barlow Condensed', var(--font-title) !important; text-transform: uppercase; letter-spacing: .06em !important; z-index: 1; }
+    .rel-week { overflow: visible !important; }
 </style>
 </head>
 <body>
@@ -5738,7 +5784,7 @@
               <option value="value">Valeur</option>
             </select>
             <label class="toolbar-row" style="font-size:12px;color:var(--ink-dim);gap:6px;cursor:pointer">
-              <input type="checkbox" id="seriesTrackIncompleteOnly" style="accent-color:var(--lime)"> Incomplètes seulement
+              <input type="checkbox" id="seriesTrackIncompleteOnly" class="ink-check"> Incomplètes seulement
             </label>
           </div>
         </div>
@@ -5766,8 +5812,8 @@
         </div>
         <div class="rel-quick">
           <input class="field-input" id="releasesSearch" type="search" placeholder="Série ou titre…" style="width:170px" aria-label="Filtrer par série ou titre">
-          <label class="toolbar-row" style="font-size:12px;color:var(--ink-dim);gap:6px;cursor:pointer"><input type="checkbox" id="releasesPullOnly" style="accent-color:var(--gold)"> Ma pull list seulement</label>
-          <label class="toolbar-row" style="font-size:12px;color:var(--ink-dim);gap:6px;cursor:pointer"><input type="checkbox" id="releasesMineOnly" style="accent-color:var(--gold)"> Mes séries seulement</label>
+          <label class="toolbar-row" style="font-size:12px;color:var(--ink-dim);gap:6px;cursor:pointer"><input type="checkbox" id="releasesPullOnly" class="ink-check"> Ma pull list seulement</label>
+          <label class="toolbar-row" style="font-size:12px;color:var(--ink-dim);gap:6px;cursor:pointer"><input type="checkbox" id="releasesMineOnly" class="ink-check"> Mes séries seulement</label>
           <details class="rel-fr"><summary>Sorties francophones à venir</summary>
             <p>Les éditeurs français ne publient pas leur planning sous une forme que Panel peut reprendre librement. Leurs pages officielles, toujours à jour :</p>
             <div class="rel-fr-links">
@@ -5951,6 +5997,8 @@
       </div>
       <p class="coll-summary" id="singlesBoxFilterBar"><span id="boxCountSummary">0 comics</span></p>
 
+      <!-- D-149 : affiche « Avis de recherche » en tête de la Wishlist -->
+      <section class="wnt-poster" id="wantedPoster" hidden aria-label="Avis de recherche"></section>
       <!-- D-148 : étagère « Arrivés cette semaine » -->
       <section class="arv-shelf" id="arrivalsShelf" hidden aria-label="Arrivés cette semaine"></section>
 
@@ -6506,7 +6554,7 @@
     <!-- Actions -->
     <div class="ins-actions" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border);padding-top:12px">
       <div style="display:flex;gap:6px">
-        <button class="btn secondary" id="inspectDeleteBtn" style="color:var(--red);border-color:var(--magenta-fill)"><svg class=ic aria-hidden=true><use href=#ic-trash /></svg> Retirer</button>
+        <button class="btn secondary ins-del" id="inspectDeleteBtn"><svg class=ic aria-hidden=true><use href=#ic-trash /></svg> Retirer</button>
         <button class="btn secondary" id="inspectWishlistToggleBtn"><svg class=ic aria-hidden=true><use href=#ic-heart /></svg> Wishlist</button>
         <button class="btn secondary" id="inspectShareBtn" title="Préparer un partage (copie limitée, brouillon local, rien n'est publié)">Partager…</button>
       </div>
@@ -20364,6 +20412,26 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     };
   };
 
+  // D-149 : en tête de la Wishlist, une affiche « Avis de recherche » : combien de numéros recherchés,
+  // combien en priorité haute, combien de variantes voulues, et les séries les plus recherchées.
+  const renderWantedPoster = () => {
+    const box = $('wantedPoster');
+    if (!box) return;
+    const wl = physicalSingles.filter(x => x.isWishlist);
+    const show = activeSingleFilter === 'wishlist' && wl.length > 0 && !singlesSearchQuery;
+    box.hidden = !show;
+    if (!show) { box.replaceChildren(); return; }
+    const hi = wl.filter(x => (x.wish || {}).priority === 'high').length;
+    const vw = wl.filter(x => (x.wish || {}).variantWanted).length;
+    const bySeries = new Map();
+    wl.forEach(x => { const k = x.series || '—'; bySeries.set(k, (bySeries.get(k) || 0) + 1); });
+    const top = [...bySeries.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    box.innerHTML = '<div class="wnt-head"><span class="wnt-kicker">Avis de recherche</span><h3>' + wl.length + ' numéro' + (wl.length > 1 ? 's' : '') + ' recherché' + (wl.length > 1 ? 's' : '') + '</h3>' +
+      '<p>Mort ou vif — enfin, plutôt en bon état.</p></div>' +
+      '<div class="wnt-facts"><span><b>' + hi + '</b>priorité haute</span><span><b>' + vw + '</b>variante' + (vw > 1 ? 's' : '') + ' voulue' + (vw > 1 ? 's' : '') + '</span><span><b>' + bySeries.size + '</b>série' + (bySeries.size > 1 ? 's' : '') + '</span></div>' +
+      (top.length ? '<p class="wnt-top">Les plus recherchées : ' + top.map(([n, c]) => '<b>' + escapeHtml(n) + '</b> ×' + c).join(' · ') + '</p>' : '');
+  };
+
   // RENDU DE LA COLLECTION PHYSIQUE DE SINGLES AVEC FILTRAGE, RÉPARTITION & TRI
   // Boîtes de comics : façade carton, étiquette manuscrite, tranches des numéros qui dépassent, jauge de remplissage
   const CBOX_PUB_COLORS = { 'Marvel': '#e23636', 'DC Comics': '#0476f2', 'DC': '#0476f2', 'Image Comics': '#f2a900', 'Image': '#f2a900', 'Dark Horse': '#4b4b4b', 'IDW Publishing': '#2e7d6b', 'BOOM! Studios': '#d6336c', 'Urban Comics': '#1f1f1f', 'Panini Comics': '#c8102e' };
@@ -20445,6 +20513,7 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
     // D-78 : la grille n'est reconstruite que lorsqu'elle est visible ; showSinglesView('collection') la reconstruit au retour
     if (activeSinglesView !== 'collection') return;
     renderArrivalsShelf();
+    renderWantedPoster();
     const grid = $('singlesGrid');
     grid.innerHTML = '';
     grid.className = singlesViewMode === 'list' ? 'singles-list' : 'comics-grid';
@@ -20815,7 +20884,7 @@ window.addEventListener('error', e => window.__panel_init_errors.push({ msg: e.m
         '<div style="min-width:0">' +
           '<h3><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + escapeHtml(g.name) + '</span>' +
             '<button class="pull-star' + (g.pulled ? ' on' : '') + '" data-pull title="Suivre en pull list" aria-label="Suivre en pull list">★</button></h3>' +
-          '<div class="series-track-meta"><span>' + escapeHtml(g.publisher || '') + '</span><span>' + g.ownedCount + ' possédé(s)</span>' + (g.wish.length ? '<span style="color:var(--orange)">' + g.wish.length + ' en wishlist</span>' : '') + '<span>' + money(g.value) + '</span></div>' +
+          '<div class="series-track-meta"><span>' + escapeHtml(g.publisher || '') + '</span><span>' + g.ownedCount + ' possédé(s)</span>' + (g.wish.length ? '<span class="st-wish">' + g.wish.length + ' en wishlist</span>' : '') + '<span>' + money(g.value) + '</span></div>' +
           '<div class="progress-track"><div class="progress-fill" style="width:' + g.completion + '%"></div></div>' +
           seriesRunStrip(g) +
           '<div class="missing-line' + (!g.isRun ? ' sparse' : g.missing.length ? '' : ' complete') + '">' +
